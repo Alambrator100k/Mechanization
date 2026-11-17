@@ -3,29 +3,168 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الميكنة الزراعية | Introduction to Farm Mechanization</title>
+    <title>الميكنة الزراعية والجرارات | Farm Mechanization & Tractors</title>
     <style>
+        /* ========== المتغيرات الأساسية (الثيم الافتراضي) ========== */
+        :root {
+            --primary-color: #1b4332;
+            --secondary-color: #2d6a4f;
+            --accent-color: #d8f3dc;
+            --text-color: #212529;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #ced4da;
+            --header-gradient: linear-gradient(135deg, #1b4332, #2d6a4f);
+            --nav-bg: #112d21;
+            --nav-text: #ffffff;
+            --nav-hover: #95d5b2;
+            --footer-bg: #1b4332;
+            --footer-text: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-size-base: 1rem;
+            --border-radius: 10px;
+            --transition-speed: 0.3s;
+        }
+
+        /* ========== الثيمات البديلة ========== */
+        [data-theme="dark"] {
+            --primary-color: #0d1b2a;
+            --secondary-color: #1b263b;
+            --accent-color: #415a77;
+            --text-color: #e0e1dd;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --border-color: #333;
+            --header-gradient: linear-gradient(135deg, #0d1b2a, #1b263b);
+            --nav-bg: #0a0f14;
+            --nav-text: #e0e1dd;
+            --nav-hover: #778da9;
+            --footer-bg: #0d1b2a;
+            --footer-text: #e0e1dd;
+            --shadow: 0 4px 10px rgba(0,0,0,0.4);
+        }
+
+        [data-theme="ocean"] {
+            --primary-color: #023e8a;
+            --secondary-color: #0077b6;
+            --accent-color: #caf0f8;
+            --text-color: #03045e;
+            --bg-color: #f0f8ff;
+            --card-bg: #ffffff;
+            --border-color: #90e0ef;
+            --header-gradient: linear-gradient(135deg, #023e8a, #00b4d8);
+            --nav-bg: #03045e;
+            --nav-text: #caf0f8;
+            --nav-hover: #90e0ef;
+            --footer-bg: #023e8a;
+            --footer-text: #caf0f8;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        [data-theme="sunset"] {
+            --primary-color: #9d0208;
+            --secondary-color: #dc2f02;
+            --accent-color: #ffba08;
+            --text-color: #370617;
+            --bg-color: #fff8f0;
+            --card-bg: #ffffff;
+            --border-color: #f48c06;
+            --header-gradient: linear-gradient(135deg, #9d0208, #f48c06);
+            --nav-bg: #370617;
+            --nav-text: #ffba08;
+            --nav-hover: #ffd60a;
+            --footer-bg: #9d0208;
+            --footer-text: #ffba08;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        [data-theme="royal"] {
+            --primary-color: #3c096c;
+            --secondary-color: #5a189a;
+            --accent-color: #e0aaff;
+            --text-color: #240046;
+            --bg-color: #f8f0ff;
+            --card-bg: #ffffff;
+            --border-color: #c77dff;
+            --header-gradient: linear-gradient(135deg, #3c096c, #7b2cbf);
+            --nav-bg: #240046;
+            --nav-text: #e0aaff;
+            --nav-hover: #c77dff;
+            --footer-bg: #3c096c;
+            --footer-text: #e0aaff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* ========== الخطوط ========== */
+        .font-default { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .font-amiri { font-family: 'Amiri', 'Times New Roman', serif; }
+        .font-cairo { font-family: 'Cairo', 'Segoe UI', sans-serif; }
+        .font-tajawal { font-family: 'Tajawal', 'Segoe UI', sans-serif; }
+        .font-almarai { font-family: 'Almarai', 'Segoe UI', sans-serif; }
+        .font-helvetica { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+        .font-georgia { font-family: Georgia, 'Times New Roman', serif; }
+        .font-courier { font-family: 'Courier New', Courier, monospace; }
+
+        /* ========== الأساسيات ========== */
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            background-color: #f4f7f6;
-            color: #333;
-            line-height: 1.8;
+            font-family: var(--font-family);
+            font-size: var(--font-size-base);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
         }
 
-        /* شريط التنقل */
+        /* ========== الهيدر ========== */
+        header {
+            background: var(--header-gradient);
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        header h2 {
+            font-size: 1.3rem;
+            font-weight: normal;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info {
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+
+        /* ========== شريط التنقل ========== */
         nav {
-            background-color: #2c3e50;
-            padding: 15px 20px;
+            background-color: var(--nav-bg);
+            padding: 0.8rem;
+            text-align: center;
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }
 
         nav ul {
@@ -33,113 +172,135 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 10px;
+            gap: 5px;
         }
 
         nav ul li a {
-            color: #ecf0f1;
+            color: var(--nav-text);
             text-decoration: none;
+            margin: 0 10px;
             font-weight: bold;
-            padding: 8px 15px;
-            border-radius: 5px;
-            transition: background 0.3s;
             font-size: 0.95rem;
+            padding: 6px 12px;
+            border-radius: 5px;
+            transition: background var(--transition-speed), color var(--transition-speed);
+            display: inline-block;
         }
 
         nav ul li a:hover {
-            background-color: #27ae60;
+            color: var(--nav-hover);
+            background-color: rgba(255,255,255,0.08);
         }
 
-        /* الهيدر */
-        header {
-            background: linear-gradient(135deg, #27ae60, #2ecc71);
-            color: white;
-            text-align: center;
-            padding: 60px 20px;
-            border-bottom: 5px solid #1e8449;
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        header h2 {
-            font-size: 1.5rem;
-            font-weight: normal;
-            margin-bottom: 20px;
-        }
-
-        .contact-info {
-            background: rgba(255,255,255,0.2);
-            display: inline-block;
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-size: 0.95rem;
-        }
-
-        /* الحاوية الرئيسية */
+        /* ========== الحاوية ========== */
         .container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 0 20px;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
         }
 
-        /* بطاقات الصفحات */
-        .page-card {
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            margin-bottom: 40px;
+        section {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border-right: 5px solid var(--secondary-color);
+            transition: background var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            font-size: 1.6rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            margin: 1rem 0 0.5rem 0;
+            font-size: 1.2rem;
+        }
+
+        p, li {
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+        }
+
+        ul, ol {
+            margin-right: 1.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: background var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background: var(--card-bg);
+            border-radius: 8px;
             overflow: hidden;
-            border-right: 6px solid #27ae60;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
 
-        .page-header {
-            background-color: #ecf0f1;
-            padding: 15px 25px;
-            border-bottom: 1px solid #ddd;
+        th, td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
         }
 
-        .page-header h3 {
-            color: #2c3e50;
-            font-size: 1.4rem;
+        th {
+            background-color: var(--secondary-color);
+            color: white;
+            font-weight: bold;
         }
 
-        .page-content {
-            padding: 25px;
+        tr:hover {
+            background-color: rgba(45, 106, 79, 0.05);
         }
 
-        /* أقسام المحتوى */
+        /* ========== نصوص المحتوى ========== */
         .english-text {
             direction: ltr;
             text-align: left;
-            background-color: #f9f9f9;
+            background-color: rgba(52, 152, 219, 0.08);
             padding: 15px;
             border-radius: 8px;
             border-left: 4px solid #3498db;
             margin-bottom: 15px;
             font-family: 'Courier New', Courier, monospace;
-            position: relative;
         }
 
         .arabic-text {
-            background-color: #e8f8f5;
+            background-color: rgba(39, 174, 96, 0.1);
             padding: 15px;
             border-radius: 8px;
-            border-right: 4px solid #27ae60;
+            border-right: 4px solid var(--secondary-color);
             margin-bottom: 15px;
-            font-size: 1.1rem;
         }
 
         .pronunciation-text {
-            background-color: #fef9e7;
+            background-color: rgba(241, 196, 15, 0.12);
             padding: 15px;
             border-radius: 8px;
             border-right: 4px solid #f1c40f;
             color: #7d6608;
             font-style: italic;
-            font-size: 1.05rem;
         }
 
         .pronunciation-text::before {
@@ -149,7 +310,28 @@
             color: #b7950b;
         }
 
-        /* أزرار النطق */
+        .badge {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        .badge-correct {
+            background-color: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .badge-wrong {
+            background-color: #f8d7da;
+            color: #842029;
+        }
+
+        /* ========== أزرار النطق ========== */
         .speak-btn {
             background-color: #3498db;
             color: white;
@@ -159,12 +341,13 @@
             cursor: pointer;
             font-size: 0.85rem;
             margin-right: 10px;
-            transition: background 0.3s;
-            font-family: 'Segoe UI', Tahoma, sans-serif;
+            transition: background 0.3s, transform 0.15s;
+            font-family: inherit;
         }
 
         .speak-btn:hover {
             background-color: #2980b9;
+            transform: scale(1.04);
         }
 
         .speak-btn.small {
@@ -172,165 +355,207 @@
             font-size: 0.75rem;
         }
 
-        ul {
-            padding-right: 20px;
-        }
-
-        ul li {
-            margin-bottom: 8px;
-        }
-
-        /* قسم أهم الكلمات */
-        .vocab-section {
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            margin-bottom: 40px;
-            overflow: hidden;
-            border-right: 6px solid #e67e22;
-        }
-
-        .vocab-header {
-            background-color: #fdebd0;
-            padding: 15px 25px;
-            border-bottom: 1px solid #f5cba7;
-        }
-
-        .vocab-header h3 {
-            color: #a04000;
-            font-size: 1.4rem;
-        }
-
-        .vocab-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 0;
-        }
-
-        .vocab-table th {
-            background-color: #fdf2e9;
-            color: #a04000;
-            padding: 12px;
-            text-align: right;
-            border-bottom: 2px solid #f5cba7;
-            font-size: 0.95rem;
-        }
-
-        .vocab-table td {
-            padding: 12px;
-            border-bottom: 1px solid #f0f0f0;
-            vertical-align: middle;
-        }
-
-        .vocab-table tr:hover {
-            background-color: #fef9f3;
-        }
-
-        .vocab-english {
-            direction: ltr;
-            text-align: left;
-            font-family: 'Courier New', Courier, monospace;
-            font-weight: bold;
-            color: #2c3e50;
-        }
-
-        .vocab-arabic {
-            font-weight: bold;
-            color: #27ae60;
-        }
-
-        .vocab-pronounce {
-            color: #7d6608;
-            font-style: italic;
-            font-size: 0.9rem;
-        }
-
-        /* قسم الأسئلة */
-        .faq-section {
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            margin-bottom: 40px;
-            overflow: hidden;
-            border-right: 6px solid #8e44ad;
-        }
-
-        .faq-header {
-            background-color: #ebdef0;
-            padding: 15px 25px;
-            border-bottom: 1px solid #d7bde2;
-        }
-
-        .faq-header h3 {
-            color: #6c3483;
-            font-size: 1.4rem;
-        }
-
-        .faq-content {
-            padding: 25px;
-        }
-
-        .faq-item {
-            margin-bottom: 20px;
-            border-bottom: 1px solid #f0f0f0;
-            padding-bottom: 15px;
-        }
-
-        .faq-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .faq-question {
-            font-weight: bold;
-            color: #6c3483;
-            font-size: 1.1rem;
-            margin-bottom: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .faq-answer {
-            color: #555;
-            padding-right: 10px;
-            border-right: 3px solid #d7bde2;
-            margin-right: 5px;
-        }
-
-        /* الفوتر */
-        footer {
-            background-color: #2c3e50;
-            color: #bdc3c7;
-            text-align: center;
-            padding: 30px 20px;
-            margin-top: 60px;
-        }
-
-        footer p {
-            margin-bottom: 5px;
-        }
-
-        /* التجاوب */
-        @media (max-width: 600px) {
-            header h1 { font-size: 1.8rem; }
-            header h2 { font-size: 1.1rem; }
-            nav ul { gap: 5px; }
-            nav ul li a { font-size: 0.8rem; padding: 5px 10px; }
-            .page-content { padding: 15px; }
-            .vocab-table th, .vocab-table td { padding: 8px 5px; font-size: 0.85rem; }
-            .faq-question { font-size: 1rem; }
-        }
-
-        /* زر العودة لأعلى */
-        .back-to-top {
+        /* ========== زر الإعدادات ========== */
+        .settings-btn {
             position: fixed;
             bottom: 30px;
             left: 30px;
-            background-color: #27ae60;
+            background-color: var(--secondary-color);
+            color: white;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.6rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: background 0.3s, transform 0.2s;
+            z-index: 2000;
+            border: none;
+        }
+
+        .settings-btn:hover {
+            background-color: var(--primary-color);
+            transform: rotate(30deg) scale(1.08);
+        }
+
+        /* ========== لوحة الإعدادات ========== */
+        .settings-panel {
+            position: fixed;
+            top: 0;
+            left: -420px;
+            width: 400px;
+            max-width: 92vw;
+            height: 100vh;
+            background: var(--card-bg);
+            box-shadow: 4px 0 20px rgba(0,0,0,0.25);
+            z-index: 3000;
+            transition: left 0.35s cubic-bezier(.4,0,.2,1);
+            overflow-y: auto;
+            padding: 20px;
+            color: var(--text-color);
+        }
+
+        .settings-panel.open {
+            left: 0;
+        }
+
+        .settings-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 2999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s;
+        }
+
+        .settings-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .settings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+        }
+
+        .settings-header h3 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+
+        .close-settings {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-color);
+            line-height: 1;
+            padding: 0 6px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .close-settings:hover {
+            background: rgba(0,0,0,0.08);
+        }
+
+        .settings-group {
+            margin-bottom: 22px;
+        }
+
+        .settings-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+        .settings-group select,
+        .settings-group input[type="range"] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .theme-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .theme-swatch {
+            height: 44px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: border 0.2s, transform 0.15s;
+        }
+
+        .theme-swatch:hover {
+            transform: scale(1.05);
+        }
+
+        .theme-swatch.active {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px var(--accent-color);
+        }
+
+        .swatch-default { background: linear-gradient(135deg, #1b4332, #2d6a4f); }
+        .swatch-dark { background: linear-gradient(135deg, #0d1b2a, #1b263b); }
+        .swatch-ocean { background: linear-gradient(135deg, #023e8a, #00b4d8); }
+        .swatch-sunset { background: linear-gradient(135deg, #9d0208, #f48c06); }
+        .swatch-royal { background: linear-gradient(135deg, #3c096c, #7b2cbf); }
+
+        .font-option-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .font-option-preview button {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: background 0.2s, border 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .font-option-preview button.active {
+            background: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+
+        .developer-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #2d6a4f, #1b4332);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.05rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .developer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        .size-value {
+            font-weight: normal;
+            color: var(--secondary-color);
+        }
+
+        /* ========== زر العودة لأعلى ========== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--secondary-color);
             color: white;
             width: 50px;
             height: 50px;
@@ -341,35 +566,361 @@
             text-decoration: none;
             font-size: 1.5rem;
             box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            transition: background 0.3s;
+            transition: background 0.3s, transform 0.2s;
             z-index: 999;
         }
 
         .back-to-top:hover {
-            background-color: #1e8449;
+            background-color: var(--primary-color);
+            transform: scale(1.08);
+        }
+
+        /* ========== الفوتر ========== */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            text-align: center;
+            padding: 1.8rem;
+            margin-top: 3rem;
+            font-size: 0.95rem;
+        }
+
+        footer p {
+            margin-bottom: 5px;
+        }
+
+        /* ========== نظام الأسئلة التفاعلي ========== */
+        .quiz-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(45,106,79,0.06);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        .lang-toggle {
+            display: flex;
+            gap: 6px;
+        }
+
+        .lang-toggle button {
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 2px solid var(--secondary-color);
+            background: transparent;
+            color: var(--text-color);
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background 0.2s, color 0.2s;
+            font-family: inherit;
+        }
+
+        .lang-toggle button.active {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-restart {
+            padding: 8px 20px;
+            border-radius: 8px;
+            border: none;
+            background: var(--secondary-color);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .btn-restart:hover {
+            background: var(--primary-color);
+            transform: translateY(-1px);
+        }
+
+        .quiz-question-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 18px;
+            transition: border-color 0.2s;
+        }
+
+        .quiz-question-card.correct-answer {
+            border-right: 5px solid #2ecc71;
+        }
+
+        .quiz-question-card.wrong-answer {
+            border-right: 5px solid #e74c3c;
+        }
+
+        .q-text {
+            font-weight: bold;
+            font-size: 1.08rem;
+            margin-bottom: 12px;
+            color: var(--primary-color);
+        }
+
+        .q-hint {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .q-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .q-option {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-color);
+            cursor: pointer;
+            transition: border 0.2s, background 0.2s;
+            font-size: 0.97rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .q-option:hover {
+            border-color: var(--secondary-color);
+        }
+
+        .q-option.selected {
+            border-color: var(--secondary-color);
+            background: rgba(45,106,79,0.12);
+        }
+
+        .q-option.correct {
+            border-color: #27ae60;
+            background: rgba(39,174,96,0.15);
+        }
+
+        .q-option.incorrect {
+            border-color: #e74c3c;
+            background: rgba(231,76,60,0.12);
+        }
+
+        .q-option input {
+            accent-color: var(--secondary-color);
+            width: 18px;
+            height: 18px;
+        }
+
+        .tf-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tf-buttons button {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .tf-buttons button:hover {
+            border-color: var(--secondary-color);
+        }
+
+        .tf-buttons button.selected {
+            border-color: var(--secondary-color);
+            background: rgba(45,106,79,0.12);
+        }
+
+        .tf-buttons button.correct {
+            border-color: #27ae60;
+            background: rgba(39,174,96,0.18);
+        }
+
+        .tf-buttons button.incorrect {
+            border-color: #e74c3c;
+            background: rgba(231,76,60,0.15);
+        }
+
+        .fill-input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 0.97rem;
+            transition: border 0.2s;
+        }
+
+        .fill-input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        .fill-input.correct {
+            border-color: #27ae60;
+            background: rgba(39,174,96,0.08);
+        }
+
+        .fill-input.incorrect {
+            border-color: #e74c3c;
+            background: rgba(231,76,60,0.08);
+        }
+
+        .feedback-box {
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .feedback-box.ok {
+            background: rgba(39,174,96,0.12);
+            border-right: 4px solid #27ae60;
+            color: #1e7e34;
+        }
+
+        .feedback-box.bad {
+            background: rgba(231,76,60,0.1);
+            border-right: 4px solid #e74c3c;
+            color: #c0392b;
+        }
+
+        .feedback-box .correct-answer-text {
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results-panel {
+            background: var(--card-bg);
+            border: 2px solid var(--secondary-color);
+            border-radius: 12px;
+            padding: 22px;
+            margin-top: 25px;
+            display: none;
+        }
+
+        .results-panel.show {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .results-panel h3 {
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+
+        .score-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin: 10px 0;
+        }
+
+        .weakness-list {
+            margin: 12px 0;
+            padding-right: 18px;
+        }
+
+        .weakness-list li {
+            color: #c0392b;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+        }
+
+        .strength-list li {
+            color: #1e7e34;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+        }
+
+        .review-badge {
+            display: inline-block;
+            background: #f39c12;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 6px;
+        }
+
+        /* ========== التجاوب ========== */
+        @media (max-width: 700px) {
+            header h1 { font-size: 1.6rem; }
+            header h2 { font-size: 1rem; }
+            nav ul { gap: 2px; }
+            nav ul li a { font-size: 0.78rem; padding: 4px 8px; margin: 0 2px; }
+            section { padding: 1rem; }
+            .settings-panel { width: 100vw; left: -100vw; }
+            .theme-options { grid-template-columns: repeat(3, 1fr); }
+            .back-to-top { width: 42px; height: 42px; font-size: 1.2rem; bottom: 18px; right: 18px; }
+            .settings-btn { width: 48px; height: 48px; font-size: 1.3rem; bottom: 18px; left: 18px; }
+            th, td { padding: 8px 6px; font-size: 0.85rem; }
+            .vocab-table th, .vocab-table td { padding: 8px 4px; font-size: 0.8rem; }
+        }
+
+        @media (max-width: 480px) {
+            header h1 { font-size: 1.3rem; }
+            nav ul li a { font-size: 0.7rem; padding: 3px 6px; }
+            .q-options { gap: 6px; }
+            .q-option { padding: 8px 10px; font-size: 0.88rem; }
+            .tf-buttons { flex-direction: column; }
         }
     </style>
+    <!-- استيراد خطوط جوجل المميزة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700&family=Tajawal:wght@400;700&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="font-default" data-theme="default">
 
-    <!-- شريط التنقل -->
+    <!-- ========== شريط التنقل ========== -->
     <nav>
         <ul>
             <li><a href="#home">🏠 الرئيسية</a></li>
-            <li><a href="#page1">ما هي الميكنة؟</a></li>
-            <li><a href="#page2">مقدمة</a></li>
-            <li><a href="#page3">لماذا الميكنة؟</a></li>
-            <li><a href="#page4">أسباب الميكنة</a></li>
-            <li><a href="#page5">العيوب</a></li>
-            <li><a href="#vocab">أهم الكلمات</a></li>
-            <li><a href="#faq">أسئلة</a></li>
+            <li><a href="#intro">المفهوم والأهمية</a></li>
+            <li><a href="#history">تاريخ الجرارات</a></li>
+            <li><a href="#classification">تصنيف الجرارات</a></li>
+            <li><a href="#transmission">ناقل الحركة</a></li>
+            <li><a href="#qa">بنك الأسئلة</a></li>
+            <li><a href="#dictionary">القاموس</a></li>
+            <li><a href="#quiz">اختبر نفسك</a></li>
+            <li><a href="#faq">أسئلة شائعة</a></li>
         </ul>
     </nav>
 
-    <!-- الهيدر -->
+    <!-- ========== الهيدر ========== -->
     <header id="home">
-        <h1>مقدمة في الميكنة الزراعية</h1>
-        <h2>Introduction to Farm Mechanization</h2>
+        <h1>مقدمة في الميكنة الزراعية والجرارات</h1>
+        <h2>Introduction to Farm Mechanization & Tractors</h2>
         <div class="contact-info">
             <p><strong>أ.د. هاني مهنا</strong> – أستاذ الهندسة الزراعية</p>
             <p>كلية تكنولوجيا الصناعة والطاقة – جامعة برج العرب التكنولوجية (BATU)</p>
@@ -377,379 +928,466 @@
         </div>
     </header>
 
-    <!-- الحاوية الرئيسية -->
+    <!-- ========== الحاوية الرئيسية ========== -->
     <div class="container">
 
-        <!-- الصفحة 1 -->
-        <section class="page-card" id="page1">
-            <div class="page-header">
-                <h3>1. ما هي الميكنة؟ | What is Mechanization?</h3>
+        <!-- ==================== القسم الأول: المفهوم والأهمية ==================== -->
+        <section id="intro">
+            <h2>1. مفاهيم وأهمية الميكنة الزراعية (Introduction & Mechanization)</h2>
+            <p><strong>ما هي الميكنة الزراعية؟ (What is Mechanization?)</strong></p>
+            <p>هي تصميم وصنع وتطبيق الأدوات ومصادر الطاقة الميكانيكية في قطاع الزراعة بهدف استبدال الطاقة البشرية والحيوانية المحدودة.</p>
+
+            <div class="english-text">
+                <strong>English:</strong><br>
+                Mechanization is the design, manufacture, and application of tools and mechanical power sources in agriculture to replace limited human and animal energy.<br><br>
+                The use of machines to replace human and animal energy.
             </div>
-            <div class="page-content">
-                <div class="english-text">
-                    <strong>English:</strong><br>
-                    1. What is mechanization?<br>
-                    - The use of machines to replace human and animal energy.<br>
-                    - What about wheelbarrows?<br>
-                    - Compact tractors?<br>
-                    - Tapping knives?<br>
-                    - Mechanized wheelbarrows?<br>
-                    - Harvesting pole?<br>
-                    - Tractor-mounted fertilizer broadcaster?
+            <div class="arabic-text">
+                <strong>العربية:</strong><br>
+                الميكنة هي تصميم وتصنيع وتطبيق الأدوات ومصادر الطاقة الميكانيكية في الزراعة لاستبدال الطاقة البشرية والحيوانية المحدودة.<br>
+                استخدام الآلات لتحل محل الطاقة البشرية والحيوانية.
+            </div>
+            <div class="pronunciation-text">
+                ميكانيزيشن إز ذا ديزاين، مانيفاكتشر، آند أبلِكيشن أوف تولز آند ميكانيكال باور سورسز إن أجريكالتشر تو ريبليس ليميتد هيومان آند أنيمال إنيرجي.
+            </div>
+            <button class="speak-btn" onclick="speakText('Mechanization is the use of machines to replace human and animal energy.')">🔊 استمع للفقرة</button>
+
+            <h3>لماذا الميكنة ضرورية وحاسمة في القطاع الزراعي؟</h3>
+            <ul>
+                <li><strong>الهجرة من الريف إلى المدن (Rural-Urban Migration):</strong> تسببت في نقص الأيدي العاملة في الأراضي الزراعية.</li>
+                <li><strong>نقص العمالة وشيخوخة السكان:</strong> بقاء كبار السن فقط في قطاع الزراعة وانخفاض أعداد المنتجين مقابل تزايد أعداد المستهلكين (أفواه لتُغذى).</li>
+                <li><strong>انخفاض كفاءة الإنسان كوحِدة طاقة:</strong> الإنسان بطبيعته غير كفء وغير فعال كوحِدة طاقة مقارنة بالآلات، وتكلفة العمالة البشريّة مرتفعة للغاية.</li>
+            </ul>
+
+            <div class="english-text">
+                <strong>English – Why Mechanization is Critical:</strong><br>
+                • Rural-urban migration.<br>
+                • Labor shortages.<br>
+                • An aging population remaining in the agricultural sector.<br>
+                • Increase in number of mouths to feed.<br>
+                • Decrease in number of producers.<br>
+                • Man as a power unit is very ineffective and inefficient.<br>
+                • High production cost (labor).<br>
+                • Reduces dependency on labor.
+            </div>
+            <div class="pronunciation-text">
+                رورال أوربان مايجريشن. ليبور شورتيدجز. آن إيدجينج بوبيوليشين ريمينينج إن ذي أجريكالتشرال سيكتور. إنكريس إن نامبر أوف ماوثس تو فيد. ديكريس إن نامبر أوف بروديوسرز. مان آز أ باور يونيت إز فيري إفيكتيف آند إنفيسنت. هاي بروداكشن كوست (ليبور). ريديوسيس دي بيندنسي أون ليبور.
+            </div>
+            <button class="speak-btn" onclick="speakText('Why mechanization is critical: rural-urban migration, labor shortages, aging population, and high production costs.')">🔊 استمع للفقرة</button>
+
+            <h3>أهداف الميكنة الزراعية وأسبابها:</h3>
+            <div class="grid">
+                <div class="card">
+                    <h3>زيادة الإنتاجية</h3>
+                    <p>رفع معدل إنتاجية العامل الزراعي الواحد ووحدة المساحة الأرضية.</p>
                 </div>
-                <div class="arabic-text">
-                    <strong>العربية:</strong><br>
-                    1. ما هي الميكنة؟<br>
-                    - استخدام الآلات لتحل محل الطاقة البشرية والحيوانية.<br>
-                    - ماذا عن عربات اليد (الكرافي)؟<br>
-                    - الجرارات الصغيرة (الكومباكت)؟<br>
-                    - سكاكين التقطير (أدوات الحصاد)؟<br>
-                    - عربات اليد الميكنة؟<br>
-                    - عمود الحصاد؟<br>
-                    - ناثرة السماد المركبة على الجرار؟
+                <div class="card">
+                    <h3>التوقيت والجدولة</h3>
+                    <p>إتمام العمليات (إعداد الأرض، الزراعة، الحصاد، الدرس) في مواعيدها المناسبة بدقة.</p>
                 </div>
-                <div class="pronunciation-text">
-                    وان. وات إز ميكانيزيشن؟<br>
-                    ذا يوز أوف ماشينز تو ريبليس هيومان آند أنيمال إنيرجي.<br>
-                    وات أباونت ويلباروز؟<br>
-                    كومباكت تراكتورز؟<br>
-                    تابينج نايفز؟<br>
-                    ميكانيزد ويلباروز؟<br>
-                    هارفستينج بول؟<br>
-                    تراكتور ماونتد فيرتيلايزر برودكاستر؟
+                <div class="card">
+                    <h3>تقليل الإجهاد البدني</h3>
+                    <p>إزالة الشقاء والمشقة (Drudgery) من الأعمال الزراعية وجذب الأيدي العاملة.</p>
                 </div>
-                <button class="speak-btn" onclick="speakText('What is mechanization? The use of machines to replace human and animal energy.')">🔊 استمع للفقرة</button>
+            </div>
+
+            <div class="english-text">
+                <strong>English – Objectives & Reasons:</strong><br>
+                • To increase the productivity per agricultural workers.<br>
+                • To change the character of farm work, making it less arduous and more attractive.<br>
+                • Reduce the drudgery of farm work.<br>
+                • To increase the timeliness and quality of farm work.<br>
+                • To supplement the labor shortage.<br>
+                • To complete the agricultural operations like land preparation, planting, harvesting, threshing operation at the right time.<br>
+                • To increase the productivity per unit of land.<br>
+                • Improve the quality of products through better processing and handling. Most farm products are affected adversely by high temperature and humidity.
+            </div>
+            <div class="pronunciation-text">
+                تو إنكريس ذا بروداكتيفيتي بير أجريكالتشرال ووركرز. تو تشينج ذا كاراكتر أوف فارم وورك، ميكينج إت ليس أرجووس آند مور أتراكتيف. ريديوس ذا درادجيري أوف فارم وورك. تو إنكريس ذا تايملينيس آند كواليتي أوف فارم وورك.
+            </div>
+            <button class="speak-btn" onclick="speakText('The objectives of mechanization are to increase productivity, reduce drudgery, and improve timeliness and quality of farm work.')">🔊 استمع للفقرة</button>
+
+            <h3 style="margin-top: 1.5rem; color: #c92a2a;">عيوب الآلات الزراعية (Disadvantages of Farm Machinery):</h3>
+            <ul>
+                <li>انضغاط التربة (Soil Compaction) وتكوين طبقة صلبة تحت سطحية (Hard pan).</li>
+                <li>فقدان بنية التربة الطبيعية (Loss of soil structure).</li>
+                <li>احتمالية انخفاض الإنتاجية والجودة إذا سُء استخدام المعدات.</li>
+            </ul>
+            <div class="english-text">
+                <strong>English – Disadvantages:</strong><br>
+                • Soil compaction.<br>
+                • Formation of hard pan.<br>
+                • Loss of soil structure.<br>
+                • Reduction in yield.<br>
+                • Reduction in quality.
+            </div>
+            <div class="pronunciation-text">
+                سوييل كومباكتشن. فورميشين أوف هارد بان. لوس أوف سوييل ستراكشر. ريداكشن إن ييلد. ريداكشن إن كواليتي.
+            </div>
+            <button class="speak-btn" onclick="speakText('Disadvantages include soil compaction, hard pan formation, loss of soil structure, and reduction in yield and quality.')">🔊 استمع للفقرة</button>
+
+            <h3>أمثلة على أدوات الميكنة:</h3>
+            <ul>
+                <li>عربات اليد (الكرافي) – Wheelbarrows</li>
+                <li>الجرارات الصغيرة (الكومباكت) – Compact tractors</li>
+                <li>سكاكين التقطير (أدوات الحصاد) – Tapping knives</li>
+                <li>عربات اليد الميكنة – Mechanized wheelbarrows</li>
+                <li>عمود الحصاد – Harvesting pole</li>
+                <li>ناثرة السماد المركبة على الجرار – Tractor-mounted fertilizer broadcaster</li>
+            </ul>
+            <div class="english-text">
+                <strong>Examples:</strong> Wheelbarrows, Compact tractors, Tapping knives, Mechanized wheelbarrows, Harvesting pole, Tractor-mounted fertilizer broadcaster.
             </div>
         </section>
 
-        <!-- الصفحة 2 -->
-        <section class="page-card" id="page2">
-            <div class="page-header">
-                <h3>2. مقدمة | Introduction</h3>
+        <!-- ==================== القسم الثاني: تاريخ الجرارات ==================== -->
+        <section id="history">
+            <h2>2. تاريخ وتطور الجرارات (History & Evolution of Tractors)</h2>
+            <p>مرت صناعة وتطوير الجرارات الزراعية بثلاث مراحل تاريخية رئيسية:</p>
+            <ul>
+                <li><strong>عصر البخار (Steam Era - أوائل ومنتصف القرن 19):</strong> بدأت بمحركات البخار المحمولة (مثل محرك تريڤيثيك للحبوب عام 1812) والتي كانت تدير آلات الدرس الثابتة بواسطة السيور. وفي عام 1859، بنى "توماس أيفلين" أول محرك جر بخاري (Traction engine).</li>
+                <li><strong>طفرة محركات البنزين (Gasoline Breakthrough):</strong> قام "جون فروليش" ببناء أول جرار يعمل بالبنزين في الولايات المتحدة عام 1892، وتبعه "دام ألبون" بتصميم محرك إيفل الزراعي الناجح في بريطانيا عام 1901.</li>
+                <li><strong>الانتشار التجاري الواسع (Mass Market):</strong> أحدث "هنري فورد" ثورة حقيقية بتقديم جرار "فوردسون" (Fordson) في عام 1917، والذي استحوذ بمفرده على 77% من سوق الجرارات الأمريكي بحلول عام 1923.</li>
+            </ul>
+
+            <div class="english-text">
+                <strong>English – Tractor History:</strong><br>
+                • Steam Era (early-mid 19th century): Portable steam engines (Trevithick's grain engine, 1812) powered stationary threshing machines via belts. In 1859, Thomas Aveling built the first steam traction engine.<br>
+                • Gasoline Breakthrough: John Froelich built the first gasoline-powered tractor in the US in 1892. Dan Albone designed the successful Ivel agricultural motor in Britain in 1901.<br>
+                • Mass Market: Henry Ford revolutionized the industry with the Fordson tractor in 1917, capturing 77% of the US tractor market by 1923.
             </div>
-            <div class="page-content">
-                <div class="english-text">
-                    <strong>English:</strong><br>
-                    2. Introduction<br>
-                    In agriculture, mechanization has the objective:<br>
-                    - To increase the productivity per agricultural workers.<br>
-                    - To change the character of farm work, making it less arduous and more attractive.<br>
-                    - Reduce the drudgery of farm work.<br>
-                    - To increase the timeliness and quality of farm work.
-                </div>
-                <div class="arabic-text">
-                    <strong>العربية:</strong><br>
-                    2. مقدمة<br>
-                    في الزراعة، للميكنة أهداف:<br>
-                    - زيادة الإنتاجية لكل عامل زراعي.<br>
-                    - تغيير طبيعة العمل الزراعي، مما يجعله أقل شقاءً وأكثر جاذبية.<br>
-                    - تقليل مشقة العمل الزراعي.<br>
-                    - زيادة توقيت وجودة العمل الزراعي.
-                </div>
-                <div class="pronunciation-text">
-                    تو. إنتروداكشن<br>
-                    إن أجريكالتشر، ميكانيزيشن هاز ذي أوبجكتيف:<br>
-                    تو إنكريس ذا بروداكتيفيتي بير أجريكالتشرال ووركرز.<br>
-                    تو تشينج ذا كاراكتر أوف فارم وورك، ميكينج إت ليس أرجووس آند مور أتراكتيف.<br>
-                    ريديوس ذا درادجيري أوف فارم وورك.<br>
-                    تو إنكريس ذا تايملينيس آند كواليتي أوف فارم وورك.
-                </div>
-                <button class="speak-btn" onclick="speakText('Introduction. In agriculture, mechanization has the objective to increase the productivity per agricultural workers.')">🔊 استمع للفقرة</button>
+            <div class="pronunciation-text">
+                ستيم إيرا. بورتيدل ستيم إنجينز. جاسولين بريكثرو. جون فروليش. فوردسون تراكتور. 77% أوف ذا يو إس ماركت باي 1923.
             </div>
+            <button class="speak-btn" onclick="speakText('Tractor history: Steam era, gasoline breakthrough by John Froelich in 1892, and the Fordson tractor in 1917 which captured 77 percent of the US market by 1923.')">🔊 استمع للفقرة</button>
         </section>
 
-        <!-- الصفحة 3 -->
-        <section class="page-card" id="page3">
-            <div class="page-header">
-                <h3>3. لماذا الميكنة حاسمة؟ | Why Mechanization is Critical?</h3>
-            </div>
-            <div class="page-content">
-                <div class="english-text">
-                    <strong>English:</strong><br>
-                    3. Why mechanization is critical in agricultural sector?<br>
-                    - Rural-urban migration.<br>
-                    - Labor shortages.<br>
-                    - An aging population remaining in the agricultural sector.<br>
-                    - Increase in number of mouths to feed.<br>
-                    - Decrease in number of producers.<br>
-                    - Man as a power unit is very ineffective and inefficient.<br>
-                    - High production cost (labor).<br>
-                    - Reduces dependency on labor.
-                </div>
-                <div class="arabic-text">
-                    <strong>العربية:</strong><br>
-                    3. لماذا تعتبر الميكنة حاسمة في القطاع الزراعي؟<br>
-                    - الهجرة من الريف إلى المدينة.<br>
-                    - نقص العمالة.<br>
-                    - شيخوخة السكان الباقين في القطاع الزراعي.<br>
-                    - زيادة عدد الأفواه التي يجب إطعامها.<br>
-                    - انخفاض عدد المنتجين.<br>
-                    - الإنسان كوحدة طاقة غير فعال وغير كفء للغاية.<br>
-                    - ارتفاع تكلفة الإنتاج (العمالة).<br>
-                    - تقليل الاعتماد على العمالة.
-                </div>
-                <div class="pronunciation-text">
-                    ثري. واي ميكانيزيشن إز كريتيكال إن أجريكالتشرال سيكتور؟<br>
-                    رورال أوربان مايجريشن.<br>
-                    ليبور شورتيدجز.<br>
-                    آن إيدجينج بوبيوليشين ريمينينج إن ذي أجريكالتشرال سيكتور.<br>
-                    إنكريس إن نامبر أوف ماوثس تو فيد.<br>
-                    ديكريس إن نامبر أوف بروديوسرز.<br>
-                    مان آز أ باور يونيت إز فيري إفيكتيف آند إنفيسنت.<br>
-                    هاي بروداكشن كوست (ليبور).<br>
-                    ريديوسيس دي بيندنسي أون ليبور.
-                </div>
-                <button class="speak-btn" onclick="speakText('Why mechanization is critical in agricultural sector? Rural-urban migration. Labor shortages. Aging population.')">🔊 استمع للفقرة</button>
-            </div>
-        </section>
-
-        <!-- الصفحة 4 -->
-        <section class="page-card" id="page4">
-            <div class="page-header">
-                <h3>4. أسباب الميكنة | Reasons for Mechanization</h3>
-            </div>
-            <div class="page-content">
-                <div class="english-text">
-                    <strong>English:</strong><br>
-                    4. Reasons for Mechanization<br>
-                    - To increase the productivity per agricultural worker.<br>
-                    - To supplement the labor shortage.<br>
-                    - To complete the agricultural operations like land preparation, planting, harvesting, threshing operation at the right time and complete them according to schedule of planting of next crop.<br>
-                    - To remove the drudgery of agricultural works.<br>
-                    - To increase the productivity per unit of land.<br>
-                    - Improve the quality of products through better processing and handling. Most farm products are affected adversely by high temperature and humidity.
-                </div>
-                <div class="arabic-text">
-                    <strong>العربية:</strong><br>
-                    4. أسباب الميكنة<br>
-                    - زيادة الإنتاجية لكل عامل زراعي.<br>
-                    - لتعويض نقص العمالة.<br>
-                    - لإنجاز العمليات الزراعية مثل تجهيز الأرض، الزراعة، الحصاد، عمليات الدراس في الوقت المناسب وإكمالها وفقاً لجدول زراعة المحصول التالي.<br>
-                    - لإزالة مشقة الأعمال الزراعية.<br>
-                    - زيادة الإنتاجية لكل وحدة أرض.<br>
-                    - تحسين جودة المنتجات من خلال معالجة ومناولة أفضل. تتأثر معظم المنتجات الزراعية سلباً بارتفاع درجة الحرارة والرطوبة.
-                </div>
-                <div class="pronunciation-text">
-                    فور. ريزونز فور ميكانيزيشن<br>
-                    تو إنكريس ذا بروداكتيفيتي بير أجريكالتشرال ووركر.<br>
-                    تو سابلمنت ذا ليبور شورتيدج.<br>
-                    تو كومبليت ذي أجريكالتشرال أوبريشنز لايك لاند بريبارايشن، بلانتينج، هارفستينج، ثريشينج أوبريشن آت ذا رايت تايم آند كومبليت ذيم أكوردينج تو سكيدجول أوف بلانتينج أوف نيكست كروب.<br>
-                    تو ريموف ذا درادجيري أوف أجريكالتشرال ووركس.<br>
-                    تو إنكريس ذا بروداكتيفيتي بير يونيت أوف لاند.<br>
-                    إمبروف ذا كواليتي أوف بروداكتس ثرو بيتر بروسيسينج آند هاندلينج. موست فارم بروداكتس آر أفكتد أدفيرسلي باي هاي تيمبريتشر آند هيوميديتي.
-                </div>
-                <button class="speak-btn" onclick="speakText('Reasons for Mechanization. To increase the productivity per agricultural worker. To supplement the labor shortage.')">🔊 استمع للفقرة</button>
-            </div>
-        </section>
-
-        <!-- الصفحة 5 -->
-        <section class="page-card" id="page5">
-            <div class="page-header">
-                <h3>5. عيوب الآلات الزراعية | Disadvantages of Farm Machinery</h3>
-            </div>
-            <div class="page-content">
-                <div class="english-text">
-                    <strong>English:</strong><br>
-                    5. Disadvantages of Farm Machinery<br>
-                    - Soil compaction.<br>
-                    - Formation of hard pan.<br>
-                    - Loss of soil structure.<br>
-                    - Reduction in yield.<br>
-                    - Reduction in quality.
-                </div>
-                <div class="arabic-text">
-                    <strong>العربية:</strong><br>
-                    5. عيوب الآلات الزراعية<br>
-                    - انضغاط التربة.<br>
-                    - تكوين طبقة صلبة (الطبقة الصماء).<br>
-                    - فقدان بنية التربة.<br>
-                    - انخفاض المحصول.<br>
-                    - انخفاض الجودة.
-                </div>
-                <div class="pronunciation-text">
-                    فايف. ديس أدفانتيدجز أوف فارم ماشينري<br>
-                    سوييل كومباكتشن.<br>
-                    فورميشين أوف هارد بان.<br>
-                    لوس أوف سوييل ستراكشر.<br>
-                    ريداكشن إن ييلد.<br>
-                    ريداكشن إن كواليتي.
-                </div>
-                <button class="speak-btn" onclick="speakText('Disadvantages of Farm Machinery. Soil compaction. Formation of hard pan. Loss of soil structure.')">🔊 استمع للفقرة</button>
-            </div>
-        </section>
-
-        <!-- قسم أهم الكلمات -->
-        <section class="vocab-section" id="vocab">
-            <div class="vocab-header">
-                <h3>📚 أهم الكلمات | Key Vocabulary</h3>
-            </div>
-            <table class="vocab-table">
+        <!-- ==================== القسم الثالث: تصنيف الجرارات ==================== -->
+        <section id="classification">
+            <h2>3. تصنيف الجرارات حسب القوة والاستخدام (Tractor Classification)</h2>
+            <table>
                 <thead>
                     <tr>
-                        <th>الكلمة (English)</th>
-                        <th>المعنى (العربية)</th>
-                        <th>النطق بالعربي</th>
+                        <th>فئة الجرار</th>
+                        <th>نطاق القدرة</th>
+                        <th>الاستخدامات والمميزات الرئيسية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>الحدائق وعجلة واحدة</strong><br>(Garden / Single-Wheel)</td>
+                        <td>1 - 20 حصان (HP)</td>
+                        <td>العناية بالحدائق المنزلية، العزيق الخفيف، والأعمال البسيطة.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>الخدمة العامة / متعدد الأغراض</strong><br>(General Purpose / Utility)</td>
+                        <td>45 - 140 حصان (HP)</td>
+                        <td>معدات متعددة الوظائف مزودة بعمود إقلاع القدرة (PTO)، وصلات ثلاثية النقاط، وعجلات قابلة للتعديل.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>عجلات عالية القدرة</strong><br>(High-Powered Wheeled)</td>
+                        <td>أكثر من 75 حصان</td>
+                        <td>مصممة للأعمال الشاقة مثل الحرث العميق، وتفكيك الطبقات تحت السطحية، وأعمال الجرافات الثقيلة.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>فئات تخصصية وذاتية القيادة</strong><br>(Specialized & Autonomous)</td>
+                        <td>متفاوتة حسب التطبيق</td>
+                        <td>معدات حفر وتجريف، جرارات بمجنزرات، وجرارات ذكية تعمل بالذكاء الاصطناعي وتحديد المواقع (AI/GPS).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="english-text">
+                <strong>English – Tractor Classification:</strong><br>
+                • Garden / Single-Wheel: 1–20 HP, garden care, light cultivation.<br>
+                • General Purpose / Utility: 45–140 HP, multi-purpose with PTO, three-point hitch, adjustable wheels.<br>
+                • High-Powered Wheeled: over 75 HP, heavy-duty tillage, deep plowing, subsoiling.<br>
+                • Specialized & Autonomous: varies, includes excavators, tracked tractors, AI/GPS-guided smart tractors.
+            </div>
+            <button class="speak-btn" onclick="speakText('Tractor classification: Garden single-wheel 1 to 20 horsepower. General purpose 45 to 140 horsepower. High-powered wheeled over 75 horsepower. Specialized and autonomous tractors.')">🔊 استمع للفقرة</button>
+        </section>
+
+        <!-- ==================== القسم الرابع: ناقل الحركة ==================== -->
+        <section id="transmission">
+            <h2>4. نظام نقل الحركة والخيارات التشغيلية (Transmission & Operations)</h2>
+            <p><strong>أنواع ناقل الحركة (Transmission Types):</strong></p>
+            <ul>
+                <li><strong>اليدوي (Manual):</strong> يتطلب إيقاف الجرار تماماً لتغيير السرعات والتعشيق بشكل آمن.</li>
+                <li><strong>متغير السرعة باستمرار (CVT):</strong> يسمح بتغيير سلس للسرعات أثناء الحركة بدون انقطاع عزم الدوران.</li>
+                <li><strong>الهيدروستاتيكي (Hydrostatic):</strong> عالي الكفاءة في المهام الخفيفة التي تتطلب دقة وتغييرات سريعة في اتجاه الحركة (أمام/خلف).</li>
+            </ul>
+            <p style="margin-top: 1rem;"><strong>قاعدة الأداء المثالي (Performance Rule):</strong> يتم تحقيق الكفاءة القصوى للوقود والتشغيل عند تحميل الجرار بحمل يستهلك تقريباً <strong>75%</strong> من طاقته القصوى.</p>
+
+            <div class="english-text">
+                <strong>English – Transmission Types:</strong><br>
+                • Manual: requires complete stop to change gears safely.<br>
+                • CVT (Continuously Variable Transmission): allows smooth gear changes while moving without torque interruption.<br>
+                • Hydrostatic: highly efficient for light tasks requiring precision and quick direction changes (forward/reverse).<br><br>
+                <strong>Performance Rule:</strong> Maximum fuel and operational efficiency is achieved when the tractor is loaded at about 75% of its maximum power.
+            </div>
+            <div class="pronunciation-text">
+                مانيوال. سي في تي. هايدروستاتيك. بيرفورمانس رول: سيفينتي فايف بيرسنت أوف ماكسيمم باور.
+            </div>
+            <button class="speak-btn" onclick="speakText('Transmission types: Manual, CVT, and Hydrostatic. The performance rule states that maximum efficiency is at 75 percent load.')">🔊 استمع للفقرة</button>
+        </section>
+
+        <!-- ==================== القسم الخامس: بنك الأسئلة الشامل ==================== -->
+        <section id="qa">
+            <h2>5. بنك الأسئلة الشامل والإجابات النموذجية (Question Bank)</h2>
+
+            <h3>السؤال الأول: اختر الإجابة الصحيحة أو أكمل العبارات التالية:</h3>
+            <ol>
+                <li><strong>ما هو الهدف الأساسي من الميكنة الزراعية؟</strong><br>
+                <em>الإجابة:</em> زيادة الإنتاجية لكل عامل ولكل وحدة مساحة، وتقليل الشقاء البدني، وضمان إتمام العمليات في أوقاتها المناسبة.</li>
+                <li><strong>من هو صانع أول جرار يعمل بالبنزين في الولايات المتحدة عام 1892؟</strong><br>
+                <em>الإجابة:</em> جون فروليش (John Froelich).</li>
+                <li><strong>ما النسبة التي استحوذ عليها جرار فوردسون في السوق الأمريكي عام 1923؟</strong><br>
+                <em>الإجابة:</em> 77% من إجمالي السوق.</li>
+                <li><strong>ما هي نسبة الحمل المثالية لتحقيق كفاءة تشغيل الجرار؟</strong><br>
+                <em>الإجابة:</em> حوالي 75% من أقصى طاقة قدرة للجرار.</li>
+            </ol>
+
+            <h3 style="margin-top: 1.5rem;">السؤال الثاني: صح أم خطأ مع التصحيح (True or False):</h3>
+            <ul>
+                <li><strong>1. الإنسان كوحدة طاقة في الزراعة يعتبر فعالاً وكفئاً للغاية.</strong><br>
+                <span class="badge badge-wrong">خطأ (False)</span> التصحيح: الإنسان كوحدة طاقة يعتبر غير فعال وغير كفء (Ineffective and inefficient).</li>
+                <li><strong>2. انضغاط التربة وتكوين الطبقة الصلبة (Hard pan) يعتبران من عيوب استخدام الآلات الزراعية.</strong><br>
+                <span class="badge badge-correct">صح (True)</span></li>
+                <li><strong>3. ناقل الحركة الـ CVT يسمح بتغيير السرعات بسلاسة أثناء حركة الجرار.</strong><br>
+                <span class="badge badge-correct">صح (True)</span></li>
+            </ul>
+
+            <h3 style="margin-top: 1.5rem;">السؤال الثالث: أسئلة مقالية (Essay Questions):</h3>
+            <p><strong>س: اذكر الأسباب الرئيسية التي جعلت الميكنة أمراً حاسماً في القطاع الزراعي الحديث؟</strong><br>
+            <em>الإجابة:</em> بسبب الهجرة المستمرة من الريف إلى المدن، نقص الأيدي العاملة، شيخوخة السكان المتبقين في الزراعة، تزايد أعداد السكان (الأفواه التي تتغذى) مقابل تناقص المنتجين، وارتفاع تكاليف العمالة البشرية.</p>
+        </section>
+
+        <!-- ==================== القسم السادس: القاموس والمصطلحات ==================== -->
+        <section id="dictionary">
+            <h2>6. قاموس أهم الكلمات والمصطلحات (Vocabulary & Pronunciation Dictionary)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>المصطلح بالإنجليزية</th>
+                        <th>النطق بالعربية</th>
+                        <th>المعنى بالعربية</th>
                         <th>استماع</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td class="vocab-english">Mechanization</td>
-                        <td class="vocab-arabic">الميكنة</td>
+                        <td class="vocab-english"><strong>Mechanization</strong></td>
                         <td class="vocab-pronounce">ميكانيزيشن</td>
+                        <td class="vocab-arabic">الميكنة / استخدام الآلات</td>
                         <td><button class="speak-btn small" onclick="speakText('Mechanization')">🔊</button></td>
                     </tr>
                     <tr>
-                        <td class="vocab-english">Farm Machinery</td>
-                        <td class="vocab-arabic">الآلات الزراعية</td>
-                        <td class="vocab-pronounce">فارم ماشينري</td>
-                        <td><button class="speak-btn small" onclick="speakText('Farm Machinery')">🔊</button></td>
+                        <td class="vocab-english"><strong>Agricultural Sector</strong></td>
+                        <td class="vocab-pronounce">أجريلتشرال سيكتور</td>
+                        <td class="vocab-arabic">القطاع الزراعي</td>
+                        <td><button class="speak-btn small" onclick="speakText('Agricultural Sector')">🔊</button></td>
                     </tr>
                     <tr>
-                        <td class="vocab-english">Productivity</td>
-                        <td class="vocab-arabic">الإنتاجية</td>
-                        <td class="vocab-pronounce">بروداكتيفيتي</td>
-                        <td><button class="speak-btn small" onclick="speakText('Productivity')">🔊</button></td>
-                    </tr>
-                    <tr>
-                        <td class="vocab-english">Labor Shortage</td>
+                        <td class="vocab-english"><strong>Labor Shortages</strong></td>
+                        <td class="vocab-pronounce">ليبر شورتيجز</td>
                         <td class="vocab-arabic">نقص العمالة</td>
-                        <td class="vocab-pronounce">ليبور شورتيدج</td>
-                        <td><button class="speak-btn small" onclick="speakText('Labor Shortage')">🔊</button></td>
+                        <td><button class="speak-btn small" onclick="speakText('Labor Shortages')">🔊</button></td>
                     </tr>
                     <tr>
-                        <td class="vocab-english">Soil Compaction</td>
-                        <td class="vocab-arabic">انضغاط التربة</td>
-                        <td class="vocab-pronounce">سوييل كومباكتشن</td>
-                        <td><button class="speak-btn small" onclick="speakText('Soil Compaction')">🔊</button></td>
+                        <td class="vocab-english"><strong>Rural-Urban Migration</strong></td>
+                        <td class="vocab-pronounce">رورال أربان ماجريشن</td>
+                        <td class="vocab-arabic">الهجرة من الريف إلى المدن</td>
+                        <td><button class="speak-btn small" onclick="speakText('Rural-Urban Migration')">🔊</button></td>
                     </tr>
                     <tr>
-                        <td class="vocab-english">Harvesting</td>
-                        <td class="vocab-arabic">الحصاد</td>
-                        <td class="vocab-pronounce">هارفستينج</td>
-                        <td><button class="speak-btn small" onclick="speakText('Harvesting')">🔊</button></td>
-                    </tr>
-                    <tr>
-                        <td class="vocab-english">Threshing</td>
-                        <td class="vocab-arabic">الدراس</td>
-                        <td class="vocab-pronounce">ثريشينج</td>
-                        <td><button class="speak-btn small" onclick="speakText('Threshing')">🔊</button></td>
-                    </tr>
-                    <tr>
-                        <td class="vocab-english">Tractor</td>
-                        <td class="vocab-arabic">الجرار</td>
-                        <td class="vocab-pronounce">تراكتور</td>
-                        <td><button class="speak-btn small" onclick="speakText('Tractor')">🔊</button></td>
-                    </tr>
-                    <tr>
-                        <td class="vocab-english">Fertilizer</td>
-                        <td class="vocab-arabic">السماد</td>
-                        <td class="vocab-pronounce">فيرتيلايزر</td>
-                        <td><button class="speak-btn small" onclick="speakText('Fertilizer')">🔊</button></td>
-                    </tr>
-                    <tr>
-                        <td class="vocab-english">Yield</td>
-                        <td class="vocab-arabic">المحصول / الإنتاج</td>
-                        <td class="vocab-pronounce">ييلد</td>
-                        <td><button class="speak-btn small" onclick="speakText('Yield')">🔊</button></td>
-                    </tr>
-                    <tr>
-                        <td class="vocab-english">Drudgery</td>
-                        <td class="vocab-arabic">المشقة / الشقاء</td>
-                        <td class="vocab-pronounce">درادجيري</td>
+                        <td class="vocab-english"><strong>Drudgery</strong></td>
+                        <td class="vocab-pronounce">درودجري</td>
+                        <td class="vocab-arabic">الأعمال الشاقة / المجهدة بدنياً</td>
                         <td><button class="speak-btn small" onclick="speakText('Drudgery')">🔊</button></td>
                     </tr>
                     <tr>
-                        <td class="vocab-english">Efficient</td>
-                        <td class="vocab-arabic">كفء / فعال</td>
+                        <td class="vocab-english"><strong>Soil Compaction</strong></td>
+                        <td class="vocab-pronounce">صويل كومباكشن</td>
+                        <td class="vocab-arabic">انضغاط التربة</td>
+                        <td><button class="speak-btn small" onclick="speakText('Soil Compaction')">🔊</button></td>
+                    </tr>
+                    <tr>
+                        <td class="vocab-english"><strong>Hard Pan</strong></td>
+                        <td class="vocab-pronounce">هارد بان</td>
+                        <td class="vocab-arabic">الطبقة الصلبة تحت السطحية في التربة</td>
+                        <td><button class="speak-btn small" onclick="speakText('Hard Pan')">🔊</button></td>
+                    </tr>
+                    <tr>
+                        <td class="vocab-english"><strong>Tractor Classification</strong></td>
+                        <td class="vocab-pronounce">تراكتور كلاسيفيكيشن</td>
+                        <td class="vocab-arabic">تصنيف الجرارات</td>
+                        <td><button class="speak-btn small" onclick="speakText('Tractor Classification')">🔊</button></td>
+                    </tr>
+                    <tr>
+                        <td class="vocab-english"><strong>Transmission Types</strong></td>
+                        <td class="vocab-pronounce">ترانسميشن تايبس</td>
+                        <td class="vocab-arabic">أنواع ناقل الحركة (الفتيس)</td>
+                        <td><button class="speak-btn small" onclick="speakText('Transmission Types')">🔊</button></td>
+                    </tr>
+                    <tr>
+                        <td class="vocab-english"><strong>Productivity</strong></td>
+                        <td class="vocab-pronounce">برودكتيفيتي</td>
+                        <td class="vocab-arabic">الإنتاجية</td>
+                        <td><button class="speak-btn small" onclick="speakText('Productivity')">🔊</button></td>
+                    </tr>
+                    <tr>
+                        <td class="vocab-english"><strong>Power Take-Off (PTO)</strong></td>
+                        <td class="vocab-pronounce">پاور تيك أوف</td>
+                        <td class="vocab-arabic">محور إقلاع القدرة (لتشغيل المعدات الملحقة)</td>
+                        <td><button class="speak-btn small" onclick="speakText('Power Take-Off, P T O')">🔊</button></td>
+                    </tr>
+                    <tr>
+                        <td class="vocab-english"><strong>Autonomous Tractors</strong></td>
+                        <td class="vocab-pronounce">أوتونوموس تراكتورز</td>
+                        <td class="vocab-arabic">الجرارات ذاتية القيادة (بدون سائق)</td>
+                        <td><button class="speak-btn small" onclick="speakText('Autonomous Tractors')">🔊</button></td>
+                    </tr>
+                    <tr>
+                        <td class="vocab-english"><strong>Harvesting</strong></td>
+                        <td class="vocab-pronounce">هارفستينج</td>
+                        <td class="vocab-arabic">الحصاد</td>
+                        <td><button class="speak-btn small" onclick="speakText('Harvesting')">🔊</button></td>
+                    </tr>
+                    <tr>
+                        <td class="vocab-english"><strong>Threshing</strong></td>
+                        <td class="vocab-pronounce">ثريشينج</td>
+                        <td class="vocab-arabic">الدراس</td>
+                        <td><button class="speak-btn small" onclick="speakText('Threshing')">🔊</button></td>
+                    </tr>
+                    <tr>
+                        <td class="vocab-english"><strong>Fertilizer</strong></td>
+                        <td class="vocab-pronounce">فيرتيلايزر</td>
+                        <td class="vocab-arabic">السماد</td>
+                        <td><button class="speak-btn small" onclick="speakText('Fertilizer')">🔊</button></td>
+                    </tr>
+                    <tr>
+                        <td class="vocab-english"><strong>Yield</strong></td>
+                        <td class="vocab-pronounce">ييلد</td>
+                        <td class="vocab-arabic">المحصول / الإنتاج</td>
+                        <td><button class="speak-btn small" onclick="speakText('Yield')">🔊</button></td>
+                    </tr>
+                    <tr>
+                        <td class="vocab-english"><strong>Efficient</strong></td>
                         <td class="vocab-pronounce">إفيسنت</td>
+                        <td class="vocab-arabic">كفء / فعال</td>
                         <td><button class="speak-btn small" onclick="speakText('Efficient')">🔊</button></td>
                     </tr>
                 </tbody>
             </table>
         </section>
 
-        <!-- قسم الأسئلة -->
-        <section class="faq-section" id="faq">
-            <div class="faq-header">
-                <h3>❓ أسئلة وأجوبة | Questions & Answers</h3>
+        <!-- ==================== قسم الاختبار التفاعلي ==================== -->
+        <section id="quiz">
+            <h2>7. اختبر نفسك – أسئلة تفاعلية متنوعة (Interactive Quiz)</h2>
+            <p style="margin-bottom: 15px;">أجب عن الأسئلة التالية ثم اضغط "عرض النتيجة" لمعرفة تقييمك والأجزاء التي تحتاج لمراجعتها.</p>
+
+            <div class="quiz-controls">
+                <div class="lang-toggle" id="langToggle">
+                    <button class="active" data-lang="ar">العربية</button>
+                    <button data-lang="en">English</button>
+                </div>
+                <button class="btn-restart" onclick="restartQuiz()">🔄 إعادة الاختبار</button>
             </div>
+
+            <div id="quizQuestionsContainer"></div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn-restart" style="padding: 12px 40px; font-size: 1.1rem; background: linear-gradient(135deg, #2d6a4f, #1b4332);" onclick="showResults()">📊 عرض النتيجة والتقييم</button>
+            </div>
+
+            <div class="results-panel" id="resultsPanel">
+                <h3>📋 تقييمك النهائي</h3>
+                <div class="score-display" id="scoreDisplay">0 / 0</div>
+                <div id="scoreMessage" style="margin-bottom: 15px; font-weight: bold;"></div>
+                <div id="weaknessSection">
+                    <h4 style="color: #c0392b; margin-bottom: 8px;">📌 الأجزاء التي تحتاج لمراجعتها:</h4>
+                    <ul class="weakness-list" id="weaknessList"></ul>
+                </div>
+                <div id="strengthSection" style="margin-top: 15px;">
+                    <h4 style="color: #1e7e34; margin-bottom: 8px;">✅ نقاط القوة لديك:</h4>
+                    <ul class="strength-list" id="strengthList"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== قسم الأسئلة الشائعة (FAQ) ==================== -->
+        <section id="faq" class="faq-section" style="border-right-color: #8e44ad;">
+            <h2 style="color: #6c3483; border-bottom-color: #d7bde2;">8. أسئلة وأجوبة شائعة (FAQ)</h2>
             <div class="faq-content">
 
-                <div class="faq-item">
-                    <div class="faq-question">
+                <div class="faq-item" style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
+                    <div class="faq-question" style="font-weight: bold; color: #6c3483; font-size: 1.1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                         <span>س1: ما هي الميكنة الزراعية؟</span>
                         <button class="speak-btn small" onclick="speakText('What is mechanization? The use of machines to replace human and animal energy.')">🔊</button>
                     </div>
-                    <div class="faq-answer">
+                    <div class="faq-answer" style="color: #555; padding-right: 10px; border-right: 3px solid #d7bde2; margin-right: 5px;">
                         <strong>الإجابة:</strong> هي استخدام الآلات لتحل محل الطاقة البشرية والحيوانية في العمليات الزراعية.
                         <br><em>(What is mechanization? The use of machines to replace human and animal energy.)</em>
                     </div>
                 </div>
 
-                <div class="faq-item">
-                    <div class="faq-question">
+                <div class="faq-item" style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
+                    <div class="faq-question" style="font-weight: bold; color: #6c3483; font-size: 1.1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                         <span>س2: ما هي أهداف الميكنة الزراعية؟</span>
                         <button class="speak-btn small" onclick="speakText('The objectives of mechanization are to increase productivity, reduce drudgery, and improve timeliness and quality.')">🔊</button>
                     </div>
-                    <div class="faq-answer">
+                    <div class="faq-answer" style="color: #555; padding-right: 10px; border-right: 3px solid #d7bde2; margin-right: 5px;">
                         <strong>الإجابة:</strong> زيادة الإنتاجية لكل عامل زراعي، تقليل مشقة العمل، تحسين توقيت وجودة العمل الزراعي، وتغيير طبيعة العمل ليكون أقل شقاءً.
-                        <br><em>(The objectives are to increase productivity, reduce drudgery, and improve timeliness and quality.)</em>
                     </div>
                 </div>
 
-                <div class="faq-item">
-                    <div class="faq-question">
+                <div class="faq-item" style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
+                    <div class="faq-question" style="font-weight: bold; color: #6c3483; font-size: 1.1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                         <span>س3: لماذا تعتبر الميكنة حاسمة في القطاع الزراعي؟</span>
                         <button class="speak-btn small" onclick="speakText('Mechanization is critical due to rural-urban migration, labor shortages, aging population, and high production costs.')">🔊</button>
                     </div>
-                    <div class="faq-answer">
+                    <div class="faq-answer" style="color: #555; padding-right: 10px; border-right: 3px solid #d7bde2; margin-right: 5px;">
                         <strong>الإجابة:</strong> بسبب الهجرة من الريف للمدينة، نقص العمالة، شيخوخة السكان في الزراعة، زيادة عدد الأفواه، انخفاض عدد المنتجين، وارتفاع تكلفة العمالة.
-                        <br><em>(Due to rural-urban migration, labor shortages, aging population, and high production costs.)</em>
                     </div>
                 </div>
 
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>س4: ما هي أسباب الميكنة؟</span>
-                        <button class="speak-btn small" onclick="speakText('Reasons for mechanization include increasing productivity, supplementing labor shortage, completing operations on time, and improving product quality.')">🔊</button>
-                    </div>
-                    <div class="faq-answer">
-                        <strong>الإجابة:</strong> زيادة الإنتاجية، تعويض نقص العمالة، إنجاز العمليات الزراعية في الوقت المناسب، إزالة المشقة، زيادة الإنتاجية لكل وحدة أرض، وتحسين جودة المنتجات.
-                        <br><em>(Reasons include increasing productivity, supplementing labor shortage, completing operations on time, and improving product quality.)</em>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>س5: ما هي عيوب الآلات الزراعية؟</span>
+                <div class="faq-item" style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
+                    <div class="faq-question" style="font-weight: bold; color: #6c3483; font-size: 1.1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                        <span>س4: ما هي عيوب الآلات الزراعية؟</span>
                         <button class="speak-btn small" onclick="speakText('Disadvantages of farm machinery include soil compaction, hard pan formation, loss of soil structure, and reduction in yield and quality.')">🔊</button>
                     </div>
-                    <div class="faq-answer">
+                    <div class="faq-answer" style="color: #555; padding-right: 10px; border-right: 3px solid #d7bde2; margin-right: 5px;">
                         <strong>الإجابة:</strong> انضغاط التربة، تكوين طبقة صلبة (الطبقة الصماء)، فقدان بنية التربة، انخفاض المحصول، وانخفاض الجودة.
-                        <br><em>(Disadvantages include soil compaction, hard pan formation, loss of soil structure, and reduction in yield and quality.)</em>
                     </div>
                 </div>
 
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>س6: كيف يؤثر الإنسان كوحدة طاقة في الزراعة؟</span>
+                <div class="faq-item" style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
+                    <div class="faq-question" style="font-weight: bold; color: #6c3483; font-size: 1.1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                        <span>س5: من هو صانع أول جرار يعمل بالبنزين في الولايات المتحدة؟</span>
+                        <button class="speak-btn small" onclick="speakText('John Froelich built the first gasoline-powered tractor in the United States in 1892.')">🔊</button>
+                    </div>
+                    <div class="faq-answer" style="color: #555; padding-right: 10px; border-right: 3px solid #d7bde2; margin-right: 5px;">
+                        <strong>الإجابة:</strong> جون فروليش (John Froelich) في عام 1892.
+                    </div>
+                </div>
+
+                <div class="faq-item" style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
+                    <div class="faq-question" style="font-weight: bold; color: #6c3483; font-size: 1.1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                        <span>س6: ما هي نسبة الحمل المثالية لتحقيق كفاءة تشغيل الجرار؟</span>
+                        <button class="speak-btn small" onclick="speakText('Maximum efficiency is achieved at about 75 percent of the tractor maximum power.')">🔊</button>
+                    </div>
+                    <div class="faq-answer" style="color: #555; padding-right: 10px; border-right: 3px solid #d7bde2; margin-right: 5px;">
+                        <strong>الإجابة:</strong> حوالي 75% من أقصى طاقة قدرة للجرار.
+                    </div>
+                </div>
+
+                <div class="faq-item" style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
+                    <div class="faq-question" style="font-weight: bold; color: #6c3483; font-size: 1.1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                        <span>س7: كيف يؤثر الإنسان كوحدة طاقة في الزراعة؟</span>
                         <button class="speak-btn small" onclick="speakText('Man as a power unit is very ineffective and inefficient.')">🔊</button>
                     </div>
-                    <div class="faq-answer">
+                    <div class="faq-answer" style="color: #555; padding-right: 10px; border-right: 3px solid #d7bde2; margin-right: 5px;">
                         <strong>الإجابة:</strong> الإنسان كوحدة طاقة غير فعال وغير كفء للغاية مقارنة بالآلات، مما يزيد من تكلفة الإنتاج ويقلل الإنتاجية.
-                        <br><em>(Man as a power unit is very ineffective and inefficient.)</em>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <span>س7: كيف تؤثر درجة الحرارة والرطوبة على المنتجات الزراعية؟</span>
-                        <button class="speak-btn small" onclick="speakText('Most farm products are affected adversely by high temperature and humidity.')">🔊</button>
-                    </div>
-                    <div class="faq-answer">
-                        <strong>الإجابة:</strong> تتأثر معظم المنتجات الزراعية سلباً بارتفاع درجة الحرارة والرطوبة، لذا تحتاج إلى معالجة ومناولة أفضل للحفاظ على الجودة.
-                        <br><em>(Most farm products are affected adversely by high temperature and humidity.)</em>
                     </div>
                 </div>
 
@@ -758,50 +1396,665 @@
 
     </div>
 
-    <!-- الفوتر -->
+    <!-- ========== الفوتر ========== -->
     <footer>
-        <p>© 2024 - موقع الميكنة الزراعية | إعداد: أ.د. هاني مهنا</p>
-        <p>جامعة برج العرب التكنولوجية (BATU)</p>
-        <p>تم تحويل المحتوى إلى موقع إلكتروني منظم مع ناطق صوتي</p>
+        <p>© 2024 - موقع الميكنة الزراعية والجرارات | إعداد: أ.د. هاني مهنا</p>
+        <p>جامعة برج العرب التكنولوجية (BATU) – كلية تكنولوجيا الصناعة والطاقة</p>
+        <p>تم تحويل المحتوى إلى موقع إلكتروني منظم مع ناطق صوتي وأسئلة تفاعلية</p>
     </footer>
 
-    <!-- زر العودة لأعلى -->
+    <!-- ========== زر العودة لأعلى ========== -->
     <a href="#home" class="back-to-top" title="العودة لأعلى">↑</a>
 
-    <!-- سكريبت النطق الصوتي -->
+    <!-- ========== زر الإعدادات ========== -->
+    <button class="settings-btn" id="settingsBtn" title="الإعدادات">⚙️</button>
+
+    <!-- ========== لوحة الإعدادات ========== -->
+    <div class="settings-overlay" id="settingsOverlay"></div>
+    <div class="settings-panel" id="settingsPanel">
+        <div class="settings-header">
+            <h3>⚙️ الإعدادات</h3>
+            <button class="close-settings" id="closeSettings">×</button>
+        </div>
+
+        <!-- نوع الخط -->
+        <div class="settings-group">
+            <label>🔤 نوع الخط</label>
+            <div class="font-option-preview" id="fontOptions">
+                <button data-font="font-default" class="active">افتراضي</button>
+                <button data-font="font-amiri">أميري</button>
+                <button data-font="font-cairo">القاهرة</button>
+                <button data-font="font-tajawal">تجوال</button>
+                <button data-font="font-almarai">المراعي</button>
+                <button data-font="font-helvetica">هيلفيتيكا</button>
+                <button data-font="font-georgia">جورجيا</button>
+                <button data-font="font-courier">كورير</button>
+            </div>
+        </div>
+
+        <!-- الثيم -->
+        <div class="settings-group">
+            <label>🎨 الثيم والألوان</label>
+            <div class="theme-options" id="themeOptions">
+                <div class="theme-swatch swatch-default active" data-theme="default" title="الافتراضي"></div>
+                <div class="theme-swatch swatch-dark" data-theme="dark" title="داكن"></div>
+                <div class="theme-swatch swatch-ocean" data-theme="ocean" title="محيطي"></div>
+                <div class="theme-swatch swatch-sunset" data-theme="sunset" title="غروب"></div>
+                <div class="theme-swatch swatch-royal" data-theme="royal" title="ملكي"></div>
+            </div>
+        </div>
+
+        <!-- حجم الخط -->
+        <div class="settings-group">
+            <label>📏 حجم الخط <span class="size-value" id="sizeValue">100%</span></label>
+            <input type="range" id="fontSizeRange" min="80" max="140" value="100" step="5">
+        </div>
+
+        <!-- زر التواصل مع المطور -->
+        <div class="settings-group">
+            <label>👨‍💻 التواصل مع المطور</label>
+            <a href="https://alambrator100k.github.io/Ayman-Abu-Zeid/" target="_blank" rel="noopener" class="developer-btn">🌐 زيارة موقع المطور</a>
+        </div>
+    </div>
+
+    <!-- ========== سكريبت النطق والأسئلة والإعدادات ========== -->
     <script>
+        // ==================== النطق الصوتي ====================
         function speakText(text) {
-            // إيقاف أي نطق سابق
             if (window.speechSynthesis.speaking) {
                 window.speechSynthesis.cancel();
             }
-
             if ('speechSynthesis' in window) {
                 const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'en-US'; // اللغة الإنجليزية
-                utterance.rate = 0.9;      // سرعة النطق (أبطأ قليلاً للوضوح)
-                utterance.pitch = 1;       // نبرة الصوت
-                utterance.volume = 1;      // مستوى الصوت
-
-                // محاولة اختيار صوت إنجليزي
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
                 const voices = window.speechSynthesis.getVoices();
                 const englishVoice = voices.find(voice => voice.lang.includes('en'));
                 if (englishVoice) {
                     utterance.voice = englishVoice;
                 }
-
                 window.speechSynthesis.speak(utterance);
             } else {
                 alert('عذراً، متصفحك لا يدعم خاصية النطق الصوتي.');
             }
         }
 
-        // تحميل الأصوات مسبقاً (مطلوب في بعض المتصفحات)
         if ('speechSynthesis' in window) {
             window.speechSynthesis.onvoiceschanged = function() {
                 window.speechSynthesis.getVoices();
             };
         }
+
+        // ==================== الإعدادات ====================
+        const settingsBtn = document.getElementById('settingsBtn');
+        const settingsPanel = document.getElementById('settingsPanel');
+        const settingsOverlay = document.getElementById('settingsOverlay');
+        const closeSettings = document.getElementById('closeSettings');
+        const fontOptions = document.getElementById('fontOptions');
+        const themeOptions = document.getElementById('themeOptions');
+        const fontSizeRange = document.getElementById('fontSizeRange');
+        const sizeValue = document.getElementById('sizeValue');
+
+        function openSettings() {
+            settingsPanel.classList.add('open');
+            settingsOverlay.classList.add('active');
+        }
+
+        function closeSettingsPanel() {
+            settingsPanel.classList.remove('open');
+            settingsOverlay.classList.remove('active');
+        }
+
+        settingsBtn.addEventListener('click', openSettings);
+        closeSettings.addEventListener('click', closeSettingsPanel);
+        settingsOverlay.addEventListener('click', closeSettingsPanel);
+
+        // ---- تغيير نوع الخط ----
+        fontOptions.addEventListener('click', function(e) {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            const fontClass = btn.dataset.font;
+            fontOptions.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.body.className = document.body.className
+                .split(' ')
+                .filter(c => !c.startsWith('font-'))
+                .join(' ') + ' ' + fontClass;
+        });
+
+        // ---- تغيير الثيم ----
+        themeOptions.addEventListener('click', function(e) {
+            const swatch = e.target.closest('.theme-swatch');
+            if (!swatch) return;
+            const theme = swatch.dataset.theme;
+            themeOptions.querySelectorAll('.theme-swatch').forEach(s => s.classList.remove('active'));
+            swatch.classList.add('active');
+            document.body.setAttribute('data-theme', theme);
+        });
+
+        // ---- تغيير حجم الخط ----
+        fontSizeRange.addEventListener('input', function() {
+            const val = this.value;
+            sizeValue.textContent = val + '%';
+            document.body.style.setProperty('--font-size-base', (val / 100) + 'rem');
+        });
+
+        // ==================== نظام الأسئلة التفاعلي ====================
+        // بنك الأسئلة المتنوع
+        const allQuestions = [
+            // اختيار من متعدد
+            {
+                type: 'mcq',
+                category: 'intro',
+                ar: {
+                    question: 'ما هو الهدف الأساسي من الميكنة الزراعية؟',
+                    options: [
+                        'زيادة الإنتاجية لكل عامل ولكل وحدة مساحة',
+                        'تقليل عدد العمال فقط',
+                        'زيادة استهلاك الوقود',
+                        'استخدام الإنسان كوحدة طاقة رئيسية'
+                    ],
+                    correct: 0
+                },
+                en: {
+                    question: 'What is the primary objective of agricultural mechanization?',
+                    options: [
+                        'Increase productivity per worker and per unit area',
+                        'Only reduce the number of workers',
+                        'Increase fuel consumption',
+                        'Use humans as the main power unit'
+                    ],
+                    correct: 0
+                }
+            },
+            {
+                type: 'mcq',
+                category: 'history',
+                ar: {
+                    question: 'من هو صانع أول جرار يعمل بالبنزين في الولايات المتحدة عام 1892؟',
+                    options: ['جون فروليش', 'هنري فورد', 'توماس أيفلين', 'دام ألبون'],
+                    correct: 0
+                },
+                en: {
+                    question: 'Who built the first gasoline-powered tractor in the United States in 1892?',
+                    options: ['John Froelich', 'Henry Ford', 'Thomas Aveling', 'Dan Albone'],
+                    correct: 0
+                }
+            },
+            {
+                type: 'mcq',
+                category: 'history',
+                ar: {
+                    question: 'ما النسبة التي استحوذ عليها جرار فوردسون في السوق الأمريكي عام 1923؟',
+                    options: ['77%', '50%', '90%', '25%'],
+                    correct: 0
+                },
+                en: {
+                    question: 'What percentage of the US tractor market did the Fordson tractor capture in 1923?',
+                    options: ['77%', '50%', '90%', '25%'],
+                    correct: 0
+                }
+            },
+            {
+                type: 'mcq',
+                category: 'transmission',
+                ar: {
+                    question: 'ما هي نسبة الحمل المثالية لتحقيق كفاءة تشغيل الجرار؟',
+                    options: ['75%', '100%', '50%', '25%'],
+                    correct: 0
+                },
+                en: {
+                    question: 'What is the ideal load percentage for maximum tractor operating efficiency?',
+                    options: ['75%', '100%', '50%', '25%'],
+                    correct: 0
+                }
+            },
+            {
+                type: 'mcq',
+                category: 'classification',
+                ar: {
+                    question: 'أي فئة من الجرارات تتراوح قدرتها بين 45 و140 حصاناً وتتميز بعمود إقلاع القدرة (PTO)؟',
+                    options: ['الخدمة العامة / متعدد الأغراض', 'الحدائق وعجلة واحدة', 'عجلات عالية القدرة', 'ذاتية القيادة'],
+                    correct: 0
+                },
+                en: {
+                    question: 'Which tractor category ranges from 45 to 140 HP and features a Power Take-Off (PTO)?',
+                    options: ['General Purpose / Utility', 'Garden / Single-Wheel', 'High-Powered Wheeled', 'Autonomous'],
+                    correct: 0
+                }
+            },
+            // صح / خطأ
+            {
+                type: 'tf',
+                category: 'intro',
+                ar: {
+                    question: 'الإنسان كوحدة طاقة في الزراعة يعتبر فعالاً وكفئاً للغاية.',
+                    correct: false
+                },
+                en: {
+                    question: 'Man as a power unit in agriculture is very effective and efficient.',
+                    correct: false
+                }
+            },
+            {
+                type: 'tf',
+                category: 'intro',
+                ar: {
+                    question: 'انضغاط التربة وتكوين الطبقة الصلبة (Hard pan) يعتبران من عيوب استخدام الآلات الزراعية.',
+                    correct: true
+                },
+                en: {
+                    question: 'Soil compaction and hard pan formation are disadvantages of farm machinery.',
+                    correct: true
+                }
+            },
+            {
+                type: 'tf',
+                category: 'transmission',
+                ar: {
+                    question: 'ناقل الحركة الـ CVT يسمح بتغيير السرعات بسلاسة أثناء حركة الجرار.',
+                    correct: true
+                },
+                en: {
+                    question: 'The CVT transmission allows smooth gear changes while the tractor is moving.',
+                    correct: true
+                }
+            },
+            {
+                type: 'tf',
+                category: 'history',
+                ar: {
+                    question: 'جرار فوردسون تم تقديمه في عام 1917 واستحوذ على 77% من السوق الأمريكي بحلول 1923.',
+                    correct: true
+                },
+                en: {
+                    question: 'The Fordson tractor was introduced in 1917 and captured 77% of the US market by 1923.',
+                    correct: true
+                }
+            },
+            {
+                type: 'tf',
+                category: 'intro',
+                ar: {
+                    question: 'استخدام الميكنة الزراعية يقلل من الاعتماد على العمالة البشرية.',
+                    correct: true
+                },
+                en: {
+                    question: 'Using agricultural mechanization reduces dependency on human labor.',
+                    correct: true
+                }
+            },
+            // أكمل المصطلح (كتابة)
+            {
+                type: 'fill',
+                category: 'intro',
+                ar: {
+                    question: 'أكمل المصطلح: استخدام الآلات لتحل محل الطاقة البشرية والحيوانية يسمى __________.',
+                    answer: 'الميكنة',
+                    hint: 'Mechanization'
+                },
+                en: {
+                    question: 'Complete the term: The use of machines to replace human and animal energy is called __________.',
+                    answer: 'Mechanization',
+                    hint: 'ميكانيزيشن'
+                }
+            },
+            {
+                type: 'fill',
+                category: 'intro',
+                ar: {
+                    question: 'أكمل: المشقة والشقاء في العمل الزراعي يسمى __________.',
+                    answer: 'Drudgery',
+                    hint: 'درادجيري'
+                },
+                en: {
+                    question: 'Complete: The hardship and exhaustion of farm work is called __________.',
+                    answer: 'Drudgery',
+                    hint: 'درودجري'
+                }
+            },
+            {
+                type: 'fill',
+                category: 'transmission',
+                ar: {
+                    question: 'أكمل: نوع ناقل الحركة الذي يسمح بتغيير سلس للسرعات أثناء الحركة يسمى __________.',
+                    answer: 'CVT',
+                    hint: 'متغير السرعة باستمرار'
+                },
+                en: {
+                    question: 'Complete: The transmission type that allows smooth gear changes while moving is called __________.',
+                    answer: 'CVT',
+                    hint: 'Continuously Variable Transmission'
+                }
+            },
+            {
+                type: 'fill',
+                category: 'intro',
+                ar: {
+                    question: 'أكمل: انضغاط التربة وتكوين طبقة صلبة تحت سطحية تسمى __________.',
+                    answer: 'Hard pan',
+                    hint: 'هارد بان'
+                },
+                en: {
+                    question: 'Complete: Soil compaction and formation of a hard subsurface layer is called __________.',
+                    answer: 'Hard pan',
+                    hint: 'الطبقة الصلبة'
+                }
+            },
+            {
+                type: 'fill',
+                category: 'history',
+                ar: {
+                    question: 'أكمل: أول جرار يعمل بالبنزين في أمريكا عام 1892 صنعه __________.',
+                    answer: 'جون فروليش',
+                    hint: 'John Froelich'
+                },
+                en: {
+                    question: 'Complete: The first gasoline-powered tractor in the US in 1892 was built by __________.',
+                    answer: 'John Froelich',
+                    hint: 'جون فروليش'
+                }
+            }
+        ];
+
+        // حالة الاختبار
+        let currentLang = 'ar';
+        let userAnswers = {}; // { index: answer }
+        let quizSubmitted = false;
+
+        // عناصر DOM
+        const quizContainer = document.getElementById('quizQuestionsContainer');
+        const langToggle = document.getElementById('langToggle');
+        const resultsPanel = document.getElementById('resultsPanel');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const scoreMessage = document.getElementById('scoreMessage');
+        const weaknessList = document.getElementById('weaknessList');
+        const strengthList = document.getElementById('strengthList');
+        const weaknessSection = document.getElementById('weaknessSection');
+        const strengthSection = document.getElementById('strengthSection');
+
+        // أسماء الفئات للمراجعة
+        const categoryNames = {
+            ar: {
+                intro: 'المفاهيم والأهمية',
+                history: 'تاريخ الجرارات',
+                classification: 'تصنيف الجرارات',
+                transmission: 'ناقل الحركة'
+            },
+            en: {
+                intro: 'Concepts & Importance',
+                history: 'Tractor History',
+                classification: 'Tractor Classification',
+                transmission: 'Transmission'
+            }
+        };
+
+        // عرض الأسئلة
+        function renderQuestions() {
+            quizContainer.innerHTML = '';
+            userAnswers = {};
+            quizSubmitted = false;
+            resultsPanel.classList.remove('show');
+
+            allQuestions.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = 'quiz-question-card';
+                card.id = 'q-' + index;
+
+                const questionText = q[currentLang].question;
+                const category = q.category;
+
+                // نص السؤال
+                const qText = document.createElement('div');
+                qText.className = 'q-text';
+                qText.textContent = (index + 1) + '. ' + questionText;
+                card.appendChild(qText);
+
+                // فئة السؤال
+                const catHint = document.createElement('div');
+                catHint.className = 'q-hint';
+                catHint.textContent = '📂 ' + (categoryNames[currentLang][category] || category);
+                card.appendChild(catHint);
+
+                if (q.type === 'mcq') {
+                    const optionsDiv = document.createElement('div');
+                    optionsDiv.className = 'q-options';
+                    q[currentLang].options.forEach((opt, optIndex) => {
+                        const label = document.createElement('label');
+                        label.className = 'q-option';
+                        const input = document.createElement('input');
+                        input.type = 'radio';
+                        input.name = 'q' + index;
+                        input.value = optIndex;
+                        input.addEventListener('change', () => {
+                            userAnswers[index] = optIndex;
+                            optionsDiv.querySelectorAll('.q-option').forEach(o => o.classList.remove('selected'));
+                            label.classList.add('selected');
+                        });
+                        label.appendChild(input);
+                        label.appendChild(document.createTextNode(opt));
+                        optionsDiv.appendChild(label);
+                    });
+                    card.appendChild(optionsDiv);
+                } else if (q.type === 'tf') {
+                    const tfDiv = document.createElement('div');
+                    tfDiv.className = 'tf-buttons';
+                    const trueBtn = document.createElement('button');
+                    trueBtn.textContent = currentLang === 'ar' ? '✔ صح (True)' : '✔ True';
+                    const falseBtn = document.createElement('button');
+                    falseBtn.textContent = currentLang === 'ar' ? '✘ خطأ (False)' : '✘ False';
+
+                    trueBtn.addEventListener('click', () => {
+                        userAnswers[index] = true;
+                        tfDiv.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+                        trueBtn.classList.add('selected');
+                    });
+                    falseBtn.addEventListener('click', () => {
+                        userAnswers[index] = false;
+                        tfDiv.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+                        falseBtn.classList.add('selected');
+                    });
+
+                    tfDiv.appendChild(trueBtn);
+                    tfDiv.appendChild(falseBtn);
+                    card.appendChild(tfDiv);
+                } else if (q.type === 'fill') {
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.className = 'fill-input';
+                    input.placeholder = currentLang === 'ar' ? 'اكتب إجابتك هنا...' : 'Type your answer here...';
+                    input.addEventListener('input', () => {
+                        userAnswers[index] = input.value.trim();
+                    });
+                    card.appendChild(input);
+                }
+
+                // صندوق التغذية الراجعة
+                const feedback = document.createElement('div');
+                feedback.className = 'feedback-box';
+                feedback.id = 'feedback-' + index;
+                card.appendChild(feedback);
+
+                quizContainer.appendChild(card);
+            });
+        }
+
+        // تبديل اللغة
+        langToggle.addEventListener('click', function(e) {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            currentLang = btn.dataset.lang;
+            langToggle.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderQuestions();
+        });
+
+        // دالة التحقق من الإجابة
+        function checkAnswer(q, answer) {
+            if (q.type === 'mcq') {
+                return answer === q[currentLang].correct;
+            } else if (q.type === 'tf') {
+                return answer === q[currentLang].correct;
+            } else if (q.type === 'fill') {
+                if (answer === undefined || answer === '') return false;
+                const correct = q[currentLang].answer.toLowerCase().trim();
+                const userAns = answer.toLowerCase().trim();
+                // التحقق المرن: مطابقة تامة أو احتواء
+                return userAns === correct || userAns.includes(correct) || correct.includes(userAns);
+            }
+            return false;
+        }
+
+        // عرض النتيجة والتقييم
+        function showResults() {
+            quizSubmitted = true;
+            let correctCount = 0;
+            let total = allQuestions.length;
+            const weakCategories = new Set();
+            const strongCategories = new Set();
+            const categoryCorrect = {};
+            const categoryTotal = {};
+
+            allQuestions.forEach((q, index) => {
+                const answer = userAnswers[index];
+                const isCorrect = checkAnswer(q, answer);
+                const card = document.getElementById('q-' + index);
+                const feedback = document.getElementById('feedback-' + index);
+                const cat = q.category;
+
+                // تتبع إحصاءات الفئة
+                if (!categoryTotal[cat]) { categoryTotal[cat] = 0; categoryCorrect[cat] = 0; }
+                categoryTotal[cat]++;
+
+                // إزالة الفئات السابقة
+                card.classList.remove('correct-answer', 'wrong-answer');
+
+                if (isCorrect) {
+                    correctCount++;
+                    categoryCorrect[cat]++;
+                    card.classList.add('correct-answer');
+                    feedback.className = 'feedback-box show ok';
+                    feedback.innerHTML = '✅ ' + (currentLang === 'ar' ? 'إجابة صحيحة! أحسنت.' : 'Correct! Well done.');
+                } else {
+                    card.classList.add('wrong-answer');
+                    feedback.className = 'feedback-box show bad';
+
+                    let correctAnswerText = '';
+                    if (q.type === 'mcq') {
+                        correctAnswerText = q[currentLang].options[q[currentLang].correct];
+                    } else if (q.type === 'tf') {
+                        correctAnswerText = q[currentLang].correct
+                            ? (currentLang === 'ar' ? 'صح (True)' : 'True')
+                            : (currentLang === 'ar' ? 'خطأ (False)' : 'False');
+                    } else if (q.type === 'fill') {
+                        correctAnswerText = q[currentLang].answer;
+                    }
+
+                    feedback.innerHTML = '❌ ' + (currentLang === 'ar' ? 'إجابة غير صحيحة.' : 'Incorrect.') +
+                        ' <br><span class="correct-answer-text">' + (currentLang === 'ar' ? 'الإجابة الصحيحة: ' : 'Correct answer: ') + correctAnswerText + '</span>';
+
+                    // تمييز الخيارات
+                    if (q.type === 'mcq') {
+                        const options = card.querySelectorAll('.q-option');
+                        options.forEach((optEl, optIndex) => {
+                            optEl.classList.remove('correct', 'incorrect');
+                            if (optIndex === q[currentLang].correct) optEl.classList.add('correct');
+                            if (optIndex === answer && answer !== q[currentLang].correct) optEl.classList.add('incorrect');
+                        });
+                    } else if (q.type === 'tf') {
+                        const btns = card.querySelectorAll('.tf-buttons button');
+                        btns.forEach((btn, btnIndex) => {
+                            btn.classList.remove('correct', 'incorrect');
+                            const val = btnIndex === 0; // true
+                            if (val === q[currentLang].correct) btn.classList.add('correct');
+                            else if (val === answer && answer !== q[currentLang].correct) btn.classList.add('incorrect');
+                        });
+                    } else if (q.type === 'fill') {
+                        const input = card.querySelector('.fill-input');
+                        if (input) {
+                            input.classList.add('incorrect');
+                        }
+                    }
+                }
+            });
+
+            // تحديد الفئات الضعيفة والقوية
+            for (const cat in categoryTotal) {
+                const ratio = categoryCorrect[cat] / categoryTotal[cat];
+                if (ratio < 0.6) {
+                    weakCategories.add(cat);
+                } else if (ratio >= 0.8) {
+                    strongCategories.add(cat);
+                }
+            }
+
+            // عرض النتيجة
+            const pct = Math.round((correctCount / total) * 100);
+            scoreDisplay.textContent = correctCount + ' / ' + total + ' (' + pct + '%)';
+
+            // رسالة التقييم
+            let msg = '';
+            let msgColor = '';
+            if (pct >= 90) {
+                msg = currentLang === 'ar' ? '🌟 ممتاز! أداء رائع جداً. أنت متمكن من المادة.' : '🌟 Excellent! Outstanding performance. You have mastered the material.';
+                msgColor = '#1e7e34';
+            } else if (pct >= 75) {
+                msg = currentLang === 'ar' ? '👍 جيد جداً! تحتاج فقط لمراجعة بسيطة لبعض النقاط.' : '👍 Very good! You only need a quick review of a few points.';
+                msgColor = '#2d6a4f';
+            } else if (pct >= 50) {
+                msg = currentLang === 'ar' ? '📖 مقبول. تحتاج إلى مراجعة بعض الأجزاء المهمة.' : '📖 Acceptable. You need to review some important sections.';
+                msgColor = '#f39c12';
+            } else {
+                msg = currentLang === 'ar' ? '📚 يحتاج إلى مراجعة شاملة. ركز على الأجزاء المذكورة أدناه.' : '📚 Comprehensive review needed. Focus on the sections listed below.';
+                msgColor = '#c0392b';
+            }
+            scoreMessage.textContent = msg;
+            scoreMessage.style.color = msgColor;
+
+            // قوائم المراجعة
+            weaknessList.innerHTML = '';
+            strengthList.innerHTML = '';
+
+            if (weakCategories.size > 0) {
+                weakCategories.forEach(cat => {
+                    const li = document.createElement('li');
+                    li.innerHTML = '🔸 ' + (categoryNames[currentLang][cat] || cat) +
+                        ' <span class="review-badge">' + (currentLang === 'ar' ? 'تحتاج مراجعة' : 'Review needed') + '</span>';
+                    weaknessList.appendChild(li);
+                });
+                weaknessSection.style.display = 'block';
+            } else {
+                weaknessSection.style.display = 'none';
+            }
+
+            if (strongCategories.size > 0) {
+                strongCategories.forEach(cat => {
+                    const li = document.createElement('li');
+                    li.textContent = '✅ ' + (categoryNames[currentLang][cat] || cat);
+                    strengthList.appendChild(li);
+                });
+                strengthSection.style.display = 'block';
+            } else {
+                strengthSection.style.display = 'none';
+            }
+
+            resultsPanel.classList.add('show');
+            resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // إعادة الاختبار
+        function restartQuiz() {
+            userAnswers = {};
+            quizSubmitted = false;
+            resultsPanel.classList.remove('show');
+            renderQuestions();
+            document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // تهيئة أولية
+        renderQuestions();
     </script>
 
 </body>
