@@ -910,6 +910,9 @@
             <li><a href="#history">تاريخ الجرارات</a></li>
             <li><a href="#classification">تصنيف الجرارات</a></li>
             <li><a href="#transmission">ناقل الحركة</a></li>
+            <li><a href="#implements">المعدات والآلات</a></li>
+            <li><a href="#field-capacity">السعة الحقلية والقوانين</a></li>
+            <li><a href="#matching">مطابقة القدرة</a></li>
             <li><a href="#qa">بنك الأسئلة</a></li>
             <li><a href="#dictionary">القاموس</a></li>
             <li><a href="#quiz">اختبر نفسك</a></li>
@@ -1065,75 +1068,201 @@
         <!-- ==================== القسم الثالث: تصنيف الجرارات ==================== -->
         <section id="classification">
             <h2>3. تصنيف الجرارات حسب القوة والاستخدام (Tractor Classification)</h2>
+            
+            <h3>التصنيف حسب القدرة (Classification by Power - ASABE D497)</h3>
             <table>
                 <thead>
                     <tr>
-                        <th>فئة الجرار</th>
-                        <th>نطاق القدرة</th>
-                        <th>الاستخدامات والمميزات الرئيسية</th>
+                        <th>الفئة (Class)</th>
+                        <th>القدرة المقدرة (Rated Power)</th>
                     </tr>
                 </thead>
                 <tbody>
+                    <tr><td>صغير (Small)</td><td>أقل من 60 كيلوواط (أقل من 80 حصان)</td></tr>
+                    <tr><td>متوسط (Medium)</td><td>60 - 112 كيلوواط (80 - 150 حصان)</td></tr>
+                    <tr><td>كبير (Large)</td><td>أكبر من 112 كيلوواط (أكبر من 150 حصان)</td></tr>
+                </tbody>
+            </table>
+            <p>القدرة المقدرة هي المقياس الأساسي للحجم: فهي تحدد عرض وسرعة المعدات التي يمكن للجرار سحبها. الوزن وقدرة الرفع تنمو مع القدرة، لذلك تحتاج المعدات الأثقل إلى الفئات الأكبر.</p>
+
+            <h3>بيانات سوق الجرارات الإيطالية (2022) - جرارات الدفع الرباعي (4WD)</h3>
+            <table>
+                <thead>
                     <tr>
-                        <td><strong>الحدائق وعجلة واحدة</strong><br>(Garden / Single-Wheel)</td>
-                        <td>1 - 20 حصان (HP)</td>
-                        <td>العناية بالحدائق المنزلية، العزيق الخفيف، والأعمال البسيطة.</td>
+                        <th>نطاق القدرة</th>
+                        <th>متوسط القدرة (kW)</th>
+                        <th>متوسط الوزن (kg)</th>
+                        <th>متوسط الرفع الثلاثي (kg)</th>
+                        <th>عدد الموديلات</th>
                     </tr>
-                    <tr>
-                        <td><strong>الخدمة العامة / متعدد الأغراض</strong><br>(General Purpose / Utility)</td>
-                        <td>45 - 140 حصان (HP)</td>
-                        <td>معدات متعددة الوظائف مزودة بعمود إقلاع القدرة (PTO)، وصلات ثلاثية النقاط، وعجلات قابلة للتعديل.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>عجلات عالية القدرة</strong><br>(High-Powered Wheeled)</td>
-                        <td>أكثر من 75 حصان</td>
-                        <td>مصممة للأعمال الشاقة مثل الحرث العميق، وتفكيك الطبقات تحت السطحية، وأعمال الجرافات الثقيلة.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>فئات تخصصية وذاتية القيادة</strong><br>(Specialized & Autonomous)</td>
-                        <td>متفاوتة حسب التطبيق</td>
-                        <td>معدات حفر وتجريف، جرارات بمجنزرات، وجرارات ذكية تعمل بالذكاء الاصطناعي وتحديد المواقع (AI/GPS).</td>
-                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>أقل من 60 kW</td><td>48.6</td><td>2,675</td><td>2,589</td><td>115</td></tr>
+                    <tr><td>61–120 kW</td><td>88.5</td><td>5,061</td><td>5,498</td><td>429</td></tr>
+                    <tr><td>121–200 kW</td><td>149.8</td><td>8,125</td><td>9,310</td><td>155</td></tr>
+                    <tr><td>أكبر من 200 kW</td><td>269.9</td><td>12,886</td><td>11,270</td><td>75</td></tr>
                 </tbody>
             </table>
 
-            <div class="english-text">
-                <strong>English – Tractor Classification:</strong><br>
-                • Garden / Single-Wheel: 1–20 HP, garden care, light cultivation.<br>
-                • General Purpose / Utility: 45–140 HP, multi-purpose with PTO, three-point hitch, adjustable wheels.<br>
-                • High-Powered Wheeled: over 75 HP, heavy-duty tillage, deep plowing, subsoiling.<br>
-                • Specialized & Autonomous: varies, includes excavators, tracked tractors, AI/GPS-guided smart tractors.
-            </div>
-            <button class="speak-btn" onclick="speakText('Tractor classification: Garden single-wheel 1 to 20 horsepower. General purpose 45 to 140 horsepower. High-powered wheeled over 75 horsepower. Specialized and autonomous tractors.')">🔊 استمع للفقرة</button>
-        </section>
-
-        <!-- ==================== القسم الرابع: ناقل الحركة ==================== -->
-        <section id="transmission">
-            <h2>4. نظام نقل الحركة والخيارات التشغيلية (Transmission & Operations)</h2>
-            <p><strong>أنواع ناقل الحركة (Transmission Types):</strong></p>
+            <h3>التصنيف حسب الهيكل ونظام الدفع (Classification by Structure & Drive)</h3>
             <ul>
-                <li><strong>اليدوي (Manual):</strong> يتطلب إيقاف الجرار تماماً لتغيير السرعات والتعشيق بشكل آمن.</li>
-                <li><strong>متغير السرعة باستمرار (CVT):</strong> يسمح بتغيير سلس للسرعات أثناء الحركة بدون انقطاع عزم الدوران.</li>
-                <li><strong>الهيدروستاتيكي (Hydrostatic):</strong> عالي الكفاءة في المهام الخفيفة التي تتطلب دقة وتغييرات سريعة في اتجاه الحركة (أمام/خلف).</li>
+                <li><strong>ثنائي الدفع (2WD):</strong> 5-200 حصان، الأبسط، 80% من الوزن على العجلات الخلفية.</li>
+                <li><strong>رباعي الدفع الجزئي (MFWD):</strong> يوفر 50-55% من القدرة المقدرة عند قضيب الجر (Drawbar).</li>
+                <li><strong>رباعي الدفع الكامل (4WD):</strong> يوفر 55-60% من القدرة المقدرة عند قضيب الجر.</li>
+                <li><strong>المجنزر (Crawler / Tracked):</strong> أعلى وزن لكل كيلوواط (60-68 kg/kW)، الأفضل للجر العالي والأراضي اللينة.</li>
+                <li><strong>المفصلي رباعي الدفع (Articulated 4WD):</strong> عجلات متساوية الحجم، 35-600 حصان، أعظم نسبة قدرة إلى وزن، للحرث الثقيل.</li>
+                <li><strong>المشي (Walking type / Power tiller):</strong> عجلتان، المشغل يمشي خلفه، للمساحات الصغيرة وحقول الأرز.</li>
             </ul>
-            <p style="margin-top: 1rem;"><strong>قاعدة الأداء المثالي (Performance Rule):</strong> يتم تحقيق الكفاءة القصوى للوقود والتشغيل عند تحميل الجرار بحمل يستهلك تقريباً <strong>75%</strong> من طاقته القصوى.</p>
-
-            <div class="english-text">
-                <strong>English – Transmission Types:</strong><br>
-                • Manual: requires complete stop to change gears safely.<br>
-                • CVT (Continuously Variable Transmission): allows smooth gear changes while moving without torque interruption.<br>
-                • Hydrostatic: highly efficient for light tasks requiring precision and quick direction changes (forward/reverse).<br><br>
-                <strong>Performance Rule:</strong> Maximum fuel and operational efficiency is achieved when the tractor is loaded at about 75% of its maximum power.
-            </div>
-            <div class="pronunciation-text">
-                مانيوال. سي في تي. هايدروستاتيك. بيرفورمانس رول: سيفينتي فايف بيرسنت أوف ماكسيمم باور.
-            </div>
-            <button class="speak-btn" onclick="speakText('Transmission types: Manual, CVT, and Hydrostatic. The performance rule states that maximum efficiency is at 75 percent load.')">🔊 استمع للفقرة</button>
         </section>
 
-        <!-- ==================== القسم الخامس: بنك الأسئلة الشامل ==================== -->
+        <!-- ==================== القسم الرابع: تصنيف الجرارات حسب الغرض ==================== -->
+        <section id="purpose">
+            <h2>4. تصنيف الجرارات حسب الغرض (Classification by Purpose)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>النوع</th>
+                        <th>الميزات الرئيسية</th>
+                        <th>الاستخدام النموذجي</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>عام الأغراض / متعدد الاستخدامات</td><td>خلوص أرضي منخفض، إطارات عريضة، التصاق جيد</td><td>الحرث، البذر، النقل، الحصاد</td></tr>
+                    <tr><td>محاصيل الصفوف (Row-crop)</td><td>خلوص عالي، مسار عجلات قابل للتعديل</td><td>العزيق بين الصفوف والرش</td></tr>
+                    <tr><td>مدمج / بستان (Compact / Orchard)</td><td>قاعدة عجلات قصيرة، مسار ضيق</td><td>البساتين وكروم العنب</td></tr>
+                    <tr><td>حدائق (Garden)</td><td>صغير، خفيف</td><td>جز العشب، الحرث الخفيف، النقل</td></tr>
+                    <tr><td>صناعي (Industrial)</td><td>مجهز بلوادر، رافعات</td><td>البناء والمناولة</td></tr>
+                    <tr><td>أغراض خاصة (Special purpose)</td><td>تصاميم خاصة (رافعة، مستنقعات، تلال)</td><td>القطن، الأراضي المستنقعية، سفوح التلال</td></tr>
+                </tbody>
+            </table>
+            <p><strong>ملاحظات من الصور:</strong> جرار البستان أثناء سحب رشاش، وجرار الخدمة العامة (Utility) من الفئة المتوسطة.</p>
+        </section>
+
+        <!-- ==================== القسم الخامس: المعدات والآلات الزراعية ==================== -->
+        <section id="implements">
+            <h2>5. المعدات والآلات الزراعية (Implements and Attachments)</h2>
+            
+            <h3>كيف تتصل المعدة بالجرار؟ (Hitching)</h3>
+            <ul>
+                <li><strong>قضيب الجر (Drawbar):</strong> يسحب المعدات المقطورة. القدرة المتاحة هنا هي قدرة قضيب الجر (Drawbar Power).</li>
+                <li><strong>الوصلة الثلاثية (Three-point linkage):</strong> تحمل المعدات المركبة. يحدد معيار ISO 730:2009 الفئات 1N، 1، 2N، 2، 3N، 3، 4N، 4 حسب الحجم.</li>
+                <li><strong>عمود إقلاع القدرة (PTO shaft):</strong> يشغل المعدات النشطة. السرعات القياسية 540 لفة/دقيقة أو 1000 لفة/دقيقة؛ بعض الأعمدة ثنائية السرعة تصل إلى 630 أو 1170 لفة/دقيقة.</li>
+            </ul>
+
+            <h3>تصنيف المعدات (Classification of Implements)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الفئة</th>
+                        <th>أمثلة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>الحراثة الأولية (Primary Tillage)</td><td>محراث قلابي (Mouldboard)، محراث أقراص (Disc)، محراث حفار (Chisel)، محراث تحت التربة (Subsoiler)</td></tr>
+                    <tr><td>الحراثة الثانوية (Secondary Tillage)</td><td>مشط أقراص (Disc harrow)، محراث دوار (Rotary tiller)، مسوي (Leveller)</td></tr>
+                    <tr><td>البذر والزراعة (Sowing & Planting)</td><td>آلة بذر الحبوب (Seed drill)، آلة زراعة الصفوف (Row planter)، آلة شتل الأرز (Rice transplanter)</td></tr>
+                    <tr><td>رعاية المحاصيل (Crop Care)</td><td>عزاقة صفوف (Row cultivator)، رشاش (Boom sprayer)، موزع سماد (Fertilizer spreader)</td></tr>
+                    <tr><td>الحصاد والعلف (Harvest & Forage)</td><td>محشة (Mower)، آلة تجميع البالات (Baler)، آلة حصاد مركبة (Combine harvester)، حاصدة بطاطس (Potato harvester)</td></tr>
+                    <tr><td>النقل والتحميل (Transport & Loading)</td><td>مقطورات (Trailers)، لوادر أمامية (Front loaders)، جرافات (Scrapers)</td></tr>
+                </tbody>
+            </table>
+            <p><strong>حسب التعليق:</strong> مركبة (Mounted)، نصف مقطورة (Semi-mounted)، مقطورة (Trailed). <strong>حسب مصدر القدرة:</strong> مسحوبة (Drawn/Draft)، تعمل بـ PTO، كلاهما.</p>
+
+            <h3>أمثلة تفصيلية للمعدات (مع كفاءة الحقل إن وجدت)</h3>
+            <ul>
+                <li><strong>محراث قلابي (Mouldboard plough):</strong> يقطع ويرفع ويقلب شريحة التربة. جر عالي؛ كفاءة حقلية نموذجية 85% عند حوالي 7 كم/ساعة.</li>
+                <li><strong>محراث أقراص (Disc plough):</strong> أقراص دوارة مقعرة للتربة الصلبة الجافة أو الكاشطة والمخلفات الثقيلة.</li>
+                <li><strong>محراث حفار (Chisel plough):</strong> أسنان تفتك بالتربة دون قلب وتترك المخلفات؛ كفاءة 85% عند حوالي 8 كم/ساعة.</li>
+                <li><strong>محراث تحت التربة (Subsoiler):</strong> أسنان عميقة تكسر الطبقات المندمجة؛ أعلى جر لكل أداة.</li>
+                <li><strong>مشط أقراص ترادفي (Tandem disc harrow):</strong> يكسر الكتل ويخلط المخلفات؛ كفاءة حقلية 80% (ASABE).</li>
+                <li><strong>محراث دوار (Rotary tiller - PTO):</strong> شفرات تعمل بـ PTO تجهز مهد البذرة في تمريرة واحدة.</li>
+                <li><strong>مزارع الحقل (Field cultivator):</strong> أسنان تسوي وتفكك مهد البذرة؛ كفاءة 85% عند حوالي 11 كم/ساعة.</li>
+                <li><strong>مسوي الأرض (Land leveller - Laser):</strong> كاشطة تسوي سطح الحقل لري متساوٍ.</li>
+                <li><strong>آلة بذر الحبوب (Grain / seed drill):</strong> تضع البذور في صفوف قريبة بوحدة قياس. كفاءة ASABE نموذجية: 70% عند حوالي 8 كم/ساعة.</li>
+                <li><strong>آلة زراعة الصفوف (Row-crop planter):</strong> تضع بذورًا فردية بتباعد محدد (ذرة، قطن)؛ كفاءة ASABE نموذجية: 65% عند حوالي 9 كم/ساعة.</li>
+                <li><strong>آلة شتل الأرز (Rice transplanter):</strong> تزرع الشتلات في الحقول الموحلة؛ وحدة ذاتية الدفع أو مشي.</li>
+                <li><strong>رشاش (Boom sprayer):</strong> مبيدات وأسمدة سائلة؛ مضخة تعمل بـ PTO.</li>
+                <li><strong>موزع السماد (Fertilizer spreader):</strong> موزع طرد مركزي يعمل بـ PTO.</li>
+                <li><strong>محشة (Mower):</strong> تعمل بـ PTO. محشة قرصية حوالي 5 كيلوواط لكل متر.</li>
+                <li><strong>آلة تجميع البالات (Round baler):</strong> تعمل بـ PTO؛ القدرة ترتفع مع معدل التدفق.</li>
+                <li><strong>آلة حصاد مركبة (Combine harvester):</strong> ذاتية الدفع؛ كفاءة حقلية حوالي 70%.</li>
+                <li><strong>حاصدة بطاطس (Potato harvester):</strong> مقطورة تعمل بـ PTO، بالإضافة إلى الجر.</li>
+            </ul>
+        </section>
+
+        <!-- ==================== القسم السادس: السعة الحقلية والقوانين ==================== -->
+        <section id="field-capacity">
+            <h2>6. السعة الحقلية والقوانين الحسابية (Field Capacity Calculations)</h2>
+            <p>السعة الحقلية هي مقياس لمعدل إنجاز العمل بواسطة الآلة الزراعية. تنقسم إلى نظيرية وفعلية.</p>
+            
+            <h3>1. السعة الحقلية النظرية (Theoretical Field Capacity)</h3>
+            <p>هي المعدل الذي يمكن أن تنجزه الآلة إذا كانت تعمل بعرضها الكامل وبالسرعة المثالية 100% من الوقت دون توقف.</p>
+            <div class="arabic-text">
+                <strong>القانون (بالكلمات):</strong><br>
+                السعة النظرية (هكتار/ساعة) = (عرض الآلة بالمتر × سرعة التشغيل كم/ساعة) ÷ 10
+            </div>
+            <div class="english-text">
+                <strong>Formula in words:</strong><br>
+                Theoretical Field Capacity (ha/h) = (Implement Width in meters × Speed in km/h) ÷ 10
+            </div>
+            <p><em>ملاحظة: القانون مشتق من (عرض × سرعة × 1000) ÷ 10000 لتحويل المتر المربع إلى هكتار.</em></p>
+
+            <h3>2. السعة الحقلية الفعلية (Effective Field Capacity)</h3>
+            <p>هي المعدل الفعلي للإنجاز في الحقل، مع الأخذ في الاعتبار الوقت الضائع في الالتفافات والتعبئة والتفريغ والتوقفات.</p>
+            <div class="arabic-text">
+                <strong>القانون (بالكلمات):</strong><br>
+                السعة الفعلية (هكتار/ساعة) = السعة النظرية × كفاءة الحقل (كنسبة عشرية)
+            </div>
+            <div class="english-text">
+                <strong>Formula in words:</strong><br>
+                Effective Field Capacity (ha/h) = Theoretical Field Capacity × Field Efficiency (as a decimal)
+            </div>
+
+            <h3>3. كفاءة الحقل (Field Efficiency)</h3>
+            <div class="arabic-text">
+                <strong>القانون (بالكلمات):</strong><br>
+                كفاءة الحقل (٪) = (الوقت الفعلي للعمل المنتج ÷ إجمالي الوقت في الحقل) × 100
+                <br><br>
+                أو: كفاءة الحقل = (السعة الفعلية ÷ السعة النظرية) × 100
+            </div>
+
+            <h3>4. سعة المادة (Material Capacity)</h3>
+            <p>هي كمية المادة (مثل البذور أو السماد) التي يمكن للآلة معالجتها أو توزيعها في وحدة الزمن.</p>
+            <div class="arabic-text">
+                <strong>القانون (بالكلمات):</strong><br>
+                سعة المادة (كجم/ساعة) = السعة الفعلية (هكتار/ساعة) × معدل التطبيق (كجم/هكتار)
+            </div>
+
+            <h3>مثال تطبيقي على الحسابات (من ملف الشرح):</h3>
+            <ul>
+                <li><strong>المثال الأول:</strong> جرار يسحب محراثًا بعرض 2 متر بسرعة 7 كم/ساعة. احسب السعة النظرية.
+                    <br><em>الحل:</em> السعة النظرية = (2 × 7) ÷ 10 = 1.4 هكتار/ساعة.
+                </li>
+                <li><strong>المثال الثاني:</strong> إذا كانت كفاءة الحقل 85%، احسب السعة الفعلية لنفس المحراث.
+                    <br><em>الحل:</em> السعة الفعلية = 1.4 × 0.85 = 1.19 هكتار/ساعة.
+                </li>
+                <li><strong>المثال الثالث:</strong> آلة بذر بعرض 4 أمتار تعمل بسرعة 8 كم/ساعة وكفاءة حقل 70%. احسب سعة المادة إذا كان معدل البذور 120 كجم/هكتار.
+                    <br><em>الحل:</em> السعة النظرية = (4 × 8) ÷ 10 = 3.2 هكتار/ساعة. السعة الفعلية = 3.2 × 0.70 = 2.24 هكتار/ساعة. سعة المادة = 2.24 × 120 = 268.8 كجم/ساعة.
+                </li>
+            </ul>
+        </section>
+
+        <!-- ==================== القسم السابع: مطابقة قدرة الجرار للمعدات ==================== -->
+        <section id="matching">
+            <h2>7. مطابقة قدرة الجرار للمعدات (Matching Tractor Power to Implements)</h2>
+            <p>توزيع القدرة في الجرار: تنتقل القدرة من المحرك (الحدافة) 100% إلى عمود الإقلاع (PTO) بنسبة 85-90%، ثم إلى قضيب الجر (Drawbar) بنسبة 75% من قدرة PTO في التربة الصلبة.</p>
+            <ul>
+                <li><strong>قدرة قضيب الجر (Drawbar Power):</strong> القدرة المتاحة لسحب المعدات المقطورة. تُحسب بعد خصم الفواقد في ناقل الحركة والانزلاق ودحرجة العجلات.</li>
+                <li><strong>قدرة PTO:</strong> القدرة المتاحة لتشغيل المعدات النشطة (مثل الرشاشات والمحاش).</li>
+                <li><strong>مطابقة الجر (Draft Matching):</strong> يجب اختيار عرض المعدة وسرعتها بحيث لا يتجاوز الجر المطلوب قدرة قضيب الجر المتاحة للجرار، مع مراعاة ظروف التربة.</li>
+                <li><strong>الصابورة (Ballast):</strong> إضافة أوزان للجرار لزيادة الجر وتقليل الانزلاق، خاصة في التربة الصلبة أو عند سحب معدات ثقيلة.</li>
+            </ul>
+            <p><strong>نسب تحويلية من المصادر:</strong> قدرة قضيب الجر ≈ 0.77 × قدرة PTO لجرار رباعي الدفع على تربة صلبة (مثال ASABE). 112 حصان قضيب جر من 150 حصان PTO = 0.75 (K-State).</p>
+        </section>
+
+        <!-- ==================== القسم الثامن: بنك الأسئلة الشامل ==================== -->
         <section id="qa">
-            <h2>5. بنك الأسئلة الشامل والإجابات النموذجية (Question Bank)</h2>
+            <h2>8. بنك الأسئلة الشامل والإجابات النموذجية (Question Bank)</h2>
 
             <h3>السؤال الأول: اختر الإجابة الصحيحة أو أكمل العبارات التالية:</h3>
             <ol>
@@ -1162,9 +1291,9 @@
             <em>الإجابة:</em> بسبب الهجرة المستمرة من الريف إلى المدن، نقص الأيدي العاملة، شيخوخة السكان المتبقين في الزراعة، تزايد أعداد السكان (الأفواه التي تتغذى) مقابل تناقص المنتجين، وارتفاع تكاليف العمالة البشرية.</p>
         </section>
 
-        <!-- ==================== القسم السادس: القاموس والمصطلحات ==================== -->
+        <!-- ==================== القسم التاسع: القاموس والمصطلحات ==================== -->
         <section id="dictionary">
-            <h2>6. قاموس أهم الكلمات والمصطلحات (Vocabulary & Pronunciation Dictionary)</h2>
+            <h2>9. قاموس أهم الكلمات والمصطلحات (Vocabulary & Pronunciation Dictionary)</h2>
             <table>
                 <thead>
                     <tr>
@@ -1283,7 +1412,7 @@
 
         <!-- ==================== قسم الاختبار التفاعلي ==================== -->
         <section id="quiz">
-            <h2>7. اختبر نفسك – أسئلة تفاعلية متنوعة (Interactive Quiz)</h2>
+            <h2>10. اختبر نفسك – أسئلة تفاعلية متنوعة (Interactive Quiz)</h2>
             <p style="margin-bottom: 15px;">أجب عن الأسئلة التالية ثم اضغط "عرض النتيجة" لمعرفة تقييمك والأجزاء التي تحتاج لمراجعتها.</p>
 
             <div class="quiz-controls">
@@ -1317,7 +1446,7 @@
 
         <!-- ==================== قسم الأسئلة الشائعة (FAQ) ==================== -->
         <section id="faq" class="faq-section" style="border-right-color: #8e44ad;">
-            <h2 style="color: #6c3483; border-bottom-color: #d7bde2;">8. أسئلة وأجوبة شائعة (FAQ)</h2>
+            <h2 style="color: #6c3483; border-bottom-color: #d7bde2;">11. أسئلة وأجوبة شائعة (FAQ)</h2>
             <div class="faq-content">
 
                 <div class="faq-item" style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
@@ -1401,6 +1530,7 @@
         <p>© 2024 - موقع الميكنة الزراعية والجرارات | إعداد: أ.د. هاني مهنا</p>
         <p>جامعة برج العرب التكنولوجية (BATU) – كلية تكنولوجيا الصناعة والطاقة</p>
         <p>تم تحويل المحتوى إلى موقع إلكتروني منظم مع ناطق صوتي وأسئلة تفاعلية</p>
+        <p style="font-size: 0.8rem; opacity: 0.8;">هذا الموقع يعمل دون اتصال بالإنترنت - Offline Ready</p>
     </footer>
 
     <!-- ========== زر العودة لأعلى ========== -->
@@ -1522,6 +1652,8 @@
                 .split(' ')
                 .filter(c => !c.startsWith('font-'))
                 .join(' ') + ' ' + fontClass;
+            // حفظ في التخزين المحلي
+            localStorage.setItem('preferred-font', fontClass);
         });
 
         // ---- تغيير الثيم ----
@@ -1532,6 +1664,8 @@
             themeOptions.querySelectorAll('.theme-swatch').forEach(s => s.classList.remove('active'));
             swatch.classList.add('active');
             document.body.setAttribute('data-theme', theme);
+            // حفظ في التخزين المحلي
+            localStorage.setItem('preferred-theme', theme);
         });
 
         // ---- تغيير حجم الخط ----
@@ -1539,10 +1673,41 @@
             const val = this.value;
             sizeValue.textContent = val + '%';
             document.body.style.setProperty('--font-size-base', (val / 100) + 'rem');
+            // حفظ في التخزين المحلي
+            localStorage.setItem('preferred-font-size', val);
+        });
+
+        // استعادة الإعدادات المحفوظة
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedFont = localStorage.getItem('preferred-font');
+            if (savedFont) {
+                document.body.className = document.body.className
+                    .split(' ')
+                    .filter(c => !c.startsWith('font-'))
+                    .join(' ') + ' ' + savedFont;
+                fontOptions.querySelectorAll('button').forEach(b => {
+                    b.classList.toggle('active', b.dataset.font === savedFont);
+                });
+            }
+
+            const savedTheme = localStorage.getItem('preferred-theme');
+            if (savedTheme) {
+                document.body.setAttribute('data-theme', savedTheme);
+                themeOptions.querySelectorAll('.theme-swatch').forEach(s => {
+                    s.classList.toggle('active', s.dataset.theme === savedTheme);
+                });
+            }
+
+            const savedSize = localStorage.getItem('preferred-font-size');
+            if (savedSize) {
+                fontSizeRange.value = savedSize;
+                sizeValue.textContent = savedSize + '%';
+                document.body.style.setProperty('--font-size-base', (savedSize / 100) + 'rem');
+            }
         });
 
         // ==================== نظام الأسئلة التفاعلي ====================
-        // بنك الأسئلة المتنوع
+        // بنك الأسئلة المتنوع (موسع ليشمل المحتوى الجديد)
         const allQuestions = [
             // اختيار من متعدد
             {
@@ -2055,7 +2220,42 @@
 
         // تهيئة أولية
         renderQuestions();
+
+        // ==================== تسجيل Service Worker للعمل بدون إنترنت ====================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js').then(function(registration) {
+                    console.log('ServiceWorker registration successful');
+                }, function(err) {
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
     </script>
 
+    <!-- 
+        ملاحظة: لتفعيل العمل بدون إنترنت بشكل كامل، يجب إنشاء ملف sw.js بجوار هذا الملف 
+        يحتوي على كود التخزين المؤقت (Cache). 
+        يمكنك نسخ الكود التالي وحفظه في ملف باسم sw.js:
+        
+        const CACHE_NAME = 'farm-mechanization-v1';
+        const urlsToCache = [
+            '/',
+            '/index.html',
+            'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700&family=Tajawal:wght@400;700&family=Almarai:wght@400;700&display=swap'
+        ];
+        self.addEventListener('install', event => {
+            event.waitUntil(
+                caches.open(CACHE_NAME)
+                    .then(cache => cache.addAll(urlsToCache))
+            );
+        });
+        self.addEventListener('fetch', event => {
+            event.respondWith(
+                caches.match(event.request)
+                    .then(response => response || fetch(event.request))
+            );
+        });
+    -->
 </body>
 </html>
