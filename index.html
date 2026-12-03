@@ -156,47 +156,214 @@
             margin-top: 10px;
         }
 
-        /* ========== شريط التنقل ========== */
-        nav {
-            background-color: var(--nav-bg);
-            padding: 0.8rem;
-            text-align: center;
+        /* ========== الأيقونات (SVG) ========== */
+        .ico {
+            width: 1.15em;
+            height: 1.15em;
+            flex: none;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            vertical-align: -0.18em;
+        }
+
+        /* ========== شريط الجوال ========== */
+        .mobile-bar {
+            display: none;
             position: sticky;
             top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 5px;
-        }
-
-        nav ul li a {
+            z-index: 1100;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: var(--nav-bg);
             color: var(--nav-text);
-            text-decoration: none;
-            margin: 0 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+        }
+
+        .mobile-bar-title {
+            flex: 1;
+            min-width: 0;
+            font-size: 0.95rem;
+            font-weight: bold;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .nav-toggle,
+        .sidebar-close {
+            background: rgba(255,255,255,0.14);
+            color: var(--nav-text);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: background var(--transition-speed);
+        }
+
+        .nav-toggle:hover,
+        .sidebar-close:hover {
+            background: rgba(255,255,255,0.28);
+        }
+
+        .nav-toggle .ico,
+        .sidebar-close .ico {
+            width: 22px;
+            height: 22px;
+        }
+
+        .sidebar-close { display: none; }
+
+        .nav-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1050;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-speed);
+        }
+
+        body.nav-open .nav-overlay {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ========== التخطيط: قائمة جانبية + المحتوى ========== */
+        .layout {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        nav.sidebar {
+            flex: 0 0 270px;
+            width: 270px;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            border-top: 4px solid var(--secondary-color);
+            box-shadow: var(--shadow);
+            padding: 0.9rem 0.7rem 1rem;
+            position: sticky;
+            top: 1.25rem;
+            align-self: flex-start;
+            max-height: calc(100vh - 2.5rem);
+            overflow-y: auto;
+            z-index: 1001;
+            transition: background-color var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        nav.sidebar .nav-title {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            color: var(--primary-color);
             font-weight: bold;
             font-size: 0.95rem;
-            padding: 6px 12px;
-            border-radius: 5px;
-            transition: background var(--transition-speed), color var(--transition-speed);
-            display: inline-block;
+            padding: 0 0.55rem 0.65rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 0.5rem;
         }
 
-        nav ul li a:hover {
-            color: var(--nav-hover);
-            background-color: rgba(255,255,255,0.08);
+        nav.sidebar ul {
+            list-style: none;
+            display: block;
+        }
+
+        nav.sidebar ul li a {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.55rem 0.7rem;
+            margin-bottom: 0.15rem;
+            border-radius: 8px;
+            border-inline-start: 3px solid transparent;
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background var(--transition-speed), color var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        nav.sidebar ul li a .ico {
+            width: 17px;
+            height: 17px;
+            color: var(--secondary-color);
+        }
+
+        nav.sidebar ul li a:hover {
+            background-color: rgba(45,106,79,0.12);
+            color: var(--primary-color);
+        }
+
+        nav.sidebar ul li a.active {
+            background-color: var(--primary-color);
+            color: #fff;
+            border-inline-start-color: var(--accent-color);
+        }
+
+        nav.sidebar ul li a.active .ico {
+            color: #fff;
+        }
+
+        /* ========== القائمة الجانبية على الشاشات الصغيرة ========== */
+        @media (max-width: 900px) {
+            .mobile-bar { display: flex; }
+            .layout {
+                display: block;
+                margin: 1.25rem auto;
+                padding: 0 0.8rem;
+            }
+            nav.sidebar {
+                position: fixed;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                width: 82vw;
+                max-width: 320px;
+                height: 100%;
+                max-height: none;
+                border-radius: 0;
+                border-top: none;
+                border-inline-start: 4px solid var(--secondary-color);
+                transform: translateX(105%);
+                transition: transform 0.3s ease;
+                z-index: 1200;
+                padding: 0.7rem 0.7rem 1.2rem;
+            }
+            body.nav-open nav.sidebar { transform: translateX(0); }
+            .sidebar-close {
+                display: grid;
+                margin-bottom: 0.6rem;
+                margin-inline-start: auto;
+                background: rgba(0,0,0,0.06);
+                border: 1px solid var(--border-color);
+                color: var(--text-color);
+            }
+            .sidebar-close:hover {
+                background: var(--primary-color);
+                border-color: var(--primary-color);
+                color: #fff;
+            }
+            section, header { scroll-margin-top: 68px; }
         }
 
         /* ========== الحاوية ========== */
-        .container {
-            max-width: 1200px;
-            margin: 2rem auto;
-            padding: 0 1rem;
+        main.container {
+            flex: 1 1 auto;
+            min-width: 0;
+            max-width: none;
+            margin: 0;
+            padding: 0 0 2rem;
         }
 
         section {
@@ -304,7 +471,7 @@
         }
 
         .pronunciation-text::before {
-            content: "🗣️ النطق بالعربي: ";
+            content: "النطق بالعربي: ";
             font-weight: bold;
             font-style: normal;
             color: #b7950b;
@@ -343,6 +510,53 @@
             margin-right: 10px;
             transition: background 0.3s, transform 0.15s;
             font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            line-height: 1;
+        }
+
+        .speak-btn .ico {
+            width: 15px;
+            height: 15px;
+        }
+
+        .speak-btn.small .ico {
+            width: 14px;
+            height: 14px;
+        }
+
+        .settings-btn .ico {
+            width: 26px;
+            height: 26px;
+        }
+
+        .contact-info .ico {
+            width: 15px;
+            height: 15px;
+            margin-inline-end: 2px;
+        }
+
+        .developer-btn .ico {
+            width: 18px;
+            height: 18px;
+            margin-inline-end: 4px;
+        }
+
+        .foot-ico {
+            width: 13px;
+            height: 13px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            vertical-align: -2px;
+        }
+
+        h2 .ico, h3 .ico, h4 .ico {
+            width: 1.05em;
+            height: 1.05em;
         }
 
         .speak-btn:hover {
@@ -876,8 +1090,6 @@
         @media (max-width: 700px) {
             header h1 { font-size: 1.6rem; }
             header h2 { font-size: 1rem; }
-            nav ul { gap: 2px; }
-            nav ul li a { font-size: 0.78rem; padding: 4px 8px; margin: 0 2px; }
             section { padding: 1rem; }
             .settings-panel { width: 100vw; left: -100vw; }
             .theme-options { grid-template-columns: repeat(3, 1fr); }
@@ -889,7 +1101,6 @@
 
         @media (max-width: 480px) {
             header h1 { font-size: 1.3rem; }
-            nav ul li a { font-size: 0.7rem; padding: 3px 6px; }
             .q-options { gap: 6px; }
             .q-option { padding: 8px 10px; font-size: 0.88rem; }
             .tf-buttons { flex-direction: column; }
@@ -902,23 +1113,14 @@
 </head>
 <body class="font-default" data-theme="default">
 
-    <!-- ========== شريط التنقل ========== -->
-    <nav>
-        <ul>
-            <li><a href="#home">🏠 الرئيسية</a></li>
-            <li><a href="#intro">المفهوم والأهمية</a></li>
-            <li><a href="#history">تاريخ الجرارات</a></li>
-            <li><a href="#classification">تصنيف الجرارات</a></li>
-            <li><a href="#transmission">ناقل الحركة</a></li>
-            <li><a href="#implements">المعدات والآلات</a></li>
-            <li><a href="#field-capacity">السعة الحقلية والقوانين</a></li>
-            <li><a href="#matching">مطابقة القدرة</a></li>
-            <li><a href="#qa">بنك الأسئلة</a></li>
-            <li><a href="#dictionary">القاموس</a></li>
-            <li><a href="#quiz">اختبر نفسك</a></li>
-            <li><a href="#faq">أسئلة شائعة</a></li>
-        </ul>
-    </nav>
+    <!-- ========== شريط الجوال ========== -->
+    <div class="mobile-bar">
+        <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sidebar">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+        </button>
+        <span class="mobile-bar-title">الميكنة الزراعية والجرارات</span>
+    </div>
+    <div class="nav-overlay" id="navOverlay"></div>
 
     <!-- ========== الهيدر ========== -->
     <header id="home">
@@ -927,12 +1129,37 @@
         <div class="contact-info">
             <p><strong>أ.د. هاني مهنا</strong> – أستاذ الهندسة الزراعية</p>
             <p>كلية تكنولوجيا الصناعة والطاقة – جامعة برج العرب التكنولوجية (BATU)</p>
-            <p>📧 mr.mehana@gmail.com | 📱 +2 01124998404</p>
+            <p><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> mr.mehana@gmail.com</span> &nbsp;|&nbsp; <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +2 01124998404</span></p>
         </div>
     </header>
 
-    <!-- ========== الحاوية الرئيسية ========== -->
-    <div class="container">
+    <!-- ========== القائمة الجانبية والمحتوى ========== -->
+    <div class="layout">
+    <!-- ========== القائمة الجانبية ========== -->
+    <nav class="sidebar" id="sidebar" aria-label="محتويات المادة">
+        <button class="sidebar-close" id="sidebarClose" aria-label="إغلاق القائمة">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <div class="nav-title">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+            <span>محتويات المادة</span>
+        </div>
+        <ul>
+            <li><a href="#home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>الرئيسية</span></a></li>
+            <li><a href="#intro"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span>المفهوم والأهمية</span></a></li>
+            <li><a href="#history"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>تاريخ الجرارات</span></a></li>
+            <li><a href="#classification"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg><span>تصنيف الجرارات</span></a></li>
+            <li><a href="#transmission"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>ناقل الحركة</span></a></li>
+            <li><a href="#implements"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>المعدات والآلات</span></a></li>
+            <li><a href="#field-capacity"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M8 11h.01"/><path d="M12 11h.01"/><path d="M16 11h.01"/><path d="M8 15h.01"/><path d="M12 15h.01"/><path d="M16 15h.01"/><path d="M8 19h.01"/><path d="M12 19h.01"/><path d="M16 19h.01"/></svg><span>السعة الحقلية والقوانين</span></a></li>
+            <li><a href="#matching"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span>مطابقة القدرة</span></a></li>
+            <li><a href="#qa"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>بنك الأسئلة</span></a></li>
+            <li><a href="#dictionary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>القاموس</span></a></li>
+            <li><a href="#quiz"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg><span>اختبر نفسك</span></a></li>
+            <li><a href="#faq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>أسئلة شائعة</span></a></li>
+        </ul>
+    </nav>
+    <main class="container" id="main">
 
         <!-- ==================== القسم الأول: المفهوم والأهمية ==================== -->
         <section id="intro">
@@ -953,7 +1180,7 @@
             <div class="pronunciation-text">
                 ميكانيزيشن إز ذا ديزاين، مانيفاكتشر، آند أبلِكيشن أوف تولز آند ميكانيكال باور سورسز إن أجريكالتشر تو ريبليس ليميتد هيومان آند أنيمال إنيرجي.
             </div>
-            <button class="speak-btn" onclick="speakText('Mechanization is the use of machines to replace human and animal energy.')">🔊 استمع للفقرة</button>
+            <button class="speak-btn" onclick="speakText('Mechanization is the use of machines to replace human and animal energy.')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> استمع للفقرة</button>
 
             <h3>لماذا الميكنة ضرورية وحاسمة في القطاع الزراعي؟</h3>
             <ul>
@@ -976,7 +1203,7 @@
             <div class="pronunciation-text">
                 رورال أوربان مايجريشن. ليبور شورتيدجز. آن إيدجينج بوبيوليشين ريمينينج إن ذي أجريكالتشرال سيكتور. إنكريس إن نامبر أوف ماوثس تو فيد. ديكريس إن نامبر أوف بروديوسرز. مان آز أ باور يونيت إز فيري إفيكتيف آند إنفيسنت. هاي بروداكشن كوست (ليبور). ريديوسيس دي بيندنسي أون ليبور.
             </div>
-            <button class="speak-btn" onclick="speakText('Why mechanization is critical: rural-urban migration, labor shortages, aging population, and high production costs.')">🔊 استمع للفقرة</button>
+            <button class="speak-btn" onclick="speakText('Why mechanization is critical: rural-urban migration, labor shortages, aging population, and high production costs.')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> استمع للفقرة</button>
 
             <h3>أهداف الميكنة الزراعية وأسبابها:</h3>
             <div class="grid">
@@ -1008,7 +1235,7 @@
             <div class="pronunciation-text">
                 تو إنكريس ذا بروداكتيفيتي بير أجريكالتشرال ووركرز. تو تشينج ذا كاراكتر أوف فارم وورك، ميكينج إت ليس أرجووس آند مور أتراكتيف. ريديوس ذا درادجيري أوف فارم وورك. تو إنكريس ذا تايملينيس آند كواليتي أوف فارم وورك.
             </div>
-            <button class="speak-btn" onclick="speakText('The objectives of mechanization are to increase productivity, reduce drudgery, and improve timeliness and quality of farm work.')">🔊 استمع للفقرة</button>
+            <button class="speak-btn" onclick="speakText('The objectives of mechanization are to increase productivity, reduce drudgery, and improve timeliness and quality of farm work.')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> استمع للفقرة</button>
 
             <h3 style="margin-top: 1.5rem; color: #c92a2a;">عيوب الآلات الزراعية (Disadvantages of Farm Machinery):</h3>
             <ul>
@@ -1027,7 +1254,7 @@
             <div class="pronunciation-text">
                 سوييل كومباكتشن. فورميشين أوف هارد بان. لوس أوف سوييل ستراكشر. ريداكشن إن ييلد. ريداكشن إن كواليتي.
             </div>
-            <button class="speak-btn" onclick="speakText('Disadvantages include soil compaction, hard pan formation, loss of soil structure, and reduction in yield and quality.')">🔊 استمع للفقرة</button>
+            <button class="speak-btn" onclick="speakText('Disadvantages include soil compaction, hard pan formation, loss of soil structure, and reduction in yield and quality.')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> استمع للفقرة</button>
 
             <h3>أمثلة على أدوات الميكنة:</h3>
             <ul>
@@ -1062,7 +1289,7 @@
             <div class="pronunciation-text">
                 ستيم إيرا. بورتيدل ستيم إنجينز. جاسولين بريكثرو. جون فروليش. فوردسون تراكتور. 77% أوف ذا يو إس ماركت باي 1923.
             </div>
-            <button class="speak-btn" onclick="speakText('Tractor history: Steam era, gasoline breakthrough by John Froelich in 1892, and the Fordson tractor in 1917 which captured 77 percent of the US market by 1923.')">🔊 استمع للفقرة</button>
+            <button class="speak-btn" onclick="speakText('Tractor history: Steam era, gasoline breakthrough by John Froelich in 1892, and the Fordson tractor in 1917 which captured 77 percent of the US market by 1923.')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> استمع للفقرة</button>
         </section>
 
         <!-- ==================== القسم الثالث: تصنيف الجرارات ==================== -->
@@ -1308,103 +1535,103 @@
                         <td class="vocab-english"><strong>Mechanization</strong></td>
                         <td class="vocab-pronounce">ميكانيزيشن</td>
                         <td class="vocab-arabic">الميكنة / استخدام الآلات</td>
-                        <td><button class="speak-btn small" onclick="speakText('Mechanization')">🔊</button></td>
+                        <td><button class="speak-btn small" onclick="speakText('Mechanization')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></td>
                     </tr>
                     <tr>
                         <td class="vocab-english"><strong>Agricultural Sector</strong></td>
                         <td class="vocab-pronounce">أجريلتشرال سيكتور</td>
                         <td class="vocab-arabic">القطاع الزراعي</td>
-                        <td><button class="speak-btn small" onclick="speakText('Agricultural Sector')">🔊</button></td>
+                        <td><button class="speak-btn small" onclick="speakText('Agricultural Sector')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></td>
                     </tr>
                     <tr>
                         <td class="vocab-english"><strong>Labor Shortages</strong></td>
                         <td class="vocab-pronounce">ليبر شورتيجز</td>
                         <td class="vocab-arabic">نقص العمالة</td>
-                        <td><button class="speak-btn small" onclick="speakText('Labor Shortages')">🔊</button></td>
+                        <td><button class="speak-btn small" onclick="speakText('Labor Shortages')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></td>
                     </tr>
                     <tr>
                         <td class="vocab-english"><strong>Rural-Urban Migration</strong></td>
                         <td class="vocab-pronounce">رورال أربان ماجريشن</td>
                         <td class="vocab-arabic">الهجرة من الريف إلى المدن</td>
-                        <td><button class="speak-btn small" onclick="speakText('Rural-Urban Migration')">🔊</button></td>
+                        <td><button class="speak-btn small" onclick="speakText('Rural-Urban Migration')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></td>
                     </tr>
                     <tr>
                         <td class="vocab-english"><strong>Drudgery</strong></td>
                         <td class="vocab-pronounce">درودجري</td>
                         <td class="vocab-arabic">الأعمال الشاقة / المجهدة بدنياً</td>
-                        <td><button class="speak-btn small" onclick="speakText('Drudgery')">🔊</button></td>
+                        <td><button class="speak-btn small" onclick="speakText('Drudgery')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></td>
                     </tr>
                     <tr>
                         <td class="vocab-english"><strong>Soil Compaction</strong></td>
                         <td class="vocab-pronounce">صويل كومباكشن</td>
                         <td class="vocab-arabic">انضغاط التربة</td>
-                        <td><button class="speak-btn small" onclick="speakText('Soil Compaction')">🔊</button></td>
+                        <td><button class="speak-btn small" onclick="speakText('Soil Compaction')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></td>
                     </tr>
                     <tr>
                         <td class="vocab-english"><strong>Hard Pan</strong></td>
                         <td class="vocab-pronounce">هارد بان</td>
                         <td class="vocab-arabic">الطبقة الصلبة تحت السطحية في التربة</td>
-                        <td><button class="speak-btn small" onclick="speakText('Hard Pan')">🔊</button></td>
+                        <td><button class="speak-btn small" onclick="speakText('Hard Pan')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></td>
                     </tr>
                     <tr>
                         <td class="vocab-english"><strong>Tractor Classification</strong></td>
                         <td class="vocab-pronounce">تراكتور كلاسيفيكيشن</td>
                         <td class="vocab-arabic">تصنيف الجرارات</td>
-                        <td><button class="speak-btn small" onclick="speakText('Tractor Classification')">🔊</button></td>
+                        <td><button class="speak-btn small" onclick="speakText('Tractor Classification')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></td>
                     </tr>
                     <tr>
                         <td class="vocab-english"><strong>Transmission Types</strong></td>
                         <td class="vocab-pronounce">ترانسميشن تايبس</td>
                         <td class="vocab-arabic">أنواع ناقل الحركة (الفتيس)</td>
-                        <td><button class="speak-btn small" onclick="speakText('Transmission Types')">🔊</button></td>
+                        <td><button class="speak-btn small" onclick="speakText('Transmission Types')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></td>
                     </tr>
                     <tr>
                         <td class="vocab-english"><strong>Productivity</strong></td>
                         <td class="vocab-pronounce">برودكتيفيتي</td>
                         <td class="vocab-arabic">الإنتاجية</td>
-                        <td><button class="speak-btn small" onclick="speakText('Productivity')">🔊</button></td>
+                        <td><button class="speak-btn small" onclick="speakText('Productivity')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></td>
                     </tr>
                     <tr>
                         <td class="vocab-english"><strong>Power Take-Off (PTO)</strong></td>
                         <td class="vocab-pronounce">پاور تيك أوف</td>
                         <td class="vocab-arabic">محور إقلاع القدرة (لتشغيل المعدات الملحقة)</td>
-                        <td><button class="speak-btn small" onclick="speakText('Power Take-Off, P T O')">🔊</button></td>
+                        <td><button class="speak-btn small" onclick="speakText('Power Take-Off, P T O')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></td>
                     </tr>
                     <tr>
                         <td class="vocab-english"><strong>Autonomous Tractors</strong></td>
                         <td class="vocab-pronounce">أوتونوموس تراكتورز</td>
                         <td class="vocab-arabic">الجرارات ذاتية القيادة (بدون سائق)</td>
-                        <td><button class="speak-btn small" onclick="speakText('Autonomous Tractors')">🔊</button></td>
+                        <td><button class="speak-btn small" onclick="speakText('Autonomous Tractors')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></td>
                     </tr>
                     <tr>
                         <td class="vocab-english"><strong>Harvesting</strong></td>
                         <td class="vocab-pronounce">هارفستينج</td>
                         <td class="vocab-arabic">الحصاد</td>
-                        <td><button class="speak-btn small" onclick="speakText('Harvesting')">🔊</button></td>
+                        <td><button class="speak-btn small" onclick="speakText('Harvesting')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></td>
                     </tr>
                     <tr>
                         <td class="vocab-english"><strong>Threshing</strong></td>
                         <td class="vocab-pronounce">ثريشينج</td>
                         <td class="vocab-arabic">الدراس</td>
-                        <td><button class="speak-btn small" onclick="speakText('Threshing')">🔊</button></td>
+                        <td><button class="speak-btn small" onclick="speakText('Threshing')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></td>
                     </tr>
                     <tr>
                         <td class="vocab-english"><strong>Fertilizer</strong></td>
                         <td class="vocab-pronounce">فيرتيلايزر</td>
                         <td class="vocab-arabic">السماد</td>
-                        <td><button class="speak-btn small" onclick="speakText('Fertilizer')">🔊</button></td>
+                        <td><button class="speak-btn small" onclick="speakText('Fertilizer')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></td>
                     </tr>
                     <tr>
                         <td class="vocab-english"><strong>Yield</strong></td>
                         <td class="vocab-pronounce">ييلد</td>
                         <td class="vocab-arabic">المحصول / الإنتاج</td>
-                        <td><button class="speak-btn small" onclick="speakText('Yield')">🔊</button></td>
+                        <td><button class="speak-btn small" onclick="speakText('Yield')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></td>
                     </tr>
                     <tr>
                         <td class="vocab-english"><strong>Efficient</strong></td>
                         <td class="vocab-pronounce">إفيسنت</td>
                         <td class="vocab-arabic">كفء / فعال</td>
-                        <td><button class="speak-btn small" onclick="speakText('Efficient')">🔊</button></td>
+                        <td><button class="speak-btn small" onclick="speakText('Efficient')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button></td>
                     </tr>
                 </tbody>
             </table>
@@ -1420,25 +1647,25 @@
                     <button class="active" data-lang="ar">العربية</button>
                     <button data-lang="en">English</button>
                 </div>
-                <button class="btn-restart" onclick="restartQuiz()">🔄 إعادة الاختبار</button>
+                <button class="btn-restart" onclick="restartQuiz()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> إعادة الاختبار</button>
             </div>
 
             <div id="quizQuestionsContainer"></div>
 
             <div style="text-align: center; margin-top: 20px;">
-                <button class="btn-restart" style="padding: 12px 40px; font-size: 1.1rem; background: linear-gradient(135deg, #2d6a4f, #1b4332);" onclick="showResults()">📊 عرض النتيجة والتقييم</button>
+                <button class="btn-restart" style="padding: 12px 40px; font-size: 1.1rem; background: linear-gradient(135deg, #2d6a4f, #1b4332);" onclick="showResults()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> عرض النتيجة والتقييم</button>
             </div>
 
             <div class="results-panel" id="resultsPanel">
-                <h3>📋 تقييمك النهائي</h3>
+                <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> تقييمك النهائي</h3>
                 <div class="score-display" id="scoreDisplay">0 / 0</div>
                 <div id="scoreMessage" style="margin-bottom: 15px; font-weight: bold;"></div>
                 <div id="weaknessSection">
-                    <h4 style="color: #c0392b; margin-bottom: 8px;">📌 الأجزاء التي تحتاج لمراجعتها:</h4>
+                    <h4 style="color: #c0392b; margin-bottom: 8px;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg> الأجزاء التي تحتاج لمراجعتها:</h4>
                     <ul class="weakness-list" id="weaknessList"></ul>
                 </div>
                 <div id="strengthSection" style="margin-top: 15px;">
-                    <h4 style="color: #1e7e34; margin-bottom: 8px;">✅ نقاط القوة لديك:</h4>
+                    <h4 style="color: #1e7e34; margin-bottom: 8px;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335"/><path d="m9 11 3 3L22 4"/></svg> نقاط القوة لديك:</h4>
                     <ul class="strength-list" id="strengthList"></ul>
                 </div>
             </div>
@@ -1452,7 +1679,7 @@
                 <div class="faq-item" style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
                     <div class="faq-question" style="font-weight: bold; color: #6c3483; font-size: 1.1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                         <span>س1: ما هي الميكنة الزراعية؟</span>
-                        <button class="speak-btn small" onclick="speakText('What is mechanization? The use of machines to replace human and animal energy.')">🔊</button>
+                        <button class="speak-btn small" onclick="speakText('What is mechanization? The use of machines to replace human and animal energy.')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
                     </div>
                     <div class="faq-answer" style="color: #555; padding-right: 10px; border-right: 3px solid #d7bde2; margin-right: 5px;">
                         <strong>الإجابة:</strong> هي استخدام الآلات لتحل محل الطاقة البشرية والحيوانية في العمليات الزراعية.
@@ -1463,7 +1690,7 @@
                 <div class="faq-item" style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
                     <div class="faq-question" style="font-weight: bold; color: #6c3483; font-size: 1.1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                         <span>س2: ما هي أهداف الميكنة الزراعية؟</span>
-                        <button class="speak-btn small" onclick="speakText('The objectives of mechanization are to increase productivity, reduce drudgery, and improve timeliness and quality.')">🔊</button>
+                        <button class="speak-btn small" onclick="speakText('The objectives of mechanization are to increase productivity, reduce drudgery, and improve timeliness and quality.')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
                     </div>
                     <div class="faq-answer" style="color: #555; padding-right: 10px; border-right: 3px solid #d7bde2; margin-right: 5px;">
                         <strong>الإجابة:</strong> زيادة الإنتاجية لكل عامل زراعي، تقليل مشقة العمل، تحسين توقيت وجودة العمل الزراعي، وتغيير طبيعة العمل ليكون أقل شقاءً.
@@ -1473,7 +1700,7 @@
                 <div class="faq-item" style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
                     <div class="faq-question" style="font-weight: bold; color: #6c3483; font-size: 1.1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                         <span>س3: لماذا تعتبر الميكنة حاسمة في القطاع الزراعي؟</span>
-                        <button class="speak-btn small" onclick="speakText('Mechanization is critical due to rural-urban migration, labor shortages, aging population, and high production costs.')">🔊</button>
+                        <button class="speak-btn small" onclick="speakText('Mechanization is critical due to rural-urban migration, labor shortages, aging population, and high production costs.')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
                     </div>
                     <div class="faq-answer" style="color: #555; padding-right: 10px; border-right: 3px solid #d7bde2; margin-right: 5px;">
                         <strong>الإجابة:</strong> بسبب الهجرة من الريف للمدينة، نقص العمالة، شيخوخة السكان في الزراعة، زيادة عدد الأفواه، انخفاض عدد المنتجين، وارتفاع تكلفة العمالة.
@@ -1483,7 +1710,7 @@
                 <div class="faq-item" style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
                     <div class="faq-question" style="font-weight: bold; color: #6c3483; font-size: 1.1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                         <span>س4: ما هي عيوب الآلات الزراعية؟</span>
-                        <button class="speak-btn small" onclick="speakText('Disadvantages of farm machinery include soil compaction, hard pan formation, loss of soil structure, and reduction in yield and quality.')">🔊</button>
+                        <button class="speak-btn small" onclick="speakText('Disadvantages of farm machinery include soil compaction, hard pan formation, loss of soil structure, and reduction in yield and quality.')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
                     </div>
                     <div class="faq-answer" style="color: #555; padding-right: 10px; border-right: 3px solid #d7bde2; margin-right: 5px;">
                         <strong>الإجابة:</strong> انضغاط التربة، تكوين طبقة صلبة (الطبقة الصماء)، فقدان بنية التربة، انخفاض المحصول، وانخفاض الجودة.
@@ -1493,7 +1720,7 @@
                 <div class="faq-item" style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
                     <div class="faq-question" style="font-weight: bold; color: #6c3483; font-size: 1.1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                         <span>س5: من هو صانع أول جرار يعمل بالبنزين في الولايات المتحدة؟</span>
-                        <button class="speak-btn small" onclick="speakText('John Froelich built the first gasoline-powered tractor in the United States in 1892.')">🔊</button>
+                        <button class="speak-btn small" onclick="speakText('John Froelich built the first gasoline-powered tractor in the United States in 1892.')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
                     </div>
                     <div class="faq-answer" style="color: #555; padding-right: 10px; border-right: 3px solid #d7bde2; margin-right: 5px;">
                         <strong>الإجابة:</strong> جون فروليش (John Froelich) في عام 1892.
@@ -1503,7 +1730,7 @@
                 <div class="faq-item" style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
                     <div class="faq-question" style="font-weight: bold; color: #6c3483; font-size: 1.1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                         <span>س6: ما هي نسبة الحمل المثالية لتحقيق كفاءة تشغيل الجرار؟</span>
-                        <button class="speak-btn small" onclick="speakText('Maximum efficiency is achieved at about 75 percent of the tractor maximum power.')">🔊</button>
+                        <button class="speak-btn small" onclick="speakText('Maximum efficiency is achieved at about 75 percent of the tractor maximum power.')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
                     </div>
                     <div class="faq-answer" style="color: #555; padding-right: 10px; border-right: 3px solid #d7bde2; margin-right: 5px;">
                         <strong>الإجابة:</strong> حوالي 75% من أقصى طاقة قدرة للجرار.
@@ -1513,7 +1740,7 @@
                 <div class="faq-item" style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
                     <div class="faq-question" style="font-weight: bold; color: #6c3483; font-size: 1.1rem; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                         <span>س7: كيف يؤثر الإنسان كوحدة طاقة في الزراعة؟</span>
-                        <button class="speak-btn small" onclick="speakText('Man as a power unit is very ineffective and inefficient.')">🔊</button>
+                        <button class="speak-btn small" onclick="speakText('Man as a power unit is very ineffective and inefficient.')"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
                     </div>
                     <div class="faq-answer" style="color: #555; padding-right: 10px; border-right: 3px solid #d7bde2; margin-right: 5px;">
                         <strong>الإجابة:</strong> الإنسان كوحدة طاقة غير فعال وغير كفء للغاية مقارنة بالآلات، مما يزيد من تكلفة الإنتاج ويقلل الإنتاجية.
@@ -1523,6 +1750,7 @@
             </div>
         </section>
 
+    </main>
     </div>
 
     <!-- ========== الفوتر ========== -->
@@ -1534,22 +1762,22 @@
     </footer>
 
     <!-- ========== زر العودة لأعلى ========== -->
-    <a href="#home" class="back-to-top" title="العودة لأعلى">↑</a>
+    <a href="#home" class="back-to-top" title="العودة لأعلى" aria-label="العودة لأعلى"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></a>
 
     <!-- ========== زر الإعدادات ========== -->
-    <button class="settings-btn" id="settingsBtn" title="الإعدادات">⚙️</button>
+    <button class="settings-btn" id="settingsBtn" title="الإعدادات" aria-label="الإعدادات"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
 
     <!-- ========== لوحة الإعدادات ========== -->
     <div class="settings-overlay" id="settingsOverlay"></div>
     <div class="settings-panel" id="settingsPanel">
         <div class="settings-header">
-            <h3>⚙️ الإعدادات</h3>
+            <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg> الإعدادات</h3>
             <button class="close-settings" id="closeSettings">×</button>
         </div>
 
         <!-- نوع الخط -->
         <div class="settings-group">
-            <label>🔤 نوع الخط</label>
+            <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg> نوع الخط</label>
             <div class="font-option-preview" id="fontOptions">
                 <button data-font="font-default" class="active">افتراضي</button>
                 <button data-font="font-amiri">أميري</button>
@@ -1564,7 +1792,7 @@
 
         <!-- الثيم -->
         <div class="settings-group">
-            <label>🎨 الثيم والألوان</label>
+            <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg> الثيم والألوان</label>
             <div class="theme-options" id="themeOptions">
                 <div class="theme-swatch swatch-default active" data-theme="default" title="الافتراضي"></div>
                 <div class="theme-swatch swatch-dark" data-theme="dark" title="داكن"></div>
@@ -1576,19 +1804,30 @@
 
         <!-- حجم الخط -->
         <div class="settings-group">
-            <label>📏 حجم الخط <span class="size-value" id="sizeValue">100%</span></label>
+            <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg> حجم الخط <span class="size-value" id="sizeValue">100%</span></label>
             <input type="range" id="fontSizeRange" min="80" max="140" value="100" step="5">
         </div>
 
         <!-- زر التواصل مع المطور -->
         <div class="settings-group">
-            <label>👨‍💻 التواصل مع المطور</label>
-            <a href="https://alambrator100k.github.io/Ayman-Abu-Zeid/" target="_blank" rel="noopener" class="developer-btn">🌐 زيارة موقع المطور</a>
+            <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg> التواصل مع المطور</label>
+            <a href="https://alambrator100k.github.io/Ayman-Abu-Zeid/" target="_blank" rel="noopener" class="developer-btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> زيارة موقع المطور</a>
         </div>
     </div>
 
     <!-- ========== سكريبت النطق والأسئلة والإعدادات ========== -->
     <script>
+        // ==================== أيقونات SVG ====================
+        const ico = (paths) => '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + paths + '</svg>';
+        const ICO_OK = ico('<path d="M20 6 9 17l-5-5"/>');
+        const ICO_NO = ico('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>');
+        const ICO_STAR = ico('<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>');
+        const ICO_THUMB = ico('<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>');
+        const ICO_BOOK = ico('<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>');
+        const ICO_LIBRARY = ico('<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>');
+        const ICO_REVIEW = ico('<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>');
+        const ICO_FOLDER = ico('<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>');
+
         // ==================== النطق الصوتي ====================
         function speakText(text) {
             if (window.speechSynthesis.speaking) {
@@ -1980,7 +2219,7 @@
                 // فئة السؤال
                 const catHint = document.createElement('div');
                 catHint.className = 'q-hint';
-                catHint.textContent = '📂 ' + (categoryNames[currentLang][category] || category);
+                catHint.innerHTML = ICO_FOLDER + ' <span>' + (categoryNames[currentLang][category] || category) + '</span>';
                 card.appendChild(catHint);
 
                 if (q.type === 'mcq') {
@@ -2007,9 +2246,9 @@
                     const tfDiv = document.createElement('div');
                     tfDiv.className = 'tf-buttons';
                     const trueBtn = document.createElement('button');
-                    trueBtn.textContent = currentLang === 'ar' ? '✔ صح (True)' : '✔ True';
+                    trueBtn.innerHTML = ICO_OK + ' <span>' + (currentLang === 'ar' ? 'صح (True)' : 'True') + '</span>';
                     const falseBtn = document.createElement('button');
-                    falseBtn.textContent = currentLang === 'ar' ? '✘ خطأ (False)' : '✘ False';
+                    falseBtn.innerHTML = ICO_NO + ' <span>' + (currentLang === 'ar' ? 'خطأ (False)' : 'False') + '</span>';
 
                     trueBtn.addEventListener('click', () => {
                         userAnswers[index] = true;
@@ -2101,7 +2340,7 @@
                     categoryCorrect[cat]++;
                     card.classList.add('correct-answer');
                     feedback.className = 'feedback-box show ok';
-                    feedback.innerHTML = '✅ ' + (currentLang === 'ar' ? 'إجابة صحيحة! أحسنت.' : 'Correct! Well done.');
+                    feedback.innerHTML = ICO_OK + ' <span>' + (currentLang === 'ar' ? 'إجابة صحيحة! أحسنت.' : 'Correct! Well done.') + '</span>';
                 } else {
                     card.classList.add('wrong-answer');
                     feedback.className = 'feedback-box show bad';
@@ -2117,7 +2356,7 @@
                         correctAnswerText = q[currentLang].answer;
                     }
 
-                    feedback.innerHTML = '❌ ' + (currentLang === 'ar' ? 'إجابة غير صحيحة.' : 'Incorrect.') +
+                    feedback.innerHTML = ICO_NO + ' <span>' + (currentLang === 'ar' ? 'إجابة غير صحيحة.' : 'Incorrect.') + '</span>' +
                         ' <br><span class="correct-answer-text">' + (currentLang === 'ar' ? 'الإجابة الصحيحة: ' : 'Correct answer: ') + correctAnswerText + '</span>';
 
                     // تمييز الخيارات
@@ -2162,20 +2401,25 @@
             // رسالة التقييم
             let msg = '';
             let msgColor = '';
+            let msgIcon = '';
             if (pct >= 90) {
-                msg = currentLang === 'ar' ? '🌟 ممتاز! أداء رائع جداً. أنت متمكن من المادة.' : '🌟 Excellent! Outstanding performance. You have mastered the material.';
+                msg = currentLang === 'ar' ? 'ممتاز! أداء رائع جداً. أنت متمكن من المادة.' : 'Excellent! Outstanding performance. You have mastered the material.';
                 msgColor = '#1e7e34';
+                msgIcon = ICO_STAR;
             } else if (pct >= 75) {
-                msg = currentLang === 'ar' ? '👍 جيد جداً! تحتاج فقط لمراجعة بسيطة لبعض النقاط.' : '👍 Very good! You only need a quick review of a few points.';
+                msg = currentLang === 'ar' ? 'جيد جداً! تحتاج فقط لمراجعة بسيطة لبعض النقاط.' : 'Very good! You only need a quick review of a few points.';
                 msgColor = '#2d6a4f';
+                msgIcon = ICO_THUMB;
             } else if (pct >= 50) {
-                msg = currentLang === 'ar' ? '📖 مقبول. تحتاج إلى مراجعة بعض الأجزاء المهمة.' : '📖 Acceptable. You need to review some important sections.';
+                msg = currentLang === 'ar' ? 'مقبول. تحتاج إلى مراجعة بعض الأجزاء المهمة.' : 'Acceptable. You need to review some important sections.';
                 msgColor = '#f39c12';
+                msgIcon = ICO_BOOK;
             } else {
-                msg = currentLang === 'ar' ? '📚 يحتاج إلى مراجعة شاملة. ركز على الأجزاء المذكورة أدناه.' : '📚 Comprehensive review needed. Focus on the sections listed below.';
+                msg = currentLang === 'ar' ? 'يحتاج إلى مراجعة شاملة. ركز على الأجزاء المذكورة أدناه.' : 'Comprehensive review needed. Focus on the sections listed below.';
                 msgColor = '#c0392b';
+                msgIcon = ICO_LIBRARY;
             }
-            scoreMessage.textContent = msg;
+            scoreMessage.innerHTML = msgIcon + ' <span>' + msg + '</span>';
             scoreMessage.style.color = msgColor;
 
             // قوائم المراجعة
@@ -2185,7 +2429,7 @@
             if (weakCategories.size > 0) {
                 weakCategories.forEach(cat => {
                     const li = document.createElement('li');
-                    li.innerHTML = '🔸 ' + (categoryNames[currentLang][cat] || cat) +
+                    li.innerHTML = ICO_REVIEW + ' ' + (categoryNames[currentLang][cat] || cat) +
                         ' <span class="review-badge">' + (currentLang === 'ar' ? 'تحتاج مراجعة' : 'Review needed') + '</span>';
                     weaknessList.appendChild(li);
                 });
@@ -2197,7 +2441,7 @@
             if (strongCategories.size > 0) {
                 strongCategories.forEach(cat => {
                     const li = document.createElement('li');
-                    li.textContent = '✅ ' + (categoryNames[currentLang][cat] || cat);
+                    li.innerHTML = ICO_OK + ' <span>' + (categoryNames[currentLang][cat] || cat) + '</span>';
                     strengthList.appendChild(li);
                 });
                 strengthSection.style.display = 'block';
@@ -2257,6 +2501,61 @@
             );
         });
     -->
-<!-- alambrator-footer --><div style="text-align:center;padding:14px 10px;margin:0;font:12px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#9ca3af;background:transparent;clear:both"><a href="https://alambrator100k.github.io/" style="color:#ef4444;text-decoration:none;letter-spacing:2px;font-weight:700" target="_self" rel="noopener">&#128081; ALAMBRATOR</a></div>
+<!-- alambrator-footer --><div style="text-align:center;padding:14px 10px;margin:0;font:12px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#9ca3af;background:transparent;clear:both"><a href="https://alambrator100k.github.io/" style="color:#ef4444;text-decoration:none;letter-spacing:2px;font-weight:700" target="_self" rel="noopener"><svg class="foot-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg> ALAMBRATOR</a></div>
+<script>
+    // ==================== القائمة الجانبية ====================
+    (function () {
+        const body = document.body;
+        const toggle = document.getElementById('navToggle');
+        const overlay = document.getElementById('navOverlay');
+        const closeBtn = document.getElementById('sidebarClose');
+        const links = Array.prototype.slice.call(document.querySelectorAll('nav.sidebar a'));
+
+        function openNav() {
+            body.classList.add('nav-open');
+            if (toggle) toggle.setAttribute('aria-expanded', 'true');
+        }
+        function closeNav() {
+            body.classList.remove('nav-open');
+            if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        }
+        if (toggle) toggle.addEventListener('click', function () {
+            body.classList.contains('nav-open') ? closeNav() : openNav();
+        });
+        if (overlay) overlay.addEventListener('click', closeNav);
+        if (closeBtn) closeBtn.addEventListener('click', closeNav);
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeNav();
+        });
+        links.forEach(function (a) { a.addEventListener('click', closeNav); });
+
+        // تمييز القسم الحالي في القائمة
+        const targets = links.map(function (a) {
+            return document.querySelector(a.getAttribute('href'));
+        }).filter(Boolean);
+
+        function setActive(id) {
+            links.forEach(function (a) {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+            });
+        }
+        if ('IntersectionObserver' in window && targets.length) {
+            const obs = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) setActive(entry.target.id);
+                });
+            }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+            targets.forEach(function (t) { obs.observe(t); });
+        }
+
+        // زر العودة لأعلى
+        const toTop = document.querySelector('.back-to-top');
+        if (toTop) {
+            window.addEventListener('scroll', function () {
+                toTop.classList.toggle('show', window.scrollY > 400);
+            }, { passive: true });
+        }
+    })();
+</script>
 <script src="diagrams.js"></script></body>
     </html>
