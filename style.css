@@ -721,3 +721,17 @@ body.hide-lang .pronunciation-text { display: none; }
   .diagram-fig img { box-shadow: none; }
   .view { display: block !important; }
 }
+
+/* أسئلة نهاية الدرس */
+.lesson-quiz { margin-top: 2.4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.lesson-quiz .lq-title { font-size: 1.15rem; font-weight: 800; color: var(--ink); margin: 0 0 .3rem; }
+.lesson-quiz .lq-lead { color: var(--muted); font-size: .9rem; line-height: 1.8; margin: 0 0 .9rem; }
+.lesson-quiz .lq-bar { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .9rem; }
+.lesson-quiz .lq-score { font-size: .85rem; font-weight: 600; color: var(--muted); }
+.lesson-quiz .lq-score b { color: var(--accent); }
+.lesson-quiz .lq-hint { margin-top: .45rem; }
+.lesson-quiz .lq-fb { margin-top: .75rem; display: flex; flex-direction: column; gap: .45rem; }
+.lesson-quiz .lq-line { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.lesson-quiz .lq-right { font-size: .85rem; color: var(--ink); }
+.lesson-quiz .lq-expl { font-size: .88rem; color: var(--muted); line-height: 1.85; }
+.lesson-quiz .fill-input input:disabled { opacity: .75; }
