@@ -266,6 +266,7 @@
       doneBtn.classList.toggle('primary', !on);
     }
     buildToc(n);
+    renderLessonQuiz(n);
   }
 
   /* ---------- فهرس الدرس ---------- */
@@ -746,6 +747,153 @@
   }
 
   /* ---------- التشغيل ---------- */
+
+  /* ---------- أسئلة نهاية كل درس ---------- */
+  var LQ = window.LESSON_QUIZ || {};
+  var lqState = {};
+
+  function lqTypeLabel(t) {
+    return { mcq: 'اختيار من متعدد', tf: 'صح أو خطأ', fill: 'أكمل' }[t] || '';
+  }
+  function lqNum(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 1632); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 1776); })
+      .replace(/[\u066B\u066C\u060C,]/g, '.')
+      .replace(/\s+/g, '')
+      .replace(/\.+$/, '');
+  }
+  function lqIsRight(q, ans) {
+    if (ans === undefined || ans === null || ans === '') return false;
+    if (q.type === 'mcq') return Number(ans) === q.ar.correct;
+    if (q.type === 'tf') return ans === q.ar.correct;
+    var a = lqNum(ans), b = lqNum(q.ar.answer);
+    return a === b || norm(String(ans)) === norm(String(q.ar.answer));
+  }
+  function lqAnswerText(q) {
+    if (q.type === 'mcq') return q.ar.options[q.ar.correct];
+    if (q.type === 'tf') return q.ar.correct ? 'صح' : 'خطأ';
+    return q.ar.answer;
+  }
+  function lqCard(q, i, ans) {
+    var a = q.ar;
+    var answered = ans !== undefined && ans !== null && ans !== '';
+    var ok = answered && lqIsRight(q, ans);
+    var body = '';
+    if (q.type === 'mcq') {
+      body = '<div class="opts">' + a.options.map(function (t, oi) {
+        var cls = 'opt';
+        if (answered) { if (oi === a.correct) cls += ' key'; else if (oi === Number(ans)) cls += ' bad'; }
+        return '<button class="' + cls + '" type="button" data-qi="' + i + '" data-a="' + oi + '">' +
+          '<span class="mark">' + String.fromCharCode(1571 + oi) + '</span><span>' + esc(t) + '</span></button>';
+      }).join('') + '</div>';
+    } else if (q.type === 'tf') {
+      body = '<div class="tf-row">' + [['true', 'صح'], ['false', 'خطأ']].map(function (p) {
+        var val = p[0] === 'true';
+        var cls = 'opt';
+        if (answered) { if (val === a.correct) cls += ' key'; else if (val === ans) cls += ' bad'; }
+        return '<button class="' + cls + '" type="button" data-qi="' + i + '" data-a="' + p[0] + '">' +
+          '<span class="mark">' + (answered && val === ans ? '✓' : '') + '</span><span>' + p[1] + '</span></button>';
+      }).join('') + '</div>';
+    } else {
+      body = '<div class="fill-input">' +
+        '<input type="text" inputmode="decimal" data-lqi="' + i + '" placeholder="اكتب الإجابة" value="' +
+        (answered ? esc(String(ans)) : '') + '"' + (answered ? ' disabled' : '') + '>' +
+        (answered ? '' : '<button class="btn sm" type="button" data-lq-check="' + i + '">تحقق</button>') +
+        '</div>' + (a.hint ? '<div class="lq-hint"><span class="chip">' + icon('help') + ' ' + esc(a.hint) + '</span></div>' : '');
+    }
+    var fb = '';
+    if (answered) {
+      fb = '<div class="lq-fb">' +
+        '<div class="lq-line"><span class="badge ' + (ok ? 'badge-correct' : 'badge-wrong') + '">' + (ok ? 'صح' : 'خطأ') + '</span>' +
+        (ok ? '' : '<span class="lq-right">الإجابة الصحيحة: <b>' + esc(lqAnswerText(q)) + '</b></span>') + '</div>' +
+        (a.explain ? '<div class="lq-expl">' + esc(a.explain) + '</div>' : '') + '</div>';
+    }
+    return '<div class="q-card' + (answered ? (ok ? ' correct' : ' wrong') : '') + '" data-lqi="' + i + '">' +
+      '<div class="q-head"><span class="q-num">' + (i + 1) + '</span><span class="q-type">' + lqTypeLabel(q.type) + '</span></div>' +
+      '<div class="q-text">' + esc(a.question) + '</div>' + body + fb + '</div>';
+  }
+  function lqScore(n, host, qs, st) {
+    var el = $('[data-lq-score]', host);
+    if (!el) return;
+    var answered = 0, correct = 0;
+    qs.forEach(function (q, i) {
+      var a = st[i];
+      if (a !== undefined && a !== null && a !== '') { answered++; if (lqIsRight(q, a)) correct++; }
+    });
+    el.innerHTML = 'صح <b>' + correct + '</b> من ' + qs.length + ' · جاوبت ' + answered + ' من ' + qs.length;
+  }
+  function renderLessonQuiz(n) {
+    var view = $('.view-lesson[data-lesson="' + n + '"]');
+    if (!view) return;
+    var art = $('article.lesson-main', view);
+    var qs = LQ[n] || LQ[String(n)] || [];
+    if (!art || !qs.length) return;
+    var host = $('.lesson-quiz', art);
+    if (host) { lqScore(n, host, qs, lqState[n] || {}); return; }
+    host = document.createElement('section');
+    host.className = 'lesson-quiz';
+    var title = document.createElement('h2');
+    title.className = 'lq-title';
+    title.textContent = 'اختبر نفسك في الدرس';
+    var lead = document.createElement('p');
+    lead.className = 'lq-lead';
+    lead.textContent = 'عشرة أسئلة على الدرس ده بالظبط. اختار الإجابة ويظهرلك التصحيح والتفسير على طول.';
+    var bar = document.createElement('div');
+    bar.className = 'lq-bar';
+    bar.innerHTML = '<span class="lq-score" data-lq-score></span><button class="btn ghost sm" type="button" data-lq-reset>أعد المحاولة</button>';
+    var list = document.createElement('div');
+    list.className = 'lq-list';
+    list.setAttribute('data-lq-list', '');
+    host.appendChild(title); host.appendChild(lead); host.appendChild(bar); host.appendChild(list);
+    art.appendChild(host);
+
+    var st = lqState[n] || (lqState[n] = store.get('mz_lq' + n, {}) || {});
+    list.innerHTML = qs.map(function (q, i) { return lqCard(q, i, st[i]); }).join('');
+    lqScore(n, host, qs, st);
+
+    function repaint(i) {
+      var card = $('[data-lqi="' + i + '"]', list);
+      if (card) card.outerHTML = lqCard(qs[i], i, st[i]);
+      lqScore(n, host, qs, st);
+      store.set('mz_lq' + n, st);
+    }
+    list.addEventListener('click', function (e) {
+      var chk = e.target.closest('[data-lq-check]');
+      if (chk) {
+        var ci = Number(chk.getAttribute('data-lq-check'));
+        var inp = $('input[data-lqi="' + ci + '"]', list);
+        var v = inp ? inp.value : '';
+        if (!v || !String(v).trim()) { if (inp) inp.focus(); return; }
+        st[ci] = v; repaint(ci); return;
+      }
+      var b = e.target.closest('.opt');
+      if (!b) return;
+      var qi = Number(b.getAttribute('data-qi'));
+      if (st[qi] !== undefined && st[qi] !== null && st[qi] !== '') return;
+      var a = b.getAttribute('data-a');
+      st[qi] = qs[qi].type === 'tf' ? (a === 'true') : Number(a);
+      repaint(qi);
+    });
+    list.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      var inp = e.target.closest('input[data-lqi]');
+      if (!inp) return;
+      e.preventDefault();
+      var ci = Number(inp.getAttribute('data-lqi'));
+      if (!inp.value || !String(inp.value).trim()) return;
+      st[ci] = inp.value; repaint(ci);
+    });
+    var reset = $('[data-lq-reset]', host);
+    if (reset) reset.addEventListener('click', function () {
+      lqState[n] = {};
+      st = lqState[n];
+      store.set('mz_lq' + n, st);
+      list.innerHTML = qs.map(function (q, i) { return lqCard(q, i, st[i]); }).join('');
+      lqScore(n, host, qs, st);
+    });
+  }
+
   function init() {
     applyTheme();
     applyFontSize();
@@ -819,6 +967,14 @@
     initGlossary();
     initFaq();
     initBank();
+
+
+    /* ---------- العمل بدون إنترنت ---------- */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function () {});
+      });
+    }
 
     /* تحديث المظهر التلقائي كل دقيقة */
     setInterval(function () {
