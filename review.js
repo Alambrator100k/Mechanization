@@ -928,31 +928,38 @@
   }
 
   /* ================= جدول التدريب ================= */
+  function chipsHTML(list) {
+    return '<div class="fr-chips" role="group">' + list.map(function (o) {
+      return '<button type="button" class="fr-chip" data-pick="' + o[0] + '">' +
+        (o[2] ? '<span class="fr-cl">' + o[2] + '</span>' : '') +
+        '<span class="fr-ct">' + o[1] + '</span></button>';
+    }).join('') + '</div>';
+  }
+
   function rowsHTML() {
     var h = '';
-    h += '<tr class="fr-grp"><td colspan="4">القسم أ — اختيار من متعدد (30 سؤال) · اختار حرف الإجابة</td></tr>';
+    h += '<tr class="fr-grp"><td colspan="3">القسم أ — اختيار من متعدد (30 سؤال) · اضغط على الإجابة الصح</td></tr>';
     MCQ.forEach(function (q) {
       h += '<tr class="fr-row" data-type="mcq" data-ans="' + q.a + '" data-topic="' + esc(q.t) + '" data-lesson="' + q.l + '">' +
         '<td class="fr-i">' + q.n + '</td>' +
-        '<td class="fr-qc"><span class="fr-qe">' + esc(q.en) + '</span><span class="fr-qa">' + q.ar + '</span></td>' +
-        '<td class="fr-in"><select data-fr-input aria-label="إجابة السؤال ' + q.n + '"><option value="">—</option>' +
-        q.o.map(function (o) { return '<option value="' + o[0] + '">' + ARL[o[0]] + '</option>'; }).join('') +
-        '</select></td><td class="fr-c" data-fr-cell></td></tr>';
+        '<td class="fr-qc"><span class="fr-qe">' + esc(q.en) + '</span><span class="fr-qa">' + q.ar + '</span>' +
+        chipsHTML(q.o.map(function (o) { return [o[0], esc(o[1]), ARL[o[0]]]; })) + '</td>' +
+        '<td class="fr-c" data-fr-cell></td></tr>';
     });
-    h += '<tr class="fr-grp"><td colspan="4">القسم ب — صح / خطأ (14 سؤال) · اختار صح أو خطأ</td></tr>';
+    h += '<tr class="fr-grp"><td colspan="3">القسم ب — صح / خطأ (14 سؤال) · اضغط صح أو خطأ</td></tr>';
     TF.forEach(function (q) {
       h += '<tr class="fr-row" data-type="tf" data-ans="' + (q.a ? 'true' : 'false') + '" data-topic="' + esc(q.t) + '" data-lesson="' + q.l + '">' +
         '<td class="fr-i">T' + q.n + '</td>' +
-        '<td class="fr-qc"><span class="fr-qe">' + esc(q.en) + '</span><span class="fr-qa">' + q.ar + '</span></td>' +
-        '<td class="fr-in"><select data-fr-input aria-label="إجابة السؤال T' + q.n + '"><option value="">—</option><option value="true">صح</option><option value="false">خطأ</option></select></td>' +
+        '<td class="fr-qc"><span class="fr-qe">' + esc(q.en) + '</span><span class="fr-qa">' + q.ar + '</span>' +
+        chipsHTML([['true', 'صح', ''], ['false', 'خطأ', '']]) + '</td>' +
         '<td class="fr-c" data-fr-cell></td></tr>';
     });
-    h += '<tr class="fr-grp"><td colspan="4">القسم ج — مسائل السعة الحقلية (4 خانات) · اكتب الرقم بالوحدة المطلوبة</td></tr>';
+    h += '<tr class="fr-grp"><td colspan="3">القسم ج — مسائل السعة الحقلية (4 خانات) · اكتب الرقم بالوحدة المطلوبة</td></tr>';
     NUM.forEach(function (q) {
       h += '<tr class="fr-row" data-type="num" data-ans="' + q.ans + '" data-tol="' + q.tol + '" data-topic="' + esc(q.t) + '" data-lesson="' + q.l + '">' +
         '<td class="fr-i">P' + q.n + '</td>' +
-        '<td class="fr-qc"><span class="fr-qa">' + q.q + '</span></td>' +
-        '<td class="fr-in"><input type="text" inputmode="decimal" data-fr-input placeholder="الرقم" aria-label="إجابة المسألة ' + q.n + '"><span class="fr-unit">' + q.unit + '</span></td>' +
+        '<td class="fr-qc"><span class="fr-qa">' + q.q + '</span>' +
+        '<div class="fr-numin"><input type="text" inputmode="decimal" data-fr-input placeholder="الرقم" aria-label="إجابة المسألة ' + q.n + '"><span class="fr-unit">' + q.unit + '</span></div></td>' +
         '<td class="fr-c" data-fr-cell></td></tr>';
     });
     return h;
@@ -980,28 +987,49 @@
     if (t === 'tf') return val === 'true' ? 'صح' : 'خطأ';
     return ARL[val] || val;
   }
+  function picked(row) {
+    var inp = row.querySelector('input[data-fr-input]');
+    if (inp) return inp.value;
+    return row.getAttribute('data-picked') || '';
+  }
 
   function initGrid(root) {
-    var KEY = 'mz_final_grid_v1';
+    var KEY = 'mz_final_grid_v2';
     var rows = function () { return Array.prototype.slice.call(root.querySelectorAll('[data-fr-row]')); };
     function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
     function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
 
     function paint(row, val) {
       var c = row.querySelector('[data-fr-cell]');
-      if (!c) return null;
+      var chips = Array.prototype.slice.call(row.querySelectorAll('.fr-chip'));
+      chips.forEach(function (b) { b.classList.remove('on', 'ok', 'bad'); });
       row.classList.remove('fr-ok', 'fr-bad');
+      var on = null;
+      chips.forEach(function (b) {
+        if (b.getAttribute('data-pick') === String(val)) { b.classList.add('on'); on = b; }
+      });
+      if (!c) return null;
       var ok = isRight(row, val);
       if (ok === null) { c.textContent = ''; return null; }
-      if (ok) { row.classList.add('fr-ok'); c.textContent = '✓ صح'; }
-      else { row.classList.add('fr-bad'); c.innerHTML = '✗ الصح: <b>' + labelFor(row, row.getAttribute('data-ans')) + '</b>'; }
+      var ans = row.getAttribute('data-ans');
+      if (ok) {
+        row.classList.add('fr-ok');
+        if (on) { on.classList.remove('on'); on.classList.add('ok'); }
+        c.textContent = '✓ صح';
+      } else {
+        row.classList.add('fr-bad');
+        if (on) { on.classList.remove('on'); on.classList.add('bad'); }
+        chips.forEach(function (b) {
+          if (b.getAttribute('data-pick') === ans) b.classList.add('ok');
+        });
+        c.innerHTML = '✗ الصح: <b>' + labelFor(row, ans) + '</b>';
+      }
       return ok;
     }
     function tally() {
       var done = 0, right = 0, topics = {};
       rows().forEach(function (r) {
-        var f = r.querySelector('[data-fr-input]');
-        var v = f ? f.value : '';
+        var v = picked(r);
         var topic = r.getAttribute('data-topic') || 'عام';
         if (!topics[topic]) topics[topic] = { right: 0, total: 0, lesson: r.getAttribute('data-lesson') };
         var ok = isRight(r, v);
@@ -1027,7 +1055,7 @@
       var msg = pct >= 85 ? 'ممتاز — جاهز للفاينل' : pct >= 70 ? 'كويس، بس فيه نقط محتاجة مراجعة' : 'محتاج ترجع للدروس اللي تحت تاني';
       var html = '<h4>نتيجتك</h4>';
       if (!t.done) {
-        html += '<div class="fr-score">لسه ما جاوبتش</div><p>جاوب في الجدول الأول، والتصحيح بيظهر جنب كل سؤال على طول.</p>';
+        html += '<div class="fr-score">لسه ما جاوبتش</div><p>اضغط على إجابة تحت أي سؤال، والتصحيح بيظهر جنبه على طول.</p>';
       } else if (t.done < t.total) {
         html += '<div class="fr-score">صح ' + t.right + ' من ' + t.done + ' جاوبتهم · ' + pct + '%</div>' +
           '<p>' + msg + ' · لسه فيه <b>' + (t.total - t.done) + '</b> سؤال من ' + t.total + ' مش متجاوب (النسبة محسوبة على اللي جاوبته بس).</p>';
@@ -1051,38 +1079,34 @@
     function restore() {
       var saved = load(), rs = rows();
       rs.forEach(function (r, i) {
-        var f = r.querySelector('[data-fr-input]');
-        if (!f || !saved[i]) return;
-        f.value = saved[i];
-        paint(r, saved[i]);
+        var v = saved[i];
+        if (!v) return;
+        var inp = r.querySelector('input[data-fr-input]');
+        if (inp) inp.value = v;
+        else r.setAttribute('data-picked', v);
+        paint(r, v);
       });
       live();
     }
+    function remember(row, val) {
+      var saved = load(), i = rows().indexOf(row);
+      if (val) saved[i] = val; else delete saved[i];
+      save(saved);
+      live();
+    }
 
-    root.addEventListener('change', function (e) {
-      var f = e.target.closest('[data-fr-input]');
-      if (!f) return;
-      var row = f.closest('[data-fr-row]');
-      if (!row) return;
-      paint(row, f.value);
-      var saved = load(), i = rows().indexOf(row);
-      if (f.value) saved[i] = f.value; else delete saved[i];
-      save(saved);
-      live();
-    });
-    root.addEventListener('input', function (e) {
-      var f = e.target.closest('input[data-fr-input]');
-      if (!f) return;
-      var row = f.closest('[data-fr-row]');
-      paint(row, f.value);
-      var saved = load(), i = rows().indexOf(row);
-      if (f.value) saved[i] = f.value; else delete saved[i];
-      save(saved);
-      live();
-    });
     root.addEventListener('click', function (e) {
+      var chip = e.target.closest('[data-pick]');
+      if (chip) {
+        var row = chip.closest('[data-fr-row]');
+        if (!row) return;
+        var v = chip.getAttribute('data-pick');
+        if (row.getAttribute('data-picked') === v) { row.removeAttribute('data-picked'); paint(row, ''); remember(row, ''); }
+        else { row.setAttribute('data-picked', v); paint(row, v); remember(row, v); }
+        return;
+      }
       if (e.target.closest('[data-fr-check]')) {
-        rows().forEach(function (r) { var f = r.querySelector('[data-fr-input]'); if (f) paint(r, f.value); });
+        rows().forEach(function (r) { paint(r, picked(r)); });
         result();
         var box = root.querySelector('[data-fr-result]');
         if (box && box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1090,17 +1114,29 @@
       }
       if (e.target.closest('[data-fr-reset]')) {
         rows().forEach(function (r) {
-          var f = r.querySelector('[data-fr-input]');
-          if (f) f.value = '';
+          var inp = r.querySelector('input[data-fr-input]');
+          if (inp) inp.value = '';
+          r.removeAttribute('data-picked');
           var c = r.querySelector('[data-fr-cell]');
           if (c) c.textContent = '';
           r.classList.remove('fr-ok', 'fr-bad');
+          Array.prototype.slice.call(r.querySelectorAll('.fr-chip')).forEach(function (b) {
+            b.classList.remove('on', 'ok', 'bad');
+          });
         });
         save({});
         var box = root.querySelector('[data-fr-result]');
         if (box) { box.hidden = true; box.innerHTML = ''; }
         live();
       }
+    });
+    root.addEventListener('input', function (e) {
+      var inp = e.target.closest('input[data-fr-input]');
+      if (!inp) return;
+      var row = inp.closest('[data-fr-row]');
+      if (!row) return;
+      paint(row, inp.value);
+      remember(row, inp.value);
     });
     restore();
   }
@@ -1145,12 +1181,12 @@
       DIAGRAM_HTML +
 
       '<h3 id="fr-e">هـ) جدول التدريب — كل أسئلة الميكنة</h3>' +
-      '<p class="fr-note-p">اكتب إجابتك في خانة كل صف (حرف أ/ب/ج/د للاختيار، صح/خطأ، أو الرقم للمسائل) — التصحيح بيظهر جنب الصف على طول، وإجاباتك محفوظة على جهازك.</p>' +
+      '<p class="fr-note-p">الاختيارات ظاهرة تحت كل سؤال — اضغط على اللي تختاره، والتصحيح بيظهر جنبه على طول. خانات المسائل بتتكتب بالأرقام. إجاباتك محفوظة على جهازك.</p>' +
       '<div class="fr-gridbar"><span class="fr-live" data-fr-live>جاوبت 0 من ' + TOTAL + '</span>' +
       '<span class="fr-gbtns"><button class="btn primary" data-fr-check>صحّح الجدول وطلع النتيجة</button>' +
       '<button class="btn ghost" data-fr-reset>مسح الإجابات</button></span></div>' +
       '<div class="table-wrap fr-wrap"><table class="fr-grid">' +
-      '<thead><tr><th>#</th><th>السؤال</th><th>إجابتك</th><th>التصحيح</th></tr></thead>' +
+      '<thead><tr><th>#</th><th>السؤال والاختيارات</th><th>التصحيح</th></tr></thead>' +
       '<tbody data-fr-rows>' + rowsHTML() + '</tbody></table></div>' +
       '<div class="fr-result" data-fr-result hidden></div>' +
 
