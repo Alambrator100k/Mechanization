@@ -521,19 +521,27 @@
   /* ---------- Part 3: مسائل السعة الحقلية — صفوف رقمية في جدول التدريب ---------- */
   var NUM = [
     { n: 1, t: 'مسائل السعة الحقلية', l: 5, unit: 'فدان/ساعة', tol: 1,
-      q: 'مسألة 1 (أ): محراث أقراص ترادفي بعرض 3.5 م وسرعة 8 كم/ساعة — احسب السعة النظرية TFC <b>بالفدان/ساعة</b>.',
+      title: 'مسألة 1 (أ) — محراث أقراص ترادفي',
+      givens: 'العرض W = 3.5 م · السرعة S = 8 كم/ساعة · كفاءة الحقل FE = 80%',
+      ask: 'احسب السعة النظرية TFC <span class="nb">بالفدان/ساعة</span>.',
       ans: 6.667,
       sol: 'TFC = (W × S) ÷ 4.2 = (3.5 × 8) ÷ 4.2 = 28 ÷ 4.2 = <b>6.67 فدان/ساعة</b>' },
     { n: 2, t: 'مسائل السعة الحقلية', l: 5, unit: 'فدان/ساعة', tol: 1,
-      q: 'مسألة 1 (ب): نفس المعدة بكفاءة حقل 80% — احسب السعة الفعلية EFC <b>بالفدان/ساعة</b>.',
+      title: 'مسألة 1 (ب) — نفس المعدة',
+      givens: 'نفس معطيات (أ): العرض W = 3.5 م · السرعة S = 8 كم/ساعة · الكفاءة FE = 80%',
+      ask: 'احسب السعة الفعلية EFC <span class="nb">بالفدان/ساعة</span>.',
       ans: 5.333,
       sol: 'EFC = TFC × Ef = 6.667 × 0.80 = <b>5.33 فدان/ساعة</b>' },
     { n: 3, t: 'مسائل السعة الحقلية', l: 5, unit: 'هكتار/ساعة', tol: 1,
-      q: 'مسألة 2 (أ): محراث حفار بعرض 2.8 م وسرعة 6 كم/ساعة — احسب السعة النظرية TFC <b>بالهكتار/ساعة</b>.',
+      title: 'مسألة 2 (أ) — محراث حفار (Chisel plow)',
+      givens: 'العرض W = 2.8 م · السرعة S = 6 كم/ساعة',
+      ask: 'احسب السعة النظرية TFC <span class="nb">بالهكتار/ساعة</span>.',
       ans: 1.68,
       sol: 'TFC = (W × S) ÷ 10 = (2.8 × 6) ÷ 10 = 16.8 ÷ 10 = <b>1.68 هكتار/ساعة</b>' },
     { n: 4, t: 'مسائل السعة الحقلية', l: 5, unit: '%', tol: 1,
-      q: 'مسألة 2 (ج): نفس المعدة حرثت 16 فدان في 5 ساعات — احسب كفاءة الحقل <b>بالنسبة المئوية</b>.',
+      title: 'مسألة 2 (ج) — كفاءة الحقل',
+      givens: 'حرث فعلي 16 فدان في 5 ساعات · العرض W = 2.8 م · السرعة S = 6 كم/ساعة',
+      ask: 'احسب كفاءة الحقل Ef <span class="nb">بالنسبة المئوية</span>.',
       ans: 80,
       sol: 'AFC = 16 ÷ 5 = 3.2 فدان/ساعة · TFC = 4.0 فدان/ساعة · Ef = (3.2 ÷ 4.0) × 100 = <b>80%</b>' }
   ];
@@ -956,11 +964,17 @@
     });
     h += '<tr class="fr-grp"><td colspan="3">القسم ج — مسائل السعة الحقلية (4 خانات) · اكتب الرقم بالوحدة المطلوبة</td></tr>';
     NUM.forEach(function (q) {
-      h += '<tr class="fr-row" data-type="num" data-ans="' + q.ans + '" data-tol="' + q.tol + '" data-topic="' + esc(q.t) + '" data-lesson="' + q.l + '">' +
-        '<td class="fr-i">P' + q.n + '</td>' +
-        '<td class="fr-qc"><span class="fr-qa">' + q.q + '</span>' +
-        '<div class="fr-numin"><input type="text" inputmode="decimal" data-fr-input placeholder="الرقم" aria-label="إجابة المسألة ' + q.n + '"><span class="fr-unit">' + q.unit + '</span></div></td>' +
-        '<td class="fr-c" data-fr-cell></td></tr>';
+      h += '<tr class="fr-row fr-row-num" data-type="num" data-ans="' + q.ans + '" data-tol="' + q.tol + '" data-topic="' + esc(q.t) + '" data-lesson="' + q.l + '">' +
+        '<td class="fr-i fr-i-num">P' + q.n + '</td>' +
+        '<td class="fr-qc" colspan="2">' +
+          '<div class="fr-numcard">' +
+            '<div class="fr-numhead"><span class="fr-numbadge">P' + q.n + '</span><span class="fr-numtitle">' + q.title + '</span></div>' +
+            '<p class="fr-numgivens"><b>المعطيات:</b> ' + q.givens + '</p>' +
+            '<p class="fr-numask"><b>المطلوب:</b> ' + q.ask + '</p>' +
+            '<div class="fr-numin"><input type="text" inputmode="decimal" data-fr-input placeholder="اكتب الرقم" aria-label="إجابة المسألة ' + q.n + '"><span class="fr-unit">' + q.unit + '</span></div>' +
+            '<div class="fr-c fr-c-num" data-fr-cell></div>' +
+          '</div>' +
+        '</td></tr>';
     });
     return h;
   }

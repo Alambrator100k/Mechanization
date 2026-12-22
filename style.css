@@ -910,3 +910,29 @@ body.hide-lang .pronunciation-text { display: none; }
 .fr-numin { display: flex; gap: .45rem; align-items: center; margin-top: .45rem; flex-wrap: wrap; }
 .fr-numin input { width: 8rem; font: inherit; padding: .35rem .5rem; border: 1px solid var(--line-2); border-radius: 7px; background: var(--surface); color: var(--ink); }
 .fr-row.fr-ok .fr-chip.ok { box-shadow: 0 0 0 1px var(--ok) inset; }
+
+/* --- كروت المسائل الحسابية في جدول التدريب --- */
+.fr-row-num .fr-qc { padding: .2rem 0; }
+.fr-numcard { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: .7rem .8rem; display: grid; gap: .45rem; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
+.fr-numhead { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.fr-numbadge { flex: 0 0 auto; background: var(--gold-soft); color: var(--gold); border: 1px solid var(--line-2); border-radius: 999px; padding: .12rem .6rem; font-size: .74rem; font-weight: 700; letter-spacing: .3px; }
+.fr-numtitle { font-weight: 700; color: var(--ink); font-size: .88rem; }
+.fr-numgivens, .fr-numask { margin: 0; font-size: .84rem; line-height: 1.9; color: var(--ink-2); unicode-bidi: plaintext; text-align: start; }
+.fr-numgivens { background: var(--bg-2); border-radius: 7px; padding: .4rem .55rem; color: var(--muted); font-size: .8rem; }
+.fr-numgivens b, .fr-numask b { color: var(--ink); }
+.fr-row-num .fr-numin { margin-top: .1rem; }
+.fr-row-num .fr-numin input { width: 9rem; max-width: 60%; }
+.fr-row-num .fr-unit { font-size: .78rem; color: var(--muted); white-space: nowrap; }
+.fr-c-num { width: auto; font-size: .82rem; }
+.fr-row.fr-ok .fr-numcard { border-color: var(--accent-line); background: var(--ok-soft); }
+.fr-row.fr-bad .fr-numcard { border-color: var(--danger); background: var(--danger-soft); }
+
+@media (max-width: 720px) {
+  .fr-i-num { display: none !important; }
+  .fr-row-num .fr-numin { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 100%; box-sizing: border-box; }
+  .fr-row-num .fr-numin input { width: 100%; min-width: 0; max-width: none; }
+  .fr-numcard { padding: .6rem .65rem; }
+  .fr-numtitle { font-size: .84rem; }
+  .fr-numgivens, .fr-numask { font-size: .8rem; line-height: 1.85; }
+}
+.nb { white-space: nowrap; }
