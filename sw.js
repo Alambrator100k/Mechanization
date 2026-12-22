@@ -2,7 +2,7 @@
    منصة الميكنة الزراعية — Service Worker (العمل بدون إنترنت)
    غيّر VERSION مع كل نشر عشان الملفات الجديدة تتحمّل والكاش القديم يتمسح.
    ========================================================================== */
-var VERSION = 'mz-2026-12-10-v1';
+var VERSION = 'mz-2026-12-22-v2';
 var CACHE = 'mechanization-' + VERSION;
 
 var PRECACHE = [
@@ -11,6 +11,7 @@ var PRECACHE = [
   './style.css',
   './app.js',
   './data.js',
+  './review.js',
   './diagrams.js',
   './diagrams/crop-care-harvest.svg',
   './diagrams/field-capacity-idea.svg',
