@@ -985,7 +985,7 @@
             '<div class="fr-numhead"><span class="fr-numbadge">P' + q.n + '</span><span class="fr-numtitle">' + q.title + '</span></div>' +
             '<p class="fr-numgivens"><b>المعطيات:</b> ' + q.givens + '</p>' +
             '<p class="fr-numask"><b>المطلوب:</b> ' + q.ask + '</p>' +
-            '<div class="fr-numin"><input type="text" inputmode="decimal" data-fr-input placeholder="اكتب الرقم" aria-label="إجابة المسألة ' + q.n + '"><span class="fr-unit">' + q.unit + '</span></div>' +
+            '<div class="fr-numin"><input type="text" inputmode="decimal" data-fr-input placeholder="اكتب الرقم" aria-label="إجابة المسألة ' + q.n + '"><span class="fr-unit">' + q.unit + '</span><button type="button" class="fr-vbtn" data-fr-verify>تحقق</button></div>' +
             '<div class="fr-c fr-c-num" data-fr-cell></div>' +
           '</div></div>';
     });
@@ -1016,7 +1016,7 @@
   }
   function picked(row) {
     var inp = row.querySelector('input[data-fr-input]');
-    if (inp) return inp.value;
+    if (inp) return row.getAttribute('data-checked') === '1' ? inp.value : '';
     return row.getAttribute('data-picked') || '';
   }
 
@@ -1037,6 +1037,19 @@
       });
       if (!c) return null;
       var ok = isRight(row, val);
+      var nin = row.querySelector('input[data-fr-input]');
+      var vbtn = row.querySelector('[data-fr-verify]');
+      if (nin && vbtn) {
+        if (ok === null) {
+          nin.readOnly = false;
+          row.removeAttribute('data-checked');
+          vbtn.textContent = 'تحقق';
+        } else {
+          nin.readOnly = true;
+          row.setAttribute('data-checked', '1');
+          vbtn.textContent = 'جرّب تاني';
+        }
+      }
       if (ok === null) { c.textContent = ''; return null; }
       var ans = row.getAttribute('data-ans');
       if (ok) {
@@ -1114,20 +1127,47 @@
         var v = saved[i];
         if (!v) return;
         var inp = r.querySelector('input[data-fr-input]');
-        if (inp) inp.value = v;
-        else r.setAttribute('data-picked', v);
-        paint(r, v);
+        if (inp) {
+          var val = (typeof v === 'object') ? v.v : v;
+          var checked = (typeof v === 'object') ? !!v.c : false;
+          inp.value = val;
+          if (checked) paint(r, val);
+        } else {
+          r.setAttribute('data-picked', v);
+          paint(r, v);
+        }
       });
       live();
     }
     function remember(row, val) {
       var saved = load(), i = rows().indexOf(row);
-      if (val) saved[i] = val; else delete saved[i];
+      if (row.getAttribute('data-type') === 'num') {
+        if (val) saved[i] = { v: val, c: 1 }; else delete saved[i];
+      } else {
+        if (val) saved[i] = val; else delete saved[i];
+      }
       save(saved);
       live();
     }
 
     root.addEventListener('click', function (e) {
+      var vbtn = e.target.closest('[data-fr-verify]');
+      if (vbtn) {
+        var nr = vbtn.closest('[data-fr-row]');
+        if (!nr) return;
+        var ninp = nr.querySelector('input[data-fr-input]');
+        if (nr.getAttribute('data-checked') === '1') {
+          if (ninp) { ninp.value = ''; ninp.readOnly = false; }
+          paint(nr, '');
+          remember(nr, '');
+          if (ninp) ninp.focus();
+        } else {
+          if (!ninp || !ninp.value.trim()) { if (ninp) ninp.focus(); return; }
+          paint(nr, ninp.value);
+          remember(nr, ninp.value);
+        }
+        return;
+      }
       var chip = e.target.closest('[data-pick]');
       if (chip) {
         var row = chip.closest('[data-fr-row]');
@@ -1147,8 +1187,11 @@
       if (e.target.closest('[data-fr-reset]')) {
         rows().forEach(function (r) {
           var inp = r.querySelector('input[data-fr-input]');
-          if (inp) inp.value = '';
+          if (inp) { inp.value = ''; inp.readOnly = false; }
           r.removeAttribute('data-picked');
+          r.removeAttribute('data-checked');
+          var vb = r.querySelector('[data-fr-verify]');
+          if (vb) vb.textContent = 'تحقق';
           var c = r.querySelector('[data-fr-cell]');
           if (c) c.textContent = '';
           r.classList.remove('fr-ok', 'fr-bad');
@@ -1162,11 +1205,25 @@
         live();
       }
     });
+    root.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      var el = e.target;
+      if (!el || !el.closest) return;
+      var inp = el.closest('input[data-fr-input]');
+      if (!inp) return;
+      var row = inp.closest('[data-fr-row]');
+      if (!row) return;
+      if (row.getAttribute('data-checked') === '1') return;
+      e.preventDefault();
+      var vb = row.querySelector('[data-fr-verify]');
+      if (vb) vb.click();
+    });
     root.addEventListener('input', function (e) {
       var inp = e.target.closest('input[data-fr-input]');
       if (!inp) return;
       var row = inp.closest('[data-fr-row]');
       if (!row) return;
+      if (row.getAttribute('data-type') === 'num') return;
       paint(row, inp.value);
       remember(row, inp.value);
     });

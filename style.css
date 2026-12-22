@@ -951,3 +951,14 @@ body.hide-lang .pronunciation-text { display: none; }
   .fr-btitle { font-size: .88rem; }
   .fr-bcount { font-size: .74rem; }
 }
+
+/* زر التحقق في المسائل */
+.fr-vbtn { font: inherit; font-size: .78rem; font-weight: 700; padding: .35rem .7rem; border-radius: 7px; border: 1px solid var(--accent-line); background: var(--accent-soft); color: var(--accent-2); cursor: pointer; white-space: nowrap; }
+.fr-vbtn:hover { background: var(--accent); color: #fff; }
+.fr-row.fr-ok .fr-vbtn, .fr-row.fr-bad .fr-vbtn { background: var(--surface); border-color: var(--line-2); color: var(--ink-2); }
+.fr-row-num input[readonly] { background: var(--bg-2); color: var(--ink-2); }
+
+@media (max-width: 720px) {
+  .fr-row-num .fr-numin { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .fr-vbtn { padding: .35rem .55rem; font-size: .74rem; }
+}
