@@ -944,37 +944,50 @@
     }).join('') + '</div>';
   }
 
-  function rowsHTML() {
+  function blockHTML(letter, title, n, key, body) {
+    return '<section class="fr-block" id="fr-blk-' + key + '">' +
+      '<div class="fr-bhead">' +
+      '<span class="fr-btitle"><span class="fr-badge">' + letter + '</span>' + title + '</span>' +
+      '<span class="fr-bcount">' + n + ' سؤال</span>' +
+      '<span class="fr-live" data-fr-live>جاوبت 0 من ' + n + '</span>' +
+      '</div>' + body + '</section>';
+  }
+
+  function mcqRows() {
     var h = '';
-    h += '<tr class="fr-grp"><td colspan="3">القسم أ — اختيار من متعدد (30 سؤال) · اضغط على الإجابة الصح</td></tr>';
     MCQ.forEach(function (q) {
-      h += '<tr class="fr-row" data-type="mcq" data-ans="' + q.a + '" data-topic="' + esc(q.t) + '" data-lesson="' + q.l + '">' +
+      h += '<tr class="fr-row" data-fr-row data-type="mcq" data-ans="' + q.a + '" data-topic="' + esc(q.t) + '" data-lesson="' + q.l + '">' +
         '<td class="fr-i">' + q.n + '</td>' +
         '<td class="fr-qc"><span class="fr-qe">' + esc(q.en) + '</span><span class="fr-qa">' + q.ar + '</span>' +
         chipsHTML(q.o.map(function (o) { return [o[0], esc(o[1]), ARL[o[0]]]; })) + '</td>' +
         '<td class="fr-c" data-fr-cell></td></tr>';
     });
-    h += '<tr class="fr-grp"><td colspan="3">القسم ب — صح / خطأ (14 سؤال) · اضغط صح أو خطأ</td></tr>';
+    return h;
+  }
+
+  function tfRows() {
+    var h = '';
     TF.forEach(function (q) {
-      h += '<tr class="fr-row" data-type="tf" data-ans="' + (q.a ? 'true' : 'false') + '" data-topic="' + esc(q.t) + '" data-lesson="' + q.l + '">' +
+      h += '<tr class="fr-row" data-fr-row data-type="tf" data-ans="' + (q.a ? 'true' : 'false') + '" data-topic="' + esc(q.t) + '" data-lesson="' + q.l + '">' +
         '<td class="fr-i">T' + q.n + '</td>' +
         '<td class="fr-qc"><span class="fr-qe">' + esc(q.en) + '</span><span class="fr-qa">' + q.ar + '</span>' +
         chipsHTML([['true', 'صح', ''], ['false', 'خطأ', '']]) + '</td>' +
         '<td class="fr-c" data-fr-cell></td></tr>';
     });
-    h += '<tr class="fr-grp"><td colspan="3">القسم ج — مسائل السعة الحقلية (4 خانات) · اكتب الرقم بالوحدة المطلوبة</td></tr>';
+    return h;
+  }
+
+  function numRows() {
+    var h = '';
     NUM.forEach(function (q) {
-      h += '<tr class="fr-row fr-row-num" data-type="num" data-ans="' + q.ans + '" data-tol="' + q.tol + '" data-topic="' + esc(q.t) + '" data-lesson="' + q.l + '">' +
-        '<td class="fr-i fr-i-num">P' + q.n + '</td>' +
-        '<td class="fr-qc" colspan="2">' +
+      h += '<div class="fr-row fr-row-num" data-fr-row data-type="num" data-ans="' + q.ans + '" data-tol="' + q.tol + '" data-topic="' + esc(q.t) + '" data-lesson="' + q.l + '">' +
           '<div class="fr-numcard">' +
             '<div class="fr-numhead"><span class="fr-numbadge">P' + q.n + '</span><span class="fr-numtitle">' + q.title + '</span></div>' +
             '<p class="fr-numgivens"><b>المعطيات:</b> ' + q.givens + '</p>' +
             '<p class="fr-numask"><b>المطلوب:</b> ' + q.ask + '</p>' +
             '<div class="fr-numin"><input type="text" inputmode="decimal" data-fr-input placeholder="اكتب الرقم" aria-label="إجابة المسألة ' + q.n + '"><span class="fr-unit">' + q.unit + '</span></div>' +
             '<div class="fr-c fr-c-num" data-fr-cell></div>' +
-          '</div>' +
-        '</td></tr>';
+          '</div></div>';
     });
     return h;
   }
@@ -1054,8 +1067,13 @@
       return { done: done, right: right, total: rows().length, topics: topics };
     }
     function live() {
-      var t = tally(), el = root.querySelector('[data-fr-live]');
-      if (el) el.textContent = 'جاوبت ' + t.done + ' من ' + t.total;
+      var els = Array.prototype.slice.call(root.querySelectorAll('[data-fr-live]'));
+      els.forEach(function (el) {
+        var blk = el.closest('.fr-block');
+        var rs = blk ? Array.prototype.slice.call(blk.querySelectorAll('[data-fr-row]')) : rows();
+        var done = rs.filter(function (r) { return isRight(r, picked(r)) !== null; }).length;
+        el.textContent = (blk ? 'جاوبت ' : 'الإجمالي: جاوبت ') + done + ' من ' + rs.length;
+      });
     }
     function result() {
       var box = root.querySelector('[data-fr-result]');
@@ -1196,12 +1214,19 @@
 
       '<h3 id="fr-e">هـ) جدول التدريب — كل أسئلة الميكنة</h3>' +
       '<p class="fr-note-p">الاختيارات ظاهرة تحت كل سؤال — اضغط على اللي تختاره، والتصحيح بيظهر جنبه على طول. خانات المسائل بتتكتب بالأرقام. إجاباتك محفوظة على جهازك.</p>' +
-      '<div class="fr-gridbar"><span class="fr-live" data-fr-live>جاوبت 0 من ' + TOTAL + '</span>' +
+      '<div class="fr-gridbar"><span class="fr-live" data-fr-live>الإجمالي: جاوبت 0 من ' + TOTAL + '</span>' +
       '<span class="fr-gbtns"><button class="btn primary" data-fr-check>صحّح الجدول وطلع النتيجة</button>' +
       '<button class="btn ghost" data-fr-reset>مسح الإجابات</button></span></div>' +
-      '<div class="table-wrap fr-wrap"><table class="fr-grid">' +
-      '<thead><tr><th>#</th><th>السؤال والاختيارات</th><th>التصحيح</th></tr></thead>' +
-      '<tbody data-fr-rows>' + rowsHTML() + '</tbody></table></div>' +
+      blockHTML('أ', 'اختيار من متعدد', MCQ.length, 'mcq',
+        '<div class="table-wrap fr-wrap"><table class="fr-grid">' +
+        '<thead><tr><th>#</th><th>السؤال والاختيارات</th><th>التصحيح</th></tr></thead>' +
+        '<tbody data-fr-rows="mcq">' + mcqRows() + '</tbody></table></div>') +
+      blockHTML('ب', 'صح / خطأ', TF.length, 'tf',
+        '<div class="table-wrap fr-wrap"><table class="fr-grid">' +
+        '<thead><tr><th>#</th><th>السؤال والاختيارات</th><th>التصحيح</th></tr></thead>' +
+        '<tbody data-fr-rows="tf">' + tfRows() + '</tbody></table></div>') +
+      blockHTML('ج', 'مسائل السعة الحقلية', NUM.length, 'num',
+        '<div class="fr-numlist" data-fr-rows="num">' + numRows() + '</div>') +
       '<div class="fr-result" data-fr-result hidden></div>' +
 
       '<h3 id="fr-f">و) الأسئلة المقالية (4–14) — إجابات نموذجية</h3>' +
@@ -1210,12 +1235,6 @@
 
     host.innerHTML = html;
 
-    var tb = host.querySelector('[data-fr-rows]');
-    if (tb) {
-      Array.prototype.slice.call(tb.querySelectorAll('tr.fr-row')).forEach(function (tr) {
-        tr.setAttribute('data-fr-row', '');
-      });
-    }
     initGrid(host);
   }
 

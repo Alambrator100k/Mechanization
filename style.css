@@ -936,3 +936,18 @@ body.hide-lang .pronunciation-text { display: none; }
   .fr-numgivens, .fr-numask { font-size: .8rem; line-height: 1.85; }
 }
 .nb { white-space: nowrap; }
+
+/* ===== أقسام جدول التدريب ===== */
+.fr-block { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: .85rem .9rem 1rem; margin: .9rem 0 1.2rem; }
+.fr-bhead { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; padding-bottom: .6rem; margin-bottom: .75rem; border-bottom: 1px solid var(--line); }
+.fr-btitle { display: inline-flex; align-items: center; gap: .5rem; font-weight: 800; font-size: .95rem; }
+.fr-badge { display: inline-flex; align-items: center; justify-content: center; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent-2); border: 1px solid var(--accent-line); font-weight: 800; font-size: .85rem; }
+.fr-bcount { font-size: .78rem; color: var(--muted); }
+.fr-numlist { display: grid; gap: .7rem; }
+
+@media (max-width: 720px) {
+  .fr-block { padding: .6rem .55rem .8rem; margin: .75rem 0 1rem; }
+  .fr-bhead { gap: .35rem .5rem; }
+  .fr-btitle { font-size: .88rem; }
+  .fr-bcount { font-size: .74rem; }
+}
