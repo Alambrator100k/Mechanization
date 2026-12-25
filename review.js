@@ -800,11 +800,11 @@
       '<path d="M' + x2 + ' ' + y + ' l-7 -4.5 v9 z" class="fr-ah"/>';
   }
 
-  var SVG_4WD = '<div class="fr-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch">' +
+  var SVG_4WD = '<div class="fr-scroll" dir="ltr" style="overflow-x:auto;-webkit-overflow-scrolling:touch">' +
     '<img class="fr-svg" style="background:#fff;min-width:600px" src="diagrams/fig1.webp" width="1768" height="783" alt="مخطط نظام نقل الحركة في جرار رباعي العجلات: المحرك ثم الدبرياج ثم علبة التروس ثم الترس المخروطي ثم التفاضلي ثم النقل النهائي ثم العجلة اليمنى، مع بكرة سير ومضخة هيدروليكية وعمود PTO" loading="lazy" decoding="async">' +
     '</div>';
 
-  var SVG_2WD = '<div class="fr-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch">' +
+  var SVG_2WD = '<div class="fr-scroll" dir="ltr" style="overflow-x:auto;-webkit-overflow-scrolling:touch">' +
     '<img class="fr-svg" style="background:#fff;min-width:460px" src="diagrams/fig2.webp" width="1190" height="936" alt="مخطط نظام نقل الحركة في جرار المشي ثنائي العجلة: المحرك ثم بكرة قائدة وسير ثم بكرة مقادة ثم علبة تروس ثم ترس وسلسلة ثم المحور ثم عجلتا الدفع" loading="lazy" decoding="async">' +
     '</div>';
 
