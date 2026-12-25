@@ -471,7 +471,16 @@
     capacity: { ar: 'السعة الحقلية والقوانين', en: 'Field Capacity', lesson: 5 },
     matching: { ar: 'مطابقة القدرة', en: 'Power Matching', lesson: 6 }
   };
-  var quizState = { list: [], answers: {}, submitted: false, lang: 'ar' };
+  var QTYPE = {
+    mcq: { ar: 'اختيار من متعدد', en: 'Multiple choice' },
+    tf: { ar: 'صح أو خطأ', en: 'True / False' },
+    fill: { ar: 'أكمل', en: 'Fill in' }
+  };
+  var NOTE_ICON = '<path d="M15 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M15 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/>';
+  function noteIcon() {
+    return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + NOTE_ICON + '</svg>';
+  }
+  var quizState = { list: [], answers: {}, drafts: {}, lang: 'ar', submitted: false, fixFilter: 'all' };
 
   function shuffle(a) {
     var arr = a.slice();
@@ -492,55 +501,30 @@
       return item;
     });
     quizState.answers = {};
+    quizState.drafts = {};
     quizState.submitted = false;
+    quizState.fixFilter = 'all';
   }
 
-  function renderQuiz() {
-    var box = $('#quizList');
-    if (!box) return;
-    var L = quizState.lang;
-    box.innerHTML = quizState.list.map(function (item, idx) {
-      var q = item.q;
-      var data = q[L] || q.ar;
-      var typeLabel = { mcq: L === 'ar' ? 'اختيار من متعدد' : 'Multiple choice', tf: L === 'ar' ? 'صح أو خطأ' : 'True / False', fill: L === 'ar' ? 'أكمل' : 'Fill in' }[q.type];
-      var body = '';
-      if (q.type === 'mcq') {
-        body = '<div class="opts">' + item.order.map(function (o, oi) {
-          var isSel = quizState.answers[idx] === o.i;
-          return '<button class="opt' + (isSel ? ' sel' : '') + '" data-q="' + idx + '" data-a="' + o.i + '"><span class="mark">' + String.fromCharCode(1571 + oi) + '</span><span>' + esc(o.t) + '</span></button>';
-        }).join('') + '</div>';
-      } else if (q.type === 'tf') {
-        body = '<div class="tf-row">' +
-          '<button class="opt' + (quizState.answers[idx] === true ? ' sel' : '') + '" data-q="' + idx + '" data-a="true"><span class="mark">' + (quizState.answers[idx] === true ? '✓' : '') + '</span><span>' + (L === 'ar' ? 'صح' : 'True') + '</span></button>' +
-          '<button class="opt' + (quizState.answers[idx] === false ? ' sel' : '') + '" data-q="' + idx + '" data-a="false"><span class="mark">' + (quizState.answers[idx] === false ? '✓' : '') + '</span><span>' + (L === 'ar' ? 'خطأ' : 'False') + '</span></button>' +
-          '</div>';
-      } else {
-        body = '<div class="fill-input"><input type="text" data-q="' + idx + '" placeholder="' + (L === 'ar' ? 'اكتب الإجابة' : 'Type your answer') + '" value="' + esc(quizState.answers[idx] || '') + '">' +
-          (data.hint ? '<span class="chip">' + icon('help') + ' ' + esc(data.hint) + '</span>' : '') + '</div>';
-      }
-      return '<div class="q-card" data-qi="' + idx + '">' +
-        '<div class="q-head"><span class="q-num">' + (idx + 1) + '</span><span class="q-type">' + typeLabel + '</span>' +
-        '<span class="q-type" style="margin-inline-start:auto">' + (CATS[q.category] ? CATS[q.category][L] : q.category) + '</span></div>' +
-        '<div class="q-text">' + esc(data.question) + '</div>' + body +
-        '<div class="q-feedback"></div></div>';
-    }).join('');
+  function qData(item, L) { return item.q[L] || item.q.ar; }
+  function hasAnswer(v) { return v !== undefined && v !== null && v !== ''; }
 
-    $$('.opt', box).forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (quizState.submitted) return;
-        var qi = Number(b.getAttribute('data-q'));
-        var a = b.getAttribute('data-a');
-        quizState.answers[qi] = a === 'true' ? true : a === 'false' ? false : Number(a);
-        renderQuiz();
-      });
-    });
-    $$('.fill-input input', box).forEach(function (inp) {
-      inp.addEventListener('input', function () {
-        quizState.answers[Number(inp.getAttribute('data-q'))] = inp.value;
-      });
-    });
-    if (quizState.submitted) paintQuizResult();
-    updateQuizProgress();
+  function qAnswerText(item, ans, L) {
+    var q = item.q, d = qData(item, L);
+    if (!hasAnswer(ans)) return '';
+    if (q.type === 'mcq') {
+      var opts = d.options || q.ar.options;
+      return opts[ans] !== undefined ? opts[ans] : (q.ar.options[ans] || '');
+    }
+    if (q.type === 'tf') return ans ? (L === 'ar' ? 'صح' : 'True') : (L === 'ar' ? 'خطأ' : 'False');
+    return String(ans);
+  }
+
+  function qRightText(item, L) {
+    var q = item.q, d = qData(item, L);
+    if (q.type === 'mcq') return (d.options || q.ar.options)[q.ar.correct];
+    if (q.type === 'tf') return q.ar.correct ? (L === 'ar' ? 'صح' : 'True') : (L === 'ar' ? 'خطأ' : 'False');
+    return d.answer;
   }
 
   function norm(s) {
@@ -553,54 +537,140 @@
     if (ans === undefined || ans === null || ans === '') return false;
     if (q.type === 'mcq') return ans === q.ar.correct;
     if (q.type === 'tf') return ans === q.ar.correct;
-    var accepted = q[quizState.lang].answer || q.ar.answer;
-    return norm(ans) === norm(accepted) || norm(accepted).indexOf(norm(ans)) !== -1 && norm(ans).length > 2;
+    var accepted = (q[quizState.lang] && q[quizState.lang].answer) ? q[quizState.lang].answer : q.ar.answer;
+    var nAns = norm(ans), nAcc = norm(accepted);
+    if (!nAns) return false;
+    return nAns === nAcc || (nAcc.indexOf(nAns) !== -1 && nAns.length > 2);
+  }
+
+  function hintBlock(idx, hint, L) {
+    if (!hint) return '';
+    var label = L === 'ar' ? 'ملاحظة مساعدة' : 'Helper note';
+    return '<button class="hint-btn" type="button" data-hint="' + idx + '" aria-label="' + label + '" aria-expanded="false" title="' + label + '">' + noteIcon() + '</button>';
+  }
+
+  function qCard(item, idx) {
+    var L = quizState.lang, q = item.q, d = qData(item, L);
+    var ans = quizState.answers[idx], answered = hasAnswer(ans);
+    var ok = answered && isCorrect(item, ans);
+    var body = '';
+
+    if (q.type === 'mcq') {
+      body = '<div class="opts">' + item.order.map(function (o, oi) {
+        var cls = 'opt';
+        if (answered) {
+          if (o.i === q.ar.correct) cls += ' key';
+          else if (o.i === ans) cls += ' bad';
+        } else if (ans === o.i) {
+          cls += ' sel';
+        }
+        return '<button class="' + cls + '"' + (answered ? ' disabled' : '') + ' data-q="' + idx + '" data-a="' + o.i + '">' +
+          '<span class="mark">' + String.fromCharCode(1571 + oi) + '</span><span>' + esc(o.t) + '</span></button>';
+      }).join('') + '</div>';
+    } else if (q.type === 'tf') {
+      var tfBtn = function (val, label) {
+        var cls = 'opt';
+        if (answered) {
+          if (val === q.ar.correct) cls += ' key';
+          else if (val === ans) cls += ' bad';
+        } else if (ans === val) {
+          cls += ' sel';
+        }
+        return '<button class="' + cls + '"' + (answered ? ' disabled' : '') + ' data-q="' + idx + '" data-a="' + val + '">' +
+          '<span class="mark">' + (answered && val === q.ar.correct ? '✓' : '') + '</span><span>' + label + '</span></button>';
+      };
+      body = '<div class="tf-row">' + tfBtn(true, L === 'ar' ? 'صح' : 'True') + tfBtn(false, L === 'ar' ? 'خطأ' : 'False') + '</div>';
+    } else {
+      var typed = answered ? ans : (quizState.drafts[idx] || '');
+      body = '<div class="fill-input">' +
+        '<input type="text" data-q="' + idx + '" placeholder="' + (L === 'ar' ? 'اكتب الإجابة' : 'Type your answer') + '" value="' + esc(typed) + '"' + (answered ? ' disabled' : '') + '>' +
+        (answered ? '' : '<button class="btn sm" type="button" data-check="' + idx + '">' + (L === 'ar' ? 'تحقق' : 'Check') + '</button>') +
+        hintBlock(idx, d.hint, L) +
+        '</div>' +
+        (d.hint ? '<div class="q-hint" data-hint-for="' + idx + '" hidden><span class="chip">' + icon('help') + ' ' + esc(d.hint) + '</span></div>' : '');
+    }
+
+    var fb = '';
+    if (answered) {
+      fb = '<div class="q-feedback show ' + (ok ? 'ok' : 'no') + '">' +
+        (ok ? icon('check') + ' ' + (L === 'ar' ? 'إجابة صحيحة' : 'Correct')
+            : icon('x') + ' ' + (L === 'ar' ? 'الصح: ' : 'Correct answer: ') + '<b>' + esc(qRightText(item, L)) + '</b>') +
+        '</div>';
+    }
+
+    return '<div class="q-card' + (answered ? (ok ? ' correct' : ' wrong') : '') + '" data-qi="' + idx + '">' +
+      '<div class="q-head"><span class="q-num">' + (idx + 1) + '</span><span class="q-type">' + QTYPE[q.type][L] + '</span>' +
+      '<span class="q-type" style="margin-inline-start:auto">' + (CATS[q.category] ? CATS[q.category][L] : q.category) + '</span></div>' +
+      '<div class="q-text">' + esc(d.question) + '</div>' + body + fb + '</div>';
+  }
+
+  function renderQuiz() {
+    var box = $('#quizList');
+    if (!box) return;
+    box.innerHTML = quizState.list.map(function (item, idx) { return qCard(item, idx); }).join('');
+    updateQuizProgress();
+    paintQuizEnd();
+    var rp = $('#quizResult');
+    if (quizState.submitted) paintQuizResult(false);
+    else if (rp) rp.classList.remove('show');
+  }
+
+  function repaintCard(idx) {
+    var box = $('#quizList');
+    if (!box) return;
+    var card = $('.q-card[data-qi="' + idx + '"]', box);
+    if (card) card.outerHTML = qCard(quizState.list[idx], idx);
+    updateQuizProgress();
+    paintQuizEnd();
+    if (answeredCount() === quizState.list.length) {
+      if (!quizState.submitted) {
+        quizState.submitted = true;
+        paintQuizResult(true);
+      } else {
+        paintQuizResult(false);
+      }
+    }
+  }
+
+  function answeredCount() {
+    return quizState.list.filter(function (it, i) { return hasAnswer(quizState.answers[i]); }).length;
   }
 
   function updateQuizProgress() {
-    var answered = quizState.list.filter(function (it, i) {
-      var a = quizState.answers[i];
-      return a !== undefined && a !== null && a !== '';
-    }).length;
+    var answered = answeredCount();
     var el = $('#quizAnswered');
-    if (el) el.innerHTML = '<b>' + answered + '</b> / ' + quizState.list.length;
+    if (el) el.innerHTML = '<b>' + answered + '</b>';
     var bar = $('#quizBar');
     if (bar) bar.style.width = (quizState.list.length ? answered / quizState.list.length * 100 : 0) + '%';
   }
 
-  function paintQuizResult() {
+  function paintQuizEnd() {
+    var txt = $('#quizEndText');
+    var wrap = $('#quizEnd');
+    if (!txt || !wrap) return;
+    var answered = answeredCount(), total = quizState.list.length, left = total - answered;
+    if (left <= 0) {
+      txt.innerHTML = 'خلصت كل الأسئلة (' + total + ' من ' + total + '). النتيجة والتصحيح تحت.';
+      wrap.classList.add('done');
+    } else {
+      txt.innerHTML = 'جاوبت <b>' + answered + '</b> من <b>' + total + '</b> · فاضل <b>' + left + '</b>. النتيجة والتصحيح هيظهروا أول ما تخلص آخر سؤال.';
+      wrap.classList.remove('done');
+    }
+  }
+
+  function paintQuizResult(scroll) {
     var L = quizState.lang;
-    var correct = 0, byCat = {};
+    var correct = 0, byCat = {}, wrongCount = 0;
     quizState.list.forEach(function (item, i) {
       var ok = isCorrect(item, quizState.answers[i]);
-      if (ok) correct++;
+      if (ok) correct++; else wrongCount++;
       var c = item.q.category;
       if (!byCat[c]) byCat[c] = { ok: 0, total: 0 };
       byCat[c].total++;
       if (ok) byCat[c].ok++;
-      var card = $('.q-card[data-qi="' + i + '"]');
-      if (!card) return;
-      card.classList.toggle('correct', ok);
-      card.classList.toggle('wrong', !ok);
-      var fb = $('.q-feedback', card);
-      if (fb) {
-        fb.className = 'q-feedback show ' + (ok ? 'ok' : 'no');
-        var right = item.q.type === 'mcq' ? item.q.ar.options[item.q.ar.correct] :
-          item.q.type === 'tf' ? (item.q.ar.correct ? (L === 'ar' ? 'صح' : 'True') : (L === 'ar' ? 'خطأ' : 'False')) :
-          (item.q[L] || item.q.ar).answer;
-        fb.innerHTML = ok ? icon('check') + ' إجابة صحيحة' : icon('x') + ' الصح: <b>' + esc(right) + '</b>';
-      }
-      if (item.q.type === 'mcq') {
-        $$('.opt', card).forEach(function (b) {
-          var a = Number(b.getAttribute('data-a'));
-          b.disabled = true;
-          if (a === item.q.ar.correct) b.classList.add('key');
-          else if (a === quizState.answers[i]) b.classList.add('bad');
-        });
-      }
     });
 
-    var pct = Math.round(correct / quizState.list.length * 100);
+    var pct = quizState.list.length ? Math.round(correct / quizState.list.length * 100) : 0;
     var best = store.get(LS.best, 0);
     if (pct > best) { store.set(LS.best, pct); best = pct; }
 
@@ -610,12 +680,12 @@
       ring.style.strokeDasharray = c;
       ring.style.strokeDashoffset = c - (c * pct / 100);
     }
-    $('#scoreNum').textContent = pct + '%';
-    $('#scoreFrac').textContent = correct + ' من ' + quizState.list.length + ' صح';
-    $('#bestScore').textContent = 'أفضل نتيجة: ' + best + '%';
+    var sn = $('#scoreNum'); if (sn) sn.textContent = pct + '%';
+    var sf = $('#scoreFrac'); if (sf) sf.textContent = correct + ' من ' + quizState.list.length + ' صح';
+    var bs = $('#bestScore'); if (bs) bs.textContent = 'أفضل نتيجة: ' + best + '%';
 
     var msg = pct >= 85 ? 'ممتاز، المادة معاك.' : pct >= 70 ? 'كويس، باقي تفاصيل صغيرة تراجعها.' : pct >= 50 ? 'نص نص، راجع الأجزاء اللي تحت.' : 'محتاج مراجعة للدروس من الأول.';
-    $('#scoreMsg').textContent = msg;
+    var sm = $('#scoreMsg'); if (sm) sm.textContent = msg;
 
     var weak = [], strong = [];
     Object.keys(byCat).forEach(function (c) {
@@ -628,22 +698,126 @@
     }).join('') : '<li>مفيش حاجة أساسية ناقصة.</li>';
     if (sl) sl.innerHTML = strong.length ? strong.map(function (c) { return '<li>' + CATS[c][L] + '</li>'; }).join('') : '<li>لسه مفيش جزء متمكن منه.</li>';
 
-    $('#quizResult').classList.add('show');
-    $('#quizResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var fl = $('#fixList');
+    if (fl) {
+      fl.innerHTML = quizState.list.map(function (item, i) {
+        var ok = isCorrect(item, quizState.answers[i]);
+        var d = qData(item, L);
+        var mine = qAnswerText(item, quizState.answers[i], L) || (L === 'ar' ? 'ماجاوبتش' : 'Not answered');
+        return '<li class="fix-row' + (ok ? ' ok' : ' no') + '" data-jump="' + i + '" data-fix-wrong="' + (ok ? '0' : '1') + '">' +
+          '<span class="fix-num">' + (i + 1) + '</span>' +
+          '<span class="fix-mark">' + (ok ? icon('check') : icon('x')) + '</span>' +
+          '<div class="fix-body">' +
+          '<div class="fix-q">' + esc(d.question.length > 90 ? d.question.slice(0, 90) + '…' : d.question) + '</div>' +
+          '<div class="fix-a">' + (L === 'ar' ? 'إجابتك: ' : 'You: ') + '<b>' + esc(mine) + '</b></div>' +
+          (ok ? '' : '<div class="fix-a fix-right">' + (L === 'ar' ? 'الصح: ' : 'Correct: ') + '<b>' + esc(qRightText(item, L)) + '</b></div>') +
+          '</div></li>';
+      }).join('');
+    }
+    var fc = $('#fixCount');
+    if (fc) fc.textContent = wrongCount ? (wrongCount + ' سؤال محتاج تصحيح') : 'كله صح';
+    $$('[data-fix]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-fix') === quizState.fixFilter); });
+    applyFixFilter();
+
+    var panel = $('#quizResult');
+    if (panel) {
+      panel.classList.add('show');
+      if (scroll) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function applyFixFilter() {
+    var fl = $('#fixList');
+    if (!fl) return;
+    $$('.fix-row', fl).forEach(function (row) {
+      var isWrong = row.getAttribute('data-fix-wrong') === '1';
+      row.hidden = quizState.fixFilter === 'wrong' && !isWrong;
+    });
+  }
+
+  function jumpToQuestion(i) {
+    var card = $('.q-card[data-qi="' + i + '"]');
+    if (!card) return;
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.add('flash');
+    setTimeout(function () { card.classList.remove('flash'); }, 1400);
   }
 
   function initQuiz() {
     if (!QUIZ.length) return;
     buildQuiz();
     renderQuiz();
-    var submit = $('#quizSubmit');
-    if (submit) submit.addEventListener('click', function () {
-      quizState.submitted = true;
-      renderQuiz();
-    });
+
+    var box = $('#quizList');
+    if (box) {
+      box.addEventListener('click', function (e) {
+        var hintBtn = e.target.closest('[data-hint]');
+        if (hintBtn) {
+          var hid = hintBtn.getAttribute('data-hint');
+          var hintBox = $('[data-hint-for="' + hid + '"]', box);
+          if (hintBox) {
+            var willOpen = hintBox.hidden;
+            hintBox.hidden = !willOpen;
+            hintBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            hintBtn.classList.toggle('on', willOpen);
+          }
+          return;
+        }
+        var chk = e.target.closest('[data-check]');
+        if (chk) {
+          var ci = Number(chk.getAttribute('data-check'));
+          var inp = $('input[data-q="' + ci + '"]', box);
+          var v = inp ? inp.value : (quizState.drafts[ci] || '');
+          if (!v || !String(v).trim()) { if (inp) inp.focus(); return; }
+          quizState.answers[ci] = String(v).trim();
+          repaintCard(ci);
+          return;
+        }
+        var b = e.target.closest('.opt');
+        if (!b) return;
+        var qi = Number(b.getAttribute('data-q'));
+        if (hasAnswer(quizState.answers[qi])) return;
+        var a = b.getAttribute('data-a');
+        quizState.answers[qi] = a === 'true' ? true : a === 'false' ? false : Number(a);
+        repaintCard(qi);
+      });
+      box.addEventListener('input', function (e) {
+        var inp = e.target.closest('input[data-q]');
+        if (!inp) return;
+        quizState.drafts[Number(inp.getAttribute('data-q'))] = inp.value;
+      });
+      box.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        var inp = e.target.closest('input[data-q]');
+        if (!inp) return;
+        e.preventDefault();
+        var ci = Number(inp.getAttribute('data-q'));
+        if (hasAnswer(quizState.answers[ci])) return;
+        if (!inp.value || !String(inp.value).trim()) return;
+        quizState.answers[ci] = String(inp.value).trim();
+        repaintCard(ci);
+      });
+    }
+
+    var panel = $('#quizResult');
+    if (panel) {
+      panel.addEventListener('click', function (e) {
+        var f = e.target.closest('[data-fix]');
+        if (f) {
+          quizState.fixFilter = f.getAttribute('data-fix');
+          $$('[data-fix]', panel).forEach(function (b) { b.classList.toggle('active', b === f); });
+          applyFixFilter();
+          return;
+        }
+        var row = e.target.closest('[data-jump]');
+        if (row) jumpToQuestion(Number(row.getAttribute('data-jump')));
+      });
+    }
+
     var again = $('#quizAgain');
     if (again) again.addEventListener('click', function () {
-      $('#quizResult').classList.remove('show');
+      var p = $('#quizResult');
+      if (p) p.classList.remove('show');
       buildQuiz();
       renderQuiz();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -652,8 +826,6 @@
     if (toggle) toggle.addEventListener('click', function () {
       quizState.lang = quizState.lang === 'ar' ? 'en' : 'ar';
       toggle.innerHTML = icon('lang') + ' ' + (quizState.lang === 'ar' ? 'English' : 'العربية');
-      $('#quizResult').classList.remove('show');
-      quizState.submitted = false;
       renderQuiz();
     });
   }
@@ -800,7 +972,8 @@
         '<input type="text" inputmode="decimal" data-lqi="' + i + '" placeholder="اكتب الإجابة" value="' +
         (answered ? esc(String(ans)) : '') + '"' + (answered ? ' disabled' : '') + '>' +
         (answered ? '' : '<button class="btn sm" type="button" data-lq-check="' + i + '">تحقق</button>') +
-        '</div>' + (a.hint ? '<div class="lq-hint"><span class="chip">' + icon('help') + ' ' + esc(a.hint) + '</span></div>' : '');
+        (a.hint ? '<button class="hint-btn" type="button" data-lq-hint="' + i + '" aria-label="ملاحظة مساعدة" aria-expanded="false" title="ملاحظة مساعدة">' + noteIcon() + '</button>' : '') +
+        '</div>' + (a.hint ? '<div class="q-hint" data-lq-hint-for="' + i + '" hidden><span class="chip">' + icon('help') + ' ' + esc(a.hint) + '</span></div>' : '');
     }
     var fb = '';
     if (answered) {
@@ -859,6 +1032,18 @@
       store.set('mz_lq' + n, st);
     }
     list.addEventListener('click', function (e) {
+      var hintBtn = e.target.closest('[data-lq-hint]');
+      if (hintBtn) {
+        var hid = hintBtn.getAttribute('data-lq-hint');
+        var hintBox = $('[data-lq-hint-for="' + hid + '"]', list);
+        if (hintBox) {
+          var willOpen = hintBox.hidden;
+          hintBox.hidden = !willOpen;
+          hintBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+          hintBtn.classList.toggle('on', willOpen);
+        }
+        return;
+      }
       var chk = e.target.closest('[data-lq-check]');
       if (chk) {
         var ci = Number(chk.getAttribute('data-lq-check'));

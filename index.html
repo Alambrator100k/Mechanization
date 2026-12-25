@@ -842,16 +842,16 @@
             <span class="eyebrow">35 سؤال</span>
             <h1>اختبر نفسك</h1>
             <p class="sub">Self Assessment</p>
-            <p class="lede">أسئلة اختيار من متعدد وصح/خطأ وأكمل، والاختيارات بتتغير ترتيبها كل مرة. جاوب واطلع النتيجة عشان تعرف الأجزاء اللي محتاجة مراجعة.</p>
+            <p class="lede">أسئلة اختيار من متعدد وصح/خطأ وأكمل، والاختيارات بتتغير ترتيبها كل مرة. بتشوف التصحيح فورًا بعد كل إجابة، وأول ما تخلص كل الأسئلة تظهر نتيجتك وتصحيح الأسئلة كلها تحت.</p>
           </div>
           <div class="quiz-bar">
             <span class="qcount">جاوبت <span id="quizAnswered">0</span> من 35</span>
             <div class="quiz-progress"><i id="quizBar"></i></div>
             <span class="spacer"></span>
             <button class="btn ghost sm" id="quizLang">English</button>
-            <button class="btn primary sm" id="quizSubmit">عرض النتيجة</button>
           </div>
           <div id="quizList"></div>
+          <div class="quiz-end" id="quizEnd"><p class="qe-text" id="quizEndText"></p></div>
           <div class="result-panel" id="quizResult">
             <div class="result-top">
               <svg class="score-ring" width="84" height="84" viewBox="0 0 84 84" aria-hidden="true">
@@ -863,6 +863,17 @@
                 <p><span id="scoreFrac">0 من 0 صح</span> · <span id="bestScore"></span></p>
                 <p id="scoreMsg"></p>
               </div>
+            </div>
+            <div class="fix-block">
+              <div class="fix-head">
+                <h4><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/><path d="M4 21h16"/></svg> التصحيح <span class="fix-count" id="fixCount"></span></h4>
+                <div class="fix-filters">
+                  <button type="button" class="fix-btn active" data-fix="all">كل الأسئلة</button>
+                  <button type="button" class="fix-btn" data-fix="wrong">الأخطاء بس</button>
+                </div>
+              </div>
+              <p class="fix-hint">اضغط على أي سؤال في القائمة يوديك عليه على طول.</p>
+              <ul class="fix-list" id="fixList"></ul>
             </div>
             <div class="review-lists">
               <div class="review-box">
