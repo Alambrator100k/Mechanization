@@ -800,49 +800,13 @@
       '<path d="M' + x2 + ' ' + y + ' l-7 -4.5 v9 z" class="fr-ah"/>';
   }
 
-  var SVG_4WD = '<svg viewBox="0 0 768 300" role="img" aria-label="مخطط نظام نقل الحركة في جرار 4WD" class="fr-svg">' +
-    '<text x="16" y="24" class="fr-svg-h">4WD Tractor — Transmission / Power Flow</text>' +
-    '<line x1="280" y1="202" x2="280" y2="150" class="fr-line"/>' +
-    '<line x1="280" y1="150" x2="636" y2="150" class="fr-line"/>' +
-    '<line x1="404" y1="150" x2="404" y2="112" class="fr-line"/>' +
-    '<line x1="520" y1="150" x2="520" y2="112" class="fr-line"/>' +
-    '<line x1="636" y1="150" x2="636" y2="112" class="fr-line"/>' +
-    '<circle cx="280" cy="150" r="3.5" class="fr-dot"/>' +
-    box(352, 64, 104, 48, 'Belt pulley', 'طارة سير', 8) +
-    box(468, 64, 104, 48, 'Hydraulic pump', 'مضخة هيدروليك', 9) +
-    box(584, 64, 104, 48, 'PTO shaft', 'عمود إقلاع', 10) +
-    box(16, 202, 96, 56, 'Engine', 'المحرك', 1) +
-    box(136, 210, 60, 40, 'Clutch', 'دبرياج', 2) +
-    box(220, 202, 120, 56, 'Gearbox', 'علبة تروس', 3) +
-    box(364, 202, 100, 56, 'Transfer / Bevel', 'ترس مخروطي', 4) +
-    box(488, 202, 100, 56, 'Differential', 'تفاضلي', 5) +
-    box(612, 210, 80, 40, 'Final drive', 'نقل نهائي', 6) +
-    '<circle cx="726" cy="230" r="24" class="fr-wheel"/>' +
-    '<text x="726" y="235" class="fr-t2">Wheel</text>' +
-    '<circle cx="726" cy="197" r="9.5" class="fr-badge"/><text x="726" y="201" class="fr-bn">7</text>' +
-    arr(112, 136, 230) + arr(196, 220, 230) + arr(340, 364, 230) + arr(464, 488, 230) + arr(588, 612, 230) + arr(692, 702, 230) +
-    '</svg>';
+  var SVG_4WD = '<div class="fr-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch">' +
+    '<img class="fr-svg" style="background:#fff;min-width:640px" src="diagrams/fig1.webp" width="1768" height="783" alt="مخطط نظام نقل الحركة في جرار رباعي العجلات: المحرك ثم الدبرياج ثم علبة التروس ثم الترس المخروطي ثم التفاضلي ثم النقل النهائي ثم العجلة اليمنى، مع بكرة سير ومضخة هيدروليكية وعمود PTO" loading="lazy" decoding="async">' +
+    '</div>';
 
-  var SVG_2WD = '<svg viewBox="0 0 768 300" role="img" aria-label="مخطط نظام نقل الحركة في جرار المشي ثنائي العجلة" class="fr-svg">' +
-    '<text x="16" y="24" class="fr-svg-h">Two-Wheel (Walking) Tractor — Transmission</text>' +
-    box(16, 130, 96, 56, 'Engine', 'المحرك', 1) +
-    box(136, 138, 92, 40, 'Belt & pulley', 'سير وبكرة', 2) +
-    box(252, 130, 100, 56, 'Gearbox', 'علبة تروس', 3) +
-    box(376, 138, 104, 40, 'Sprocket & chain', 'ترس وسلسلة', 4) +
-    box(504, 130, 92, 56, 'Axle', 'المحور', 5) +
-    '<circle cx="642" cy="158" r="26" class="fr-wheel"/>' +
-    '<text x="642" y="163" class="fr-t2">Drive</text>' +
-    '<circle cx="642" cy="123" r="9.5" class="fr-badge"/><text x="642" y="127" class="fr-bn">6</text>' +
-    arr(112, 136, 158) + arr(228, 252, 158) + arr(352, 376, 158) + arr(480, 504, 158) + arr(596, 612, 158) +
-    '<path d="M302 130 L342 86 L406 64" class="fr-line"/>' +
-    '<rect x="406" y="58" width="26" height="10" rx="5" class="fr-grip"/>' +
-    '<circle cx="324" cy="98" r="9.5" class="fr-badge"/><text x="324" y="102" class="fr-bn">7</text>' +
-    '<text x="512" y="60" class="fr-t2">Handlebars (توجيه)</text>' +
-    '<path d="M112 186 L112 236" class="fr-line"/>' +
-    '<rect x="64" y="232" width="96" height="26" rx="6" class="fr-bx2"/>' +
-    '<text x="112" y="278" class="fr-t2">Rotary tiller / محراث دوار</text>' +
-    '<circle cx="64" cy="223" r="9.5" class="fr-badge"/><text x="64" y="227" class="fr-bn">8</text>' +
-    '</svg>';
+  var SVG_2WD = '<div class="fr-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch">' +
+    '<img class="fr-svg" style="background:#fff;min-width:460px" src="diagrams/fig2.webp" width="1190" height="936" alt="مخطط نظام نقل الحركة في جرار المشي ثنائي العجلة: المحرك ثم بكرة قائدة وسير ثم بكرة مقادة ثم علبة تروس ثم ترس وسلسلة ثم المحور ثم عجلتا الدفع" loading="lazy" decoding="async">' +
+    '</div>';
 
   function cfg(x, label, sub, kind) {
     var g = '<g transform="translate(' + x + ',0)">' +
