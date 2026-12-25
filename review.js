@@ -801,7 +801,7 @@
   }
 
   var SVG_4WD = '<div class="fr-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch">' +
-    '<img class="fr-svg" style="background:#fff;min-width:640px" src="diagrams/fig1.webp" width="1768" height="783" alt="مخطط نظام نقل الحركة في جرار رباعي العجلات: المحرك ثم الدبرياج ثم علبة التروس ثم الترس المخروطي ثم التفاضلي ثم النقل النهائي ثم العجلة اليمنى، مع بكرة سير ومضخة هيدروليكية وعمود PTO" loading="lazy" decoding="async">' +
+    '<img class="fr-svg" style="background:#fff;min-width:600px" src="diagrams/fig1.webp" width="1768" height="783" alt="مخطط نظام نقل الحركة في جرار رباعي العجلات: المحرك ثم الدبرياج ثم علبة التروس ثم الترس المخروطي ثم التفاضلي ثم النقل النهائي ثم العجلة اليمنى، مع بكرة سير ومضخة هيدروليكية وعمود PTO" loading="lazy" decoding="async">' +
     '</div>';
 
   var SVG_2WD = '<div class="fr-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch">' +
